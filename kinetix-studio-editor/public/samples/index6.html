@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Firma — Independent Creative Agency</title>
+
+    <!-- Google Fonts: Geist, Playfair, Playfair Display & Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Geist:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,700&family=Playfair:opsz,wght@5..1200,300;5..1200,400;5..1200,500&display=swap"
+        rel="stylesheet" />
+
+    <!-- GSAP 3 + Lenis Smooth Scroll via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+
+    <style>
+        /* ==========================================================================
+       1. DESIGN TOKENS & EXACT @FONT-FACE DEFINITIONS
+       ========================================================================== */
+        :root {
+            --token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a: #ffffff;
+            --token-a52a650f-fdc2-43f9-93f7-15f9ca573529: #000000;
+            --token-d44e6e98-b203-46a0-934d-afe776b534e5: #757575;
+            --token-f582a49f-cb2b-478a-a75f-585eada578a9: #eeeeee;
+            --token-22df6f32-9467-4c5d-bbd1-0f24347b43db: #cccccc;
+            --token-a525be18-f9c7-47af-a849-88cc020dd73e: #ff7a6e;
+            --framer-dir-multiplier: 1;
+        }
+
+        @font-face {
+            font-family: "Geist";
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url("https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2") format("woff2");
+        }
+
+        @font-face {
+            font-family: "Geist";
+            font-style: normal;
+            font-weight: 700;
+            font-display: swap;
+            src: url("https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2") format("woff2");
+        }
+
+        @font-face {
+            font-family: "Playfair";
+            font-style: normal;
+            font-weight: 300;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url("https://fonts.gstatic.com/s/playfair/v10/0nkFC9D7PO4KhmUJ5_zTZ_4MYQXznAK-TUcZXKO3UMnW6VNpe4-SoCpQng.woff2") format("woff2");
+        }
+
+        @font-face {
+            font-family: "Playfair";
+            font-style: normal;
+            font-weight: 400;
+            font-stretch: 100%;
+            font-display: swap;
+            src: url("https://fonts.gstatic.com/s/playfair/v10/0nkFC9D7PO4KhmUJ5_zTZ_4MYQXznAK-TUcZXKO3UMnW6VNpe4-SoCpQng.woff2") format("woff2");
+        }
+
+        /* ==========================================================================
+       2. GLOBAL RESET & HORIZONTAL SCROLL ARCHITECTURE
+       ========================================================================== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        ::selection {
+            background-color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            color: var(--token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a);
+        }
+
+        html,
+        body {
+            width: fit-content;
+            min-width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow-x: auto;
+            overflow-y: hidden;
+            background-color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            font-family: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 12px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            scrollbar-width: none;
+            /* Firefox */
+        }
+
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            display: none;
+            /* Chrome/Safari */
+        }
+
+        #main {
+            display: flex;
+            flex-direction: row;
+            width: min-content;
+            height: 100vh;
+            height: 100dvh;
+            position: relative;
+            background-color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+        }
+
+        /* ==========================================================================
+       3. FIXED MIX-BLEND-MODE: DIFFERENCE HUD LAYER (.framer-hk7g5j)
+       ========================================================================== */
+        .framer-hk7g5j {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            pointer-events: none;
+            mix-blend-mode: difference;
+            overflow: hidden;
+        }
+
+        /* Top-Left Brand Mark */
+        .framer-nk88tz-container {
+            position: absolute;
+            top: 49px;
+            left: 64px;
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #ffffff;
+            font-family: "Geist", sans-serif;
+            font-weight: 900;
+            font-size: 18px;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+            transition: opacity 0.25s ease;
+        }
+
+        .brand-logo-link:hover {
+            opacity: 0.7;
+        }
+
+        .brand-logo-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background-color: #ffffff;
+            display: inline-block;
+        }
+
+        /* Top-Right Menu Trigger */
+        .framer-1wdvtut-container {
+            position: absolute;
+            top: 38px;
+            right: 64px;
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hud-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .hud-nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-family: "Geist", sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            position: relative;
+            padding: 6px 2px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .hud-nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 2px;
+            width: 100%;
+            height: 1px;
+            background-color: #ffffff;
+            transform: scaleX(0);
+            transform-origin: right center;
+            transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .hud-nav-link:hover::after,
+        .hud-nav-link.active::after {
+            transform: scaleX(1);
+            transform-origin: left center;
+        }
+
+        .hud-menu-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+            padding: 10px 18px;
+            color: #ffffff;
+            font-family: "Geist", sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .hud-menu-btn:hover {
+            background-color: #ffffff;
+            color: #000000;
+            transform: scale(1.04);
+        }
+
+        .hud-burger {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 16px;
+        }
+
+        .hud-burger span {
+            display: block;
+            width: 100%;
+            height: 1.5px;
+            background-color: currentColor;
+            transition: transform 0.3s ease;
+        }
+
+        /* Bottom-Left Social Icons (.framer-z8d3vr) */
+        .framer-z8d3vr {
+            position: absolute;
+            bottom: 48px;
+            left: 64px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 48px;
+            pointer-events: auto;
+        }
+
+        .social-icon-btn {
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-decoration: none;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+        }
+
+        .social-icon-btn:hover {
+            transform: translateY(-3px) scale(1.1);
+            opacity: 0.75;
+        }
+
+        /* Bottom-Right Horizontal Scroll Progress Indicator */
+        .hud-progress-wrap {
+            position: absolute;
+            bottom: 48px;
+            right: 64px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: #ffffff;
+            pointer-events: auto;
+        }
+
+        .hud-progress-label {
+            font-family: "Geist", sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .hud-progress-track {
+            width: 120px;
+            height: 2px;
+            background-color: rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hud-progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #ffffff;
+            border-radius: 999px;
+            will-change: width;
+        }
+
+        /* ==========================================================================
+       4. FULLSCREEN NAVIGATION OVERLAY DRAWER
+       ========================================================================== */
+        .nav-drawer {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background-color: #000000;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 44px 64px;
+            opacity: 0;
+            pointer-events: none;
+            clip-path: inset(0 0 100% 0);
+            transition: opacity 0.45s ease, clip-path 0.65s cubic-bezier(0.76, 0, 0.24, 1);
+        }
+
+        .nav-drawer.open {
+            opacity: 1;
+            pointer-events: auto;
+            clip-path: inset(0 0 0% 0);
+        }
+
+        .nav-drawer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-drawer-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: auto 0;
+        }
+
+        .nav-drawer-item {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 24px;
+            text-decoration: none;
+            color: #ffffff;
+            font-family: "Playfair", serif;
+            font-size: clamp(44px, 7vh, 88px);
+            font-weight: 300;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            cursor: pointer;
+            background: none;
+            border: none;
+            text-align: left;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
+        }
+
+        .nav-drawer-item span.num {
+            font-family: "Caveat", cursive;
+            font-size: 28px;
+            color: var(--token-a525be18-f9c7-47af-a849-88cc020dd73e);
+            letter-spacing: -0.03em;
+        }
+
+        .nav-drawer-item:hover {
+            transform: translateX(20px);
+            color: var(--token-a525be18-f9c7-47af-a849-88cc020dd73e);
+        }
+
+        .nav-drawer-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--token-d44e6e98-b203-46a0-934d-afe776b534e5);
+            font-size: 14px;
+        }
+
+        /* ==========================================================================
+       5. MAIN HORIZONTAL TRACK (.framer-ll2u5v)
+       ========================================================================== */
+        .framer-ll2u5v {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            width: min-content;
+            height: 100vh;
+            height: 100dvh;
+            background-color: var(--token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ==========================================================================
+       6. SECTION 1: HOME / HERO (.framer-1eiawcr)
+       ========================================================================== */
+        .framer-1eiawcr {
+            background-color: var(--token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a);
+            z-index: 1;
+            flex: 0 0 auto;
+            width: 2200px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .framer-3y1b7i {
+            z-index: 3;
+            width: 695px;
+            height: 300px;
+            position: absolute;
+            top: calc(33.75% - 150px);
+            left: 360px;
+            overflow: visible;
+        }
+
+        /* Kinetic "Let's create [word]" Slot (.framer-5tvmqk-container) */
+        .framer-5tvmqk-container {
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            width: 560px;
+            height: 77px;
+            pointer-events: auto;
+        }
+
+        .framer-J6ugj {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .framer-1ebgzuc {
+            position: absolute;
+            top: 37.7px;
+            left: 0px;
+            transform: translateY(-50%);
+            white-space: pre;
+        }
+
+        .kinetic-word-slot {
+            position: absolute;
+            top: 37.7px;
+            left: 292px;
+            transform: translateY(-50%);
+            white-space: pre;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .kinetic-word-slot.active {
+            opacity: 1;
+        }
+
+        .framer-styles-preset-19md8ao {
+            font-family: "Playfair", "Playfair Display", serif;
+            font-size: 64px;
+            font-weight: 500;
+            line-height: 57.6px;
+            letter-spacing: -3.2px;
+            margin: 0;
+        }
+
+        .char-span {
+            display: inline-block;
+            will-change: transform, filter, opacity;
+        }
+
+        /* Right Sub-Cluster: "together." + Subcopy (.framer-1kfwg09) */
+        .framer-1kfwg09 {
+            position: absolute;
+            top: 58px;
+            right: 0px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 32px;
+            width: min-content;
+            will-change: transform;
+        }
+
+        .framer-dnb8d0 {
+            white-space: pre;
+            user-select: none;
+        }
+
+        .together-text {
+            font-family: "Caveat", cursive;
+            font-size: clamp(135px, 24vh, 180px);
+            font-weight: 400;
+            line-height: 70%;
+            letter-spacing: -0.07em;
+            text-align: center;
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+        }
+
+        .framer-su7jo2 {
+            width: 412px;
+            z-index: 1;
+        }
+
+        .framer-styles-preset-l27xre {
+            font-family: "Geist", sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 26.4px;
+            color: var(--token-d44e6e98-b203-46a0-934d-afe776b534e5);
+        }
+
+        .framer-styles-preset-l27xre strong {
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            font-weight: 700;
+        }
+
+        /* Giant Oversized "FIRMA" + Lighten Video Mask */
+        .framer-rqqsrm {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 84%;
+            left: 343px;
+            transform: translateY(-50%);
+            z-index: 1;
+            user-select: none;
+        }
+
+        .framer-jcul6d {
+            transform: rotate(-4deg);
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .framer-rqqsrm:hover .framer-jcul6d {
+            transform: rotate(-2.5deg) scale(1.015);
+        }
+
+        .firma-giant-wordmark {
+            font-family: "Geist", sans-serif;
+            font-size: clamp(320px, 78vh, 540px);
+            font-weight: 900;
+            line-height: 90%;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            color: #000000;
+            white-space: nowrap;
+            display: flex;
+        }
+
+        .firma-giant-wordmark span {
+            display: inline-block;
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .framer-rqqsrm:hover .firma-giant-wordmark span:nth-child(1) {
+            transform: translate(-8px, -6px);
+        }
+
+        .framer-rqqsrm:hover .firma-giant-wordmark span:nth-child(2) {
+            transform: translate(-4px, 4px);
+        }
+
+        .framer-rqqsrm:hover .firma-giant-wordmark span:nth-child(3) {
+            transform: translate(0px, -5px);
+        }
+
+        .framer-rqqsrm:hover .firma-giant-wordmark span:nth-child(4) {
+            transform: translate(4px, 5px);
+        }
+
+        .framer-rqqsrm:hover .firma-giant-wordmark span:nth-child(5) {
+            transform: translate(8px, -4px);
+        }
+
+        /* Video Container with mix-blend-mode: lighten over black FIRMA text */
+        .framer-1gqk893 {
+            user-select: none;
+            aspect-ratio: 3.19549 / 1;
+            mix-blend-mode: lighten;
+            pointer-events: none;
+            z-index: 2;
+            width: 1700px;
+            height: auto;
+            position: absolute;
+            top: 84%;
+            left: 355px;
+            overflow: hidden;
+            transform: translateY(-50%);
+            background: radial-gradient(circle at 30% 50%, #ff7a6e 0%, #6b53e0 45%, #20c983 85%, #ff87ad 100%);
+        }
+
+        .framer-1gqk893 video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ==========================================================================
+       7. SECTION 2: WORK / PROJECTS (.framer-hu1ibh)
+       ========================================================================== */
+        .framer-hu1ibh {
+            background-color: var(--token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a);
+            z-index: 1;
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            width: min-content;
+            height: 100%;
+            padding: 0px 240px 0px 0px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .framer-140udb4 {
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            margin-right: 220px;
+            position: relative;
+        }
+
+        .framer-gdv1k2 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .framer-styles-preset-1cinv1t {
+            font-family: "Playfair", "Playfair Display", serif;
+            font-size: clamp(88px, 18vh, 148px);
+            font-weight: 300;
+            line-height: 0.92;
+            letter-spacing: -0.05em;
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            white-space: pre;
+        }
+
+        .framer-1e4fpb7 {
+            will-change: transform;
+        }
+
+        .framer-9cungf {
+            will-change: transform;
+        }
+
+        .framer-rzh0t5 {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 240px;
+            height: 100%;
+        }
+
+        .framer-1fpfh1m {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 64px;
+            height: 100%;
+            position: relative;
+        }
+
+        /* Square Full-Height Parallax Image Card (.framer-87llmc) */
+        .framer-87llmc {
+            user-select: none;
+            aspect-ratio: 1 / 1;
+            height: 100%;
+            width: auto;
+            position: relative;
+            overflow: hidden;
+            display: block;
+            text-decoration: none;
+            background-color: #f4f4f4;
+            cursor: pointer;
+        }
+
+        .parallax-img-inner {
+            width: calc(100% + 200px);
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            will-change: transform;
+            transition: filter 0.4s ease;
+        }
+
+        .framer-87llmc:hover .parallax-img-inner {
+            filter: contrast(1.04) brightness(0.97);
+        }
+
+        .project-hover-badge {
+            position: absolute;
+            bottom: 32px;
+            left: 32px;
+            background-color: #000000;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-family: "Geist", sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+
+        .framer-87llmc:hover .project-hover-badge {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Project Description Column (.framer-1hy1jw9) */
+        .framer-1hy1jw9 {
+            background-color: var(--token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            height: 54%;
+            min-height: 310px;
+            width: 480px;
+            position: relative;
+        }
+
+        .framer-1jh4nio {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .framer-styles-preset-1cpyfq7 {
+            font-family: "Geist", sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.4;
+            color: var(--token-d44e6e98-b203-46a0-934d-afe776b534e5);
+        }
+
+        .framer-yh7v6h {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .framer-yh7v6h h2.framer-styles-preset-19md8ao {
+            font-size: clamp(40px, 7.5vh, 56px);
+            line-height: 1.02;
+            letter-spacing: -0.04em;
+            font-weight: 400;
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+        }
+
+        /* ==========================================================================
+       8. EXACT MAGNETIC SPRING CTA BUTTON (.framer-8azpp)
+       ========================================================================== */
+        .framer-8azpp {
+            display: inline-flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            cursor: pointer;
+            position: relative;
+            padding: 4px 0;
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            background: none;
+            border: none;
+            transition: transform 0.45s cubic-bezier(0.34, 1.65, 0.64, 1);
+        }
+
+        .framer-rsewn {
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            background-color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.5s cubic-bezier(0.34, 1.65, 0.64, 1), background-color 0.3s ease;
+        }
+
+        .framer-1w0gh8b-container {
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a);
+            transition: transform 0.45s cubic-bezier(0.34, 1.65, 0.64, 1);
+        }
+
+        .framer-1t9chrp {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 3px;
+            position: relative;
+            transition: transform 0.45s cubic-bezier(0.34, 1.65, 0.64, 1);
+        }
+
+        .framer-1843zhm {
+            width: 100%;
+            height: 1.5px;
+            background-color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            transform: scaleX(1);
+            transform-origin: left center;
+            transition: transform 0.45s cubic-bezier(0.34, 1.65, 0.64, 1), background-color 0.3s ease;
+        }
+
+        /* Spring Hover Cascade (Section 5.1) */
+        .framer-8azpp:hover .framer-rsewn {
+            transform: scale(1.16) rotate(-12deg);
+            background-color: var(--token-a525be18-f9c7-47af-a849-88cc020dd73e);
+        }
+
+        .framer-8azpp:hover .framer-1w0gh8b-container {
+            transform: translateX(3px) rotate(12deg);
+        }
+
+        .framer-8azpp:hover .framer-1t9chrp {
+            transform: translateX(5px);
+        }
+
+        .framer-8azpp:hover .framer-1843zhm {
+            transform: scaleX(0.35);
+            background-color: var(--token-a525be18-f9c7-47af-a849-88cc020dd73e);
+        }
+
+        /* ==========================================================================
+       9. SECTION 3: ABOUT (.framer-ayof2z)
+       ========================================================================== */
+        .framer-ayof2z {
+            background-color: var(--token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a);
+            z-index: 1;
+            flex: 0 0 auto;
+            width: 3960px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Vertical Rotated Marquee Container (.framer-746f1e / .framer-xyfuc) */
+        .vertical-marquee-rail {
+            user-select: none;
+            pointer-events: none;
+            width: 340px;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .vertical-marquee-rotator {
+            position: absolute;
+            width: 240vh;
+            height: 260px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-90deg);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .marquee-track {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            will-change: transform;
+        }
+
+        .marquee-item {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .marquee-word {
+            color: var(--token-f582a49f-cb2b-478a-a75f-585eada578a9);
+            white-space: nowrap;
+            font-family: "Playfair", "Playfair Display", serif;
+            font-size: clamp(160px, 32vh, 240px);
+            font-style: normal;
+            font-weight: 300;
+            letter-spacing: -0.05em;
+            line-height: 1.1em;
+        }
+
+        .marquee-gap {
+            width: 30px;
+            flex-shrink: 0;
+        }
+
+        /* Portrait 1: Leo Marten (.framer-1dov1j3) */
+        .framer-1dov1j3 {
+            user-select: none;
+            aspect-ratio: 0.659486 / 1;
+            width: auto;
+            height: 90%;
+            max-height: 820px;
+            text-decoration: none;
+            position: absolute;
+            bottom: 0px;
+            left: 170px;
+            overflow: hidden;
+            z-index: 2;
+            display: block;
+        }
+
+        .portrait-img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .framer-1dov1j3:hover .portrait-img,
+        .team-portrait-link:hover .portrait-img {
+            transform: scale(1.03);
+        }
+
+        /* Editorial Quote & Bio Cluster (.framer-6ehdsr) */
+        .framer-6ehdsr {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 900px;
+            height: 76%;
+            max-height: 540px;
+            min-height: 420px;
+            position: absolute;
+            top: 50%;
+            left: 780px;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+
+        .framer-1x40bvl {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .framer-styles-preset-1xqhpog {
+            font-family: "Playfair", "Playfair Display", serif;
+            font-size: clamp(32px, 5.6vh, 48px);
+            font-weight: 400;
+            line-height: 1.16;
+            letter-spacing: -0.03em;
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+        }
+
+        .quote-highlight {
+            color: var(--token-a525be18-f9c7-47af-a849-88cc020dd73e);
+        }
+
+        .quote-word {
+            display: inline-block;
+            opacity: 0.15;
+            filter: blur(8px);
+            transform: translateY(8px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .quote-revealed .quote-word {
+            opacity: 1;
+            filter: blur(0px);
+            transform: translateY(0px);
+        }
+
+        .framer-1psfzxs {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 120px;
+            width: 100%;
+        }
+
+        .framer-1ldwb32 {
+            flex: 1;
+        }
+
+        .framer-g9c7nn {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+        }
+
+        /* Team Member 2: Tomas Reed (.framer-1d7mntb) */
+        .framer-1d7mntb {
+            aspect-ratio: 0.827744 / 1;
+            height: 82%;
+            max-height: 700px;
+            position: absolute;
+            bottom: 0px;
+            left: 1955px;
+            z-index: 2;
+        }
+
+        .framer-e443j8 {
+            aspect-ratio: 0.475 / 1;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            overflow: hidden;
+            display: block;
+        }
+
+        .framer-1fqqz6j {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+            text-decoration: none;
+            position: absolute;
+            top: 66%;
+            left: 0px;
+            transform: translateY(-50%);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .framer-1fqqz6j:hover,
+        .framer-15pw4xx:hover,
+        .framer-1ek80vr:hover {
+            transform: translateY(calc(-50% - 4px));
+        }
+
+        .team-name {
+            font-family: "Geist", sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            line-height: 1.3;
+        }
+
+        .team-role {
+            font-family: "Geist", sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--token-d44e6e98-b203-46a0-934d-afe776b534e5);
+            line-height: 1.4;
+        }
+
+        /* Team Member 3: Clara Vance (.framer-162puls) */
+        .framer-162puls {
+            aspect-ratio: 0.777778 / 1;
+            height: 88%;
+            max-height: 800px;
+            position: absolute;
+            bottom: 0px;
+            left: 2540px;
+            z-index: 2;
+        }
+
+        .framer-gxetf6 {
+            aspect-ratio: 0.633907 / 1;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            overflow: hidden;
+            display: block;
+        }
+
+        .framer-15pw4xx {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+            text-decoration: none;
+            position: absolute;
+            top: 22%;
+            right: 0px;
+            transform: translateY(-50%);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Team Member 4: Elena Rostova (.framer-12wvgcg) */
+        .framer-12wvgcg {
+            aspect-ratio: 1.00965 / 1;
+            height: 78%;
+            max-height: 700px;
+            position: absolute;
+            bottom: 0px;
+            left: 3150px;
+            z-index: 2;
+        }
+
+        .framer-1i52p6q {
+            aspect-ratio: 0.662968 / 1;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            overflow: hidden;
+            display: block;
+        }
+
+        .framer-1ek80vr {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+            text-decoration: none;
+            position: absolute;
+            top: 26%;
+            right: 0px;
+            transform: translateY(-50%);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* ==========================================================================
+       10. SECTION 4: DARK SHOWREEL INTERLUDE (.framer-1e7e9zp)
+       ========================================================================== */
+        .framer-1e7e9zp {
+            background-color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            aspect-ratio: 2.25 / 1;
+            flex: 0 0 auto;
+            width: auto;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .framer-lu15q6-container {
+            opacity: 0.32;
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .framer-lu15q6-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .framer-59p0bq-container {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 960px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 28px;
+            padding: 0 32px;
+        }
+
+        .dark-stage-eyebrow {
+            font-family: "Geist", sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .dark-stage-headline {
+            font-family: "Playfair", "Playfair Display", serif;
+            font-size: clamp(40px, 8vh, 84px);
+            font-weight: 300;
+            line-height: 1.06;
+            letter-spacing: -0.04em;
+            color: #ffffff;
+        }
+
+        .dark-stage-headline em {
+            font-family: "Playfair Display", serif;
+            font-style: italic;
+            color: var(--token-a525be18-f9c7-47af-a849-88cc020dd73e);
+        }
+
+        .showreel-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            background-color: #ffffff;
+            color: #000000;
+            font-family: "Geist", sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.45s cubic-bezier(0.34, 1.65, 0.64, 1), background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .showreel-pill-btn:hover {
+            transform: scale(1.06);
+            background-color: var(--token-a525be18-f9c7-47af-a849-88cc020dd73e);
+            color: #ffffff;
+        }
+
+        /* ==========================================================================
+       11. SECTION 5: NUMBERS / METRICS (.framer-1mq18dq)
+       ========================================================================== */
+        .framer-1mq18dq {
+            background-color: var(--token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a);
+            z-index: 1;
+            flex: 0 0 auto;
+            width: 2300px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .framer-1mq18dq .vertical-marquee-rail {
+            left: 100px;
+        }
+
+        .framer-17qdm1b {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
+            width: 480px;
+            position: absolute;
+            top: 24%;
+            left: 730px;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+
+        .framer-styles-preset-1kgyrw7 {
+            font-family: "Geist", sans-serif;
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.55;
+            color: var(--token-d44e6e98-b203-46a0-934d-afe776b534e5);
+        }
+
+        .framer-styles-preset-1kgyrw7 strong {
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            font-weight: 700;
+        }
+
+        .framer-1ao7kmi {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 140px;
+            position: absolute;
+            top: 63%;
+            left: 730px;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+
+        .framer-15ebbkb {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            width: 280px;
+        }
+
+        .stat-caveat-number {
+            font-family: "Caveat", cursive;
+            font-size: clamp(140px, 28vh, 240px);
+            font-weight: 400;
+            line-height: 85%;
+            letter-spacing: -0.07em;
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .stat-title {
+            font-family: "Geist", sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            letter-spacing: -0.02em;
+        }
+
+        .stat-desc {
+            font-family: "Geist", sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.55;
+            color: var(--token-d44e6e98-b203-46a0-934d-afe776b534e5);
+        }
+
+        /* ==========================================================================
+       12. SECTION 6: OUTRO / CONTACT CTA (.framer-outro)
+       ========================================================================== */
+        .framer-outro {
+            background-color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            color: var(--token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a);
+            z-index: 1;
+            flex: 0 0 auto;
+            width: 1440px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 180px;
+        }
+
+        .outro-headline-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            margin-bottom: 48px;
+        }
+
+        .outro-serif {
+            font-family: "Playfair", "Playfair Display", serif;
+            font-size: clamp(64px, 14vh, 132px);
+            font-weight: 300;
+            line-height: 0.95;
+            letter-spacing: -0.05em;
+            color: #ffffff;
+        }
+
+        .outro-script {
+            font-family: "Caveat", cursive;
+            font-size: clamp(92px, 20vh, 180px);
+            font-weight: 400;
+            line-height: 0.85;
+            letter-spacing: -0.06em;
+            color: var(--token-a525be18-f9c7-47af-a849-88cc020dd73e);
+            margin-left: 80px;
+        }
+
+        .outro-actions {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .outro-cta-light .framer-rsewn {
+            background-color: #ffffff;
+        }
+
+        .outro-cta-light .framer-1w0gh8b-container {
+            color: #000000;
+        }
+
+        .outro-cta-light {
+            color: #ffffff;
+        }
+
+        .outro-cta-light .framer-1843zhm {
+            background-color: #ffffff;
+        }
+
+        .copy-email-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            padding: 12px 22px;
+            color: #ffffff;
+            font-family: "Geist", sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.3s ease;
+        }
+
+        .copy-email-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+       13. CASE STUDY & SHOWREEL MODAL + TOAST NOTIFICATION
+       ========================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 120;
+            background-color: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background-color: #ffffff;
+            color: #000000;
+            border-radius: 20px;
+            max-width: 820px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+            transform: translateY(20px) scale(0.97);
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .modal-backdrop.open .modal-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            background-color: #000000;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            transition: transform 0.3s ease;
+        }
+
+        .modal-close-btn:hover {
+            transform: rotate(90deg) scale(1.08);
+        }
+
+        .modal-media {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            background-color: #111111;
+            display: block;
+        }
+
+        .modal-body {
+            padding: 36px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .toast-banner {
+            position: fixed;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%) translateY(24px);
+            background-color: #ffffff;
+            color: #000000;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-family: "Geist", sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ==========================================================================
+       14. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+       ========================================================================== */
+        @media (max-width: 1024px) {
+            .framer-nk88tz-container {
+                top: 24px;
+                left: 24px;
+            }
+
+            .framer-1wdvtut-container {
+                top: 20px;
+                right: 24px;
+            }
+
+            .hud-nav-links {
+                display: none;
+            }
+
+            .framer-z8d3vr {
+                bottom: 24px;
+                left: 24px;
+                gap: 28px;
+            }
+
+            .hud-progress-wrap {
+                bottom: 24px;
+                right: 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .framer-1eiawcr {
+                width: 1350px;
+            }
+
+            .framer-3y1b7i {
+                left: 28px;
+                width: 90vw;
+                max-width: 520px;
+            }
+
+            .framer-styles-preset-19md8ao {
+                font-size: 40px;
+                line-height: 38px;
+                letter-spacing: -1.8px;
+            }
+
+            .kinetic-word-slot {
+                left: 185px;
+            }
+
+            .framer-rqqsrm {
+                left: 24px;
+            }
+
+            .framer-1gqk893 {
+                left: 30px;
+                width: 1100px;
+            }
+
+            .framer-hu1ibh {
+                padding-right: 120px;
+            }
+
+            .framer-140udb4 {
+                margin-right: 100px;
+            }
+
+            .framer-rzh0t5 {
+                gap: 120px;
+            }
+
+            .framer-1fpfh1m {
+                gap: 32px;
+            }
+
+            .framer-1hy1jw9 {
+                width: 320px;
+            }
+
+            .framer-ayof2z {
+                width: 3200px;
+            }
+
+            .framer-6ehdsr {
+                left: 560px;
+                width: 640px;
+            }
+
+            .framer-1psfzxs {
+                gap: 48px;
+            }
+
+            .framer-1d7mntb {
+                left: 1400px;
+            }
+
+            .framer-162puls {
+                left: 1950px;
+            }
+
+            .framer-12wvgcg {
+                left: 2500px;
+            }
+
+            .framer-1mq18dq {
+                width: 1750px;
+            }
+
+            .framer-17qdm1b,
+            .framer-1ao7kmi {
+                left: 460px;
+            }
+
+            .framer-1ao7kmi {
+                gap: 72px;
+            }
+
+            .framer-outro {
+                width: 100vw;
+                padding: 0 32px;
+            }
+
+            .outro-script {
+                margin-left: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ========================================================================
+       FIXED DIFFERENCE-BLEND HUD LAYER (.framer-hk7g5j)
+       ======================================================================== -->
+    <header class="framer-hk7g5j" aria-label="Primary Navigation & HUD">
+        <!-- Top-Left Brand Logo -->
+        <div class="framer-nk88tz-container">
+            <a href="#home" class="brand-logo-link" data-scroll-target="home">
+                <span class="brand-logo-dot"></span>
+                <span>FIRMA</span>
+            </a>
+        </div>
+
+        <!-- Top-Right Navigation Links & Menu Trigger -->
+        <div class="framer-1wdvtut-container">
+            <nav class="hud-nav-links" aria-label="Section Quick Jump">
+                <button type="button" class="hud-nav-link active" data-scroll-target="home">Home</button>
+                <button type="button" class="hud-nav-link" data-scroll-target="work">Work (8)</button>
+                <button type="button" class="hud-nav-link" data-scroll-target="about">About</button>
+                <button type="button" class="hud-nav-link" data-scroll-target="numbers">Numbers</button>
+                <button type="button" class="hud-nav-link" data-scroll-target="contact">Contact</button>
+            </nav>
+            <button type="button" class="hud-menu-btn" id="openDrawerBtn" aria-label="Open Studio Menu">
+                <span>Menu</span>
+                <span class="hud-burger" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                </span>
+            </button>
+        </div>
+
+        <!-- Bottom-Left Social Icons (.framer-z8d3vr) -->
+        <div class="framer-z8d3vr">
+            <a href="#contact" data-scroll-target="contact" class="social-icon-btn" aria-label="Instagram"
+                title="Instagram">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+            </a>
+            <a href="#contact" data-scroll-target="contact" class="social-icon-btn" aria-label="Dribbble"
+                title="Dribbble">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path
+                        d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32">
+                    </path>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Bottom-Right Scroll Progress Bar -->
+        <div class="hud-progress-wrap">
+            <span class="hud-progress-label" id="hudProgressText">Scroll → 0%</span>
+            <div class="hud-progress-track">
+                <div class="hud-progress-fill" id="hudProgressFill"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================================
+       FULLSCREEN EDITORIAL MENU DRAWER
+       ======================================================================== -->
+    <aside class="nav-drawer" id="navDrawer" aria-hidden="true">
+        <div class="nav-drawer-top">
+            <a href="#home" class="brand-logo-link" data-scroll-target="home">
+                <span class="brand-logo-dot"></span>
+                <span>FIRMA</span>
+            </a>
+            <button type="button" class="hud-menu-btn" id="closeDrawerBtn">
+                <span>Close</span>
+                <span aria-hidden="true">✕</span>
+            </button>
+        </div>
+
+        <div class="nav-drawer-list">
+            <button type="button" class="nav-drawer-item" data-scroll-target="home">
+                <span class="num">01</span>
+                <span>Home</span>
+            </button>
+            <button type="button" class="nav-drawer-item" data-scroll-target="work">
+                <span class="num">02</span>
+                <span>Selected Work (8)</span>
+            </button>
+            <button type="button" class="nav-drawer-item" data-scroll-target="about">
+                <span class="num">03</span>
+                <span>About &amp; Studio</span>
+            </button>
+            <button type="button" class="nav-drawer-item" data-scroll-target="numbers">
+                <span class="num">04</span>
+                <span>Numbers &amp; Impact</span>
+            </button>
+            <button type="button" class="nav-drawer-item" data-scroll-target="contact">
+                <span class="num">05</span>
+                <span>Start a Project</span>
+            </button>
+        </div>
+
+        <div class="nav-drawer-footer">
+            <span>London, United Kingdom — Independent Creative Agency</span>
+            <span>hello@firma.studio</span>
+        </div>
+    </aside>
+
+    <!-- ========================================================================
+       MASTER HORIZONTAL STAGE (#main -> .framer-ll2u5v)
+       ======================================================================== -->
+    <div id="main" data-em-root="true" data-em-id="em-0">
+        <div class="framer-ll2u5v" data-framer-name="Main Container" data-em-id="em-5">
+
+            <!-- ====================================================================
+           SECTION 1: HOME / HERO (.framer-1eiawcr)
+           ==================================================================== -->
+            <section class="framer-1eiawcr" id="home" data-framer-name="Home" data-em-id="em-6">
+                <!-- Hero Text Cluster (.framer-3y1b7i) -->
+                <div class="framer-3y1b7i" data-framer-name="Text Container" data-em-id="em-7">
+                    <!-- Left Kinetic Headline: "Let's create [ideas | brands | products | design | things]" -->
+                    <div class="framer-5tvmqk-container" data-em-id="em-16">
+                        <div class="framer-J6ugj" data-em-id="em-17">
+                            <div class="framer-1ebgzuc" data-em-id="em-18">
+                                <h2 class="framer-text framer-styles-preset-19md8ao" id="staticHeadlinePrefix"
+                                    data-em-id="em-19">Let’s create</h2>
+                            </div>
+
+                            <!-- 5 Cycling Word Slots with Exact Framer Color Tokens -->
+                            <div class="kinetic-word-slot" data-word="ideas" style="color: rgb(255, 122, 110);"
+                                data-em-id="em-33">
+                                <h2 class="framer-text framer-styles-preset-19md8ao">ideas</h2>
+                            </div>
+                            <div class="kinetic-word-slot" data-word="brands" style="color: rgb(32, 201, 131);"
+                                data-em-id="em-41">
+                                <h2 class="framer-text framer-styles-preset-19md8ao">brands</h2>
+                            </div>
+                            <div class="kinetic-word-slot" data-word="products" style="color: rgb(255, 135, 173);"
+                                data-em-id="em-50">
+                                <h2 class="framer-text framer-styles-preset-19md8ao">products</h2>
+                            </div>
+                            <div class="kinetic-word-slot" data-word="design" style="color: rgb(107, 83, 224);"
+                                data-em-id="em-61">
+                                <h2 class="framer-text framer-styles-preset-19md8ao">design</h2>
+                            </div>
+                            <div class="kinetic-word-slot active" data-word="things" style="color: rgb(0, 0, 0);"
+                                data-em-id="em-70">
+                                <h2 class="framer-text framer-styles-preset-19md8ao">things</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Sub-Cluster: "together." + Subcopy -->
+                    <div class="framer-1kfwg09" data-framer-name="Text Container" data-em-id="em-9">
+                        <div class="framer-dnb8d0" data-em-id="em-10">
+                            <p class="together-text" data-em-id="em-11">together.</p>
+                        </div>
+                        <div class="framer-su7jo2" data-em-id="em-12">
+                            <p class="framer-text framer-styles-preset-l27xre" data-em-id="em-13">
+                                We help businesses find their voice, shape their identity, and&nbsp;connect with their
+                                audience. <strong>Less talk. More craft.</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Giant "FIRMA" Wordmark (.framer-rqqsrm) -->
+                <div class="framer-rqqsrm" id="rqqsrm" tabindex="0" role="button" aria-label="Firma Wordmark"
+                    data-em-id="em-80">
+                    <div class="framer-jcul6d" data-em-id="em-81">
+                        <p class="firma-giant-wordmark" data-em-id="em-82">
+                            <span>F</span><span>I</span><span>R</span><span>M</span><span>A</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Lighten Blend Video Overlay masking into the black "FIRMA" letterforms -->
+                <div class="framer-1gqk893" data-framer-name="Video Container" data-em-id="em-89">
+                    <video src="https://framerusercontent.com/assets/f2KpBvL8NEdg3mMuHN7FP9fRv4.mp4" loop preload="auto"
+                        muted playsinline autoplay data-em-id="em-91"></video>
+                </div>
+            </section>
+
+            <!-- ====================================================================
+           SECTION 2: WORK / PROJECTS (.framer-hu1ibh)
+           ==================================================================== -->
+            <section class="framer-hu1ibh" id="work" data-framer-name="Work" data-em-id="em-92">
+                <!-- Section Headline ("Our Projects (8)") -->
+                <div class="framer-140udb4" data-framer-name="Headline" data-em-id="em-93">
+                    <div class="framer-gdv1k2" data-framer-name="Text Container" data-em-id="em-94">
+                        <div class="framer-1ea6gec" data-em-id="em-95">
+                            <h2 class="framer-text framer-styles-preset-1cinv1t" data-em-id="em-96">Our</h2>
+                        </div>
+                        <div class="framer-1e4fpb7" id="projectsParallaxWord" style="transform: translateX(120px);"
+                            data-em-id="em-97">
+                            <h1 class="framer-text framer-styles-preset-1cinv1t" data-em-id="em-98">Projects</h1>
+                        </div>
+                    </div>
+                    <div class="framer-9cungf" id="projectsParallaxCount" style="transform: translateX(60px);"
+                        data-em-id="em-99">
+                        <h2 class="framer-text framer-styles-preset-19md8ao"
+                            style="color: var(--token-a525be18-f9c7-47af-a849-88cc020dd73e);" data-em-id="em-100">(8)
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- Horizontal Project Cards Row (.framer-rzh0t5) -->
+                <div class="framer-rzh0t5" data-em-id="em-101">
+                    <!-- Project 1: Common Future Co. -->
+                    <article class="framer-1fpfh1m" data-em-id="em-102">
+                        <a href="#case-study-1" class="framer-87llmc" data-parallax-card
+                            data-case-title="Common Future Co." data-case-category="Strategy / Digital"
+                            data-case-img="https://framerusercontent.com/images/B4jxrHJqCYeKMdfyNVrqx2Gp4.jpg"
+                            data-case-summary="Common Future Co. came to us with a big mission but little clarity on how to communicate it. We began by rethinking their messaging, positioning them as forward-thinking yet accessible, and crafted a cohesive digital platform that increased partner inquiries by 140%."
+                            data-em-id="em-103">
+                            <img class="parallax-img-inner"
+                                src="https://framerusercontent.com/images/B4jxrHJqCYeKMdfyNVrqx2Gp4.jpg"
+                                alt="Common Future Co."
+                                onerror="this.src='https://placehold.co/900x900/1a1a1a/ffffff?text=Common+Future+Co.'"
+                                data-em-id="em-107" />
+                            <span class="project-hover-badge">Explore Case Study ↗</span>
+                        </a>
+
+                        <div class="framer-1hy1jw9" data-framer-name="Project Description" data-em-id="em-108">
+                            <div class="framer-1jh4nio" data-em-id="em-110">
+                                <p class="framer-text framer-styles-preset-1cpyfq7" data-em-id="em-112">Strategy /
+                                    Digital</p>
+                                <div class="framer-yh7v6h" data-em-id="em-113">
+                                    <h2 class="framer-text framer-styles-preset-19md8ao" data-em-id="em-115">Common
+                                        Future&nbsp;Co.</h2>
+                                    <p class="framer-text framer-styles-preset-l27xre" data-em-id="em-117">
+                                        Common Future Co. came to us with a big mission but little clarity on how to
+                                        communicate it. We began by rethinking their messaging, positioning them as
+                                        forward-thinking yet accessible.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <button type="button" class="framer-8azpp" data-case-title="Common Future Co."
+                                data-case-category="Strategy / Digital"
+                                data-case-img="https://framerusercontent.com/images/B4jxrHJqCYeKMdfyNVrqx2Gp4.jpg"
+                                data-case-summary="Common Future Co. came to us with a big mission but little clarity on how to communicate it. We began by rethinking their messaging, positioning them as forward-thinking yet accessible, and crafted a cohesive digital platform that increased partner inquiries by 140%."
+                                data-em-id="em-120">
+                                <div class="framer-rsewn" data-em-id="em-121">
+                                    <div class="framer-1w0gh8b-container" data-em-id="em-122">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="18"
+                                            height="18" fill="currentColor">
+                                            <path
+                                                d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="framer-1t9chrp" data-em-id="em-127">
+                                    <p class="framer-text framer-styles-preset-l27xre"><strong>Case Study</strong></p>
+                                    <span class="framer-1843zhm" data-em-id="em-131"></span>
+                                </div>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Lumen Path Studio -->
+                    <article class="framer-1fpfh1m" data-em-id="em-132">
+                        <a href="#case-study-2" class="framer-87llmc" data-parallax-card
+                            data-case-title="Lumen Path Studio" data-case-category="Web / Creative Direction"
+                            data-case-img="https://framerusercontent.com/images/PfiGU0hjTzAbR0PsKPK9FkdXHzc.jpg"
+                            data-case-summary="Lumen Path Studio, a team of visual storytellers, needed a website to showcase their cinematic work. We designed an editorial portfolio site that feels alive and engaging, pairing fluid motion transitions with tactile typography."
+                            data-em-id="em-133">
+                            <img class="parallax-img-inner"
+                                src="https://framerusercontent.com/images/PfiGU0hjTzAbR0PsKPK9FkdXHzc.jpg"
+                                alt="Lumen Path Studio"
+                                onerror="this.src='https://placehold.co/900x900/262626/ffffff?text=Lumen+Path+Studio'"
+                                data-em-id="em-137" />
+                            <span class="project-hover-badge">Explore Case Study ↗</span>
+                        </a>
+
+                        <div class="framer-1hy1jw9" data-framer-name="Project Description" data-em-id="em-138">
+                            <div class="framer-1jh4nio" data-em-id="em-140">
+                                <p class="framer-text framer-styles-preset-1cpyfq7" data-em-id="em-142">Web / Creative
+                                    Direction</p>
+                                <div class="framer-yh7v6h" data-em-id="em-143">
+                                    <h2 class="framer-text framer-styles-preset-19md8ao" data-em-id="em-145">Lumen Path
+                                        Studio</h2>
+                                    <p class="framer-text framer-styles-preset-l27xre" data-em-id="em-147">
+                                        Lumen Path Studio, a team of visual storytellers, needed a website to showcase
+                                        their cinematic work. We designed a portfolio site that feels alive and
+                                        engaging.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <button type="button" class="framer-8azpp" data-case-title="Lumen Path Studio"
+                                data-case-category="Web / Creative Direction"
+                                data-case-img="https://framerusercontent.com/images/PfiGU0hjTzAbR0PsKPK9FkdXHzc.jpg"
+                                data-case-summary="Lumen Path Studio, a team of visual storytellers, needed a website to showcase their cinematic work. We designed an editorial portfolio site that feels alive and engaging, pairing fluid motion transitions with tactile typography."
+                                data-em-id="em-150">
+                                <div class="framer-rsewn" data-em-id="em-151">
+                                    <div class="framer-1w0gh8b-container" data-em-id="em-152">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="18"
+                                            height="18" fill="currentColor">
+                                            <path
+                                                d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="framer-1t9chrp" data-em-id="em-157">
+                                    <p class="framer-text framer-styles-preset-l27xre"><strong>Case Study</strong></p>
+                                    <span class="framer-1843zhm" data-em-id="em-161"></span>
+                                </div>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Paper Bloom Collective -->
+                    <article class="framer-1fpfh1m" data-em-id="em-162">
+                        <a href="#case-study-3" class="framer-87llmc" data-parallax-card
+                            data-case-title="Paper Bloom Collective" data-case-category="Visual Identity / Web"
+                            data-case-img="https://framerusercontent.com/images/n4sFqqtcyXavdexSkTFwp9738RY.jpg"
+                            data-case-summary="Paper Bloom Collective wanted to create more than a shop — they wanted an experience. Our goal was to translate their offline tactile charm into a modern digital space with custom print-inspired grids and bespoke packaging."
+                            data-em-id="em-163">
+                            <img class="parallax-img-inner"
+                                src="https://framerusercontent.com/images/n4sFqqtcyXavdexSkTFwp9738RY.jpg"
+                                alt="Paper Bloom Collective"
+                                onerror="this.src='https://placehold.co/900x900/333333/ffffff?text=Paper+Bloom+Collective'"
+                                data-em-id="em-167" />
+                            <span class="project-hover-badge">Explore Case Study ↗</span>
+                        </a>
+
+                        <div class="framer-1hy1jw9" data-framer-name="Project Description" data-em-id="em-168">
+                            <div class="framer-1jh4nio" data-em-id="em-170">
+                                <p class="framer-text framer-styles-preset-1cpyfq7" data-em-id="em-172">Visual Identity
+                                    / Web</p>
+                                <div class="framer-yh7v6h" data-em-id="em-173">
+                                    <h2 class="framer-text framer-styles-preset-19md8ao" data-em-id="em-175">Paper Bloom
+                                        Collective</h2>
+                                    <p class="framer-text framer-styles-preset-l27xre" data-em-id="em-177">
+                                        Paper Bloom Collective wanted to create more than a shop — they wanted an
+                                        experience. Our goal was to translate their offline charm into a modern digital
+                                        space.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <button type="button" class="framer-8azpp" data-case-title="Paper Bloom Collective"
+                                data-case-category="Visual Identity / Web"
+                                data-case-img="https://framerusercontent.com/images/n4sFqqtcyXavdexSkTFwp9738RY.jpg"
+                                data-case-summary="Paper Bloom Collective wanted to create more than a shop — they wanted an experience. Our goal was to translate their offline tactile charm into a modern digital space with custom print-inspired grids and bespoke packaging."
+                                data-em-id="em-180">
+                                <div class="framer-rsewn" data-em-id="em-181">
+                                    <div class="framer-1w0gh8b-container" data-em-id="em-182">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="18"
+                                            height="18" fill="currentColor">
+                                            <path
+                                                d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="framer-1t9chrp" data-em-id="em-187">
+                                    <p class="framer-text framer-styles-preset-l27xre"><strong>Case Study</strong></p>
+                                    <span class="framer-1843zhm" data-em-id="em-191"></span>
+                                </div>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ====================================================================
+           SECTION 3: ABOUT (.framer-ayof2z)
+           ==================================================================== -->
+            <section class="framer-ayof2z" id="about" data-framer-name="About" data-em-id="em-192">
+                <!-- Rotated Vertical Continuous Marquee ("About — ") -->
+                <div class="vertical-marquee-rail" data-framer-name="Ticker" data-em-id="em-193">
+                    <div class="vertical-marquee-rotator" data-em-id="em-194">
+                        <div class="marquee-track" data-marquee-text="About — " data-marquee-speed="100"
+                            data-em-id="em-196"></div>
+                    </div>
+                </div>
+
+                <!-- Portrait 1: Leo Marten (.framer-1dov1j3) -->
+                <a href="#about" class="framer-1dov1j3" data-framer-name="Person 1" data-em-id="em-227">
+                    <img class="portrait-img"
+                        src="https://framerusercontent.com/images/KYTWJ5ZHXacYzsc7ACsbCjrflA4.png?width=1100&height=1668"
+                        alt="Leo Marten, CEO & Partner at Firma"
+                        onerror="this.src='https://placehold.co/550x834/e5e5e5/111111?text=Leo+Marten'"
+                        data-em-id="em-229" />
+                </a>
+
+                <!-- Editorial Quote & Agency Copy (.framer-6ehdsr) -->
+                <div class="framer-6ehdsr" data-em-id="em-230">
+                    <div class="framer-1x40bvl" data-framer-name="Quote" data-em-id="em-231">
+                        <h3 class="framer-text framer-styles-preset-1xqhpog" id="agencyQuote" data-em-id="em-234">
+                            “Good design is never just decoration — it’s how people understand, remember, and trust your
+                            brand. At Firma, <span class="quote-highlight" data-em-id="em-254">we make sure every detail
+                                tells the right story.”</span>
+                        </h3>
+                        <p class="framer-text framer-styles-preset-1cpyfq7" data-em-id="em-266">— Leo Marten, CEO &amp;
+                            Partner</p>
+                    </div>
+
+                    <div class="framer-1psfzxs" data-framer-name="Text Container" data-em-id="em-267">
+                        <div class="framer-1ldwb32" data-em-id="em-269">
+                            <p class="framer-text framer-styles-preset-l27xre" data-em-id="em-270">
+                                We’re Firma — an independent creative agency based in London. <strong>We help brands
+                                    shape their identity,</strong> tell their story, and create work that connects
+                                across every touchpoint.
+                            </p>
+                        </div>
+
+                        <div class="framer-g9c7nn" data-em-id="em-273">
+                            <p class="framer-text framer-styles-preset-l27xre" data-em-id="em-276">
+                                We work closely with our clients to build brands that last and&nbsp;experiences that
+                                matter.
+                            </p>
+
+                            <button type="button" class="framer-8azpp" data-scroll-target="numbers" data-em-id="em-279">
+                                <div class="framer-rsewn" data-em-id="em-280">
+                                    <div class="framer-1w0gh8b-container" data-em-id="em-281">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="18"
+                                            height="18" fill="currentColor">
+                                            <path
+                                                d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="framer-1t9chrp" data-em-id="em-286">
+                                    <p class="framer-text framer-styles-preset-l27xre"><strong>About Us</strong></p>
+                                    <span class="framer-1843zhm" data-em-id="em-290"></span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 2: Tomas Reed (.framer-1d7mntb) -->
+                <div class="framer-1d7mntb" data-framer-name="Person 2" data-em-id="em-291">
+                    <a href="#about" class="framer-e443j8 team-portrait-link" data-em-id="em-292">
+                        <img class="portrait-img"
+                            src="https://framerusercontent.com/images/8TDGmZV5xVOTzasaqVoUTWs9oI.png?width=722&height=1520"
+                            alt="Tomas Reed, Lead Developer"
+                            onerror="this.src='https://placehold.co/360x760/e5e5e5/111111?text=Tomas+Reed'"
+                            data-em-id="em-294" />
+                    </a>
+                    <a href="#about" class="framer-1fqqz6j" data-em-id="em-277">
+                        <span class="team-name">Tomas Reed</span>
+                        <span class="team-role">Lead Developer</span>
+                    </a>
+                </div>
+
+                <!-- Team Member 3: Clara Vance (.framer-162puls) -->
+                <div class="framer-162puls" data-framer-name="Person 3" data-em-id="em-298">
+                    <a href="#about" class="framer-gxetf6 team-portrait-link" data-em-id="em-284">
+                        <img class="portrait-img"
+                            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85"
+                            alt="Clara Vance, Creative Director"
+                            onerror="this.src='https://placehold.co/480x760/e5e5e5/111111?text=Clara+Vance'"
+                            data-em-id="em-286" />
+                    </a>
+                    <a href="#about" class="framer-15pw4xx" data-em-id="em-287">
+                        <span class="team-name">Clara Vance</span>
+                        <span class="team-role">Creative Director</span>
+                    </a>
+                </div>
+
+                <!-- Team Member 4: Elena Rostova (.framer-12wvgcg) -->
+                <div class="framer-12wvgcg" data-framer-name="Person 4" data-em-id="em-302">
+                    <a href="#about" class="framer-1i52p6q team-portrait-link" data-em-id="em-294b">
+                        <img class="portrait-img"
+                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85"
+                            alt="Marcus Sterling, Head of Brand Strategy"
+                            onerror="this.src='https://placehold.co/500x760/e5e5e5/111111?text=Marcus+Sterling'" />
+                    </a>
+                    <a href="#about" class="framer-1ek80vr" data-em-id="em-297">
+                        <span class="team-name">Marcus Sterling</span>
+                        <span class="team-role">Head of Brand Strategy</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- ====================================================================
+           SECTION 4: DARK SHOWREEL INTERLUDE (.framer-1e7e9zp)
+           ==================================================================== -->
+            <section class="framer-1e7e9zp" id="showreel" data-framer-name="Dark Stage" data-em-id="em-304">
+                <div class="framer-lu15q6-container" data-em-id="em-306">
+                    <video id="showreelBgVideo"
+                        src="https://framerusercontent.com/assets/A8JoP81p2TLfJKOzWSMEl2oI7k.mp4" loop preload="auto"
+                        muted playsinline autoplay data-em-id="em-323"></video>
+                </div>
+
+                <div class="framer-59p0bq-container" data-em-id="em-308">
+                    <span class="dark-stage-eyebrow">Studio Showreel — 2024 / 2026</span>
+                    <h2 class="dark-stage-headline">
+                        Crafting <em>iconic brands</em> for ambitious founders.
+                    </h2>
+                    <button type="button" class="showreel-pill-btn" id="openShowreelModal">
+                        <span>▶</span>
+                        <span>Watch Full Showreel</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ====================================================================
+           SECTION 5: NUMBERS / METRICS (.framer-1mq18dq)
+           ==================================================================== -->
+            <section class="framer-1mq18dq" id="numbers" data-framer-name="Numbers" data-em-id="em-333">
+                <!-- Rotated Vertical Continuous Marquee ("Numbers — ") -->
+                <div class="vertical-marquee-rail" data-framer-name="Ticker" data-em-id="em-334">
+                    <div class="vertical-marquee-rotator">
+                        <div class="marquee-track" data-marquee-text="Numbers — " data-marquee-speed="100"
+                            data-em-id="em-337"></div>
+                    </div>
+                </div>
+
+                <!-- Intro Copy (.framer-17qdm1b) -->
+                <div class="framer-17qdm1b" data-em-id="em-379">
+                    <p class="framer-text framer-styles-preset-1kgyrw7" data-em-id="em-382">
+                        Some numbers we’re proud of — not for bragging, <strong>but because behind each one is a story,
+                            a late night, and a client who trusted us.</strong>
+                    </p>
+                </div>
+
+                <!-- Animated Caveat Stat Counters (.framer-1ao7kmi) -->
+                <div class="framer-1ao7kmi" data-em-id="em-396">
+                    <!-- Counter 1: 35+ -->
+                    <div class="framer-15ebbkb" data-em-id="em-397">
+                        <p class="stat-caveat-number" data-counter-target="35" data-counter-suffix="+"
+                            data-em-id="em-403">0+</p>
+                        <h3 class="stat-title">Brands Launched</h3>
+                        <p class="stat-desc">From early-stage startups to global rebrands crafted with precision.</p>
+                    </div>
+
+                    <!-- Counter 2: 98% -->
+                    <div class="framer-15ebbkb" data-em-id="em-410">
+                        <p class="stat-caveat-number" data-counter-target="98" data-counter-suffix="%"
+                            data-em-id="em-415">0%</p>
+                        <h3 class="stat-title">Client Retention</h3>
+                        <p class="stat-desc">Long-term partnerships built on transparency, trust, and measurable impact.
+                        </p>
+                    </div>
+
+                    <!-- Counter 3: 14 -->
+                    <div class="framer-15ebbkb" data-em-id="em-421">
+                        <p class="stat-caveat-number" data-counter-target="14" data-counter-suffix=""
+                            data-em-id="em-426">0</p>
+                        <h3 class="stat-title">Design Awards</h3>
+                        <p class="stat-desc">Recognized internationally for digital craft, typography, and brand
+                            systems.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====================================================================
+           SECTION 6: OUTRO / CONTACT CTA (.framer-outro)
+           ==================================================================== -->
+            <section class="framer-outro" id="contact" data-framer-name="Contact">
+                <div class="outro-headline-block">
+                    <h2 class="outro-serif">Let’s start</h2>
+                    <p class="outro-script">a conversation.</p>
+                </div>
+
+                <div class="outro-actions">
+                    <button type="button" class="framer-8azpp outro-cta-light" id="copyEmailAction">
+                        <div class="framer-rsewn">
+                            <div class="framer-1w0gh8b-container">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="18" height="18"
+                                    fill="currentColor">
+                                    <path
+                                        d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="framer-1t9chrp">
+                            <p class="framer-text framer-styles-preset-l27xre" style="color: #ffffff;"><strong
+                                    style="color: #ffffff;">Start a Project</strong></p>
+                            <span class="framer-1843zhm"></span>
+                        </div>
+                    </button>
+
+                    <button type="button" class="copy-email-btn" id="copyEmailPill">
+                        <span>hello@firma.studio</span>
+                        <span aria-hidden="true">⧉</span>
+                    </button>
+
+                    <button type="button" class="copy-email-btn" data-scroll-target="home">
+                        <span>← Back to Start</span>
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- ========================================================================
+       INTERACTIVE CASE STUDY & SHOWREEL MODAL
+       ======================================================================== -->
+    <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-card">
+            <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Close Modal">✕</button>
+            <div id="modalMediaContainer"></div>
+            <div class="modal-body">
+                <p class="framer-styles-preset-1cpyfq7" id="modalCategory"></p>
+                <h2 class="framer-styles-preset-19md8ao" id="modalTitle"
+                    style="font-size: 40px; line-height: 1.1; letter-spacing: -0.03em;"></h2>
+                <p class="framer-styles-preset-l27xre" id="modalSummary"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clipboard Toast Notification -->
+    <div class="toast-banner" id="toastBanner" role="status" aria-live="polite">
+        Copied hello@firma.studio to clipboard
+    </div>
+
+    <!-- ========================================================================
+       DECOMPILED RUNTIME LOGIC & INTERACTIVE MOTION ENGINE
+       ======================================================================== -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            /* ----------------------------------------------------------------------
+               1. HORIZONTAL LENIS SMOOTH SCROLL + WHEEL-TO-HORIZONTAL ENGINE
+               ---------------------------------------------------------------------- */
+            let lenisInstance = null;
+            let scrollDirection = 1; // 1 = right, -1 = left
+            let lastScrollX = window.scrollX || 0;
+
+            if (typeof Lenis !== "undefined") {
+                try {
+                    lenisInstance = new Lenis({
+                        orientation: "horizontal",
+                        gestureOrientation: "both",
+                        lerp: 0.1,
+                        duration: 1.2,
+                        smoothWheel: true,
+                        wheelMultiplier: 1.05,
+                        touchMultiplier: 1.5
+                    });
+
+                    function lenisRaf(time) {
+                        lenisInstance.raf(time);
+                        requestAnimationFrame(lenisRaf);
+                    }
+                    requestAnimationFrame(lenisRaf);
+                } catch (err) {
+                    console.warn("Lenis fallback active:", err);
+                }
+            }
+
+            // Fallback smooth wheel-to-horizontal mapper if Lenis doesn't intercept
+            if (!lenisInstance) {
+                let targetX = window.scrollX || 0;
+                let currentX = targetX;
+
+                window.addEventListener(
+                    "wheel",
+                    (e) => {
+                        const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+                        if (delta !== 0) {
+                            e.preventDefault();
+                            const maxScroll = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+                            targetX = Math.max(0, Math.min(maxScroll, targetX + delta));
+                        }
+                    },
+                    { passive: false }
+                );
+
+                function smoothScrollFallback() {
+                    currentX += (targetX - currentX) * 0.1;
+                    if (Math.abs(targetX - currentX) > 0.2) {
+                        window.scrollTo(currentX, 0);
+                    }
+                    requestAnimationFrame(smoothScrollFallback);
+                }
+                requestAnimationFrame(smoothScrollFallback);
+            }
+
+            // Smooth anchor navigation across horizontal sections
+            function scrollToSection(id) {
+                const target = document.getElementById(id);
+                if (!target) return;
+                const rect = target.getBoundingClientRect();
+                const destinationX = window.scrollX + rect.left;
+
+                if (lenisInstance) {
+                    lenisInstance.scrollTo(destinationX, { duration: 1.35 });
+                } else {
+                    window.scrollTo({ left: destinationX, behavior: "smooth" });
+                }
+            }
+
+            document.querySelectorAll("[data-scroll-target]").forEach((trigger) => {
+                trigger.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    const targetId = trigger.getAttribute("data-scroll-target");
+                    closeDrawer();
+                    scrollToSection(targetId);
+                });
+            });
+
+            /* ----------------------------------------------------------------------
+               2. KINETIC BLUR-STAGGER WORD CYCLER (WAAPI — Section 5.4)
+                  "Let's create [ideas | brands | products | design | things]"
+               ---------------------------------------------------------------------- */
+            const wordSlots = Array.from(document.querySelectorAll(".kinetic-word-slot"));
+            const framerSpringEasing =
+                "linear(0 0%, 0.0063 1.27%, 0.0234 2.53%, 0.0488 3.8%, 0.0805 5.06%, 0.1168 6.33%, 0.1562 7.59%, 0.1977 8.86%, 0.2404 10.13%, 0.2833 11.39%, 0.3261 12.66%, 0.3681 13.92%, 0.409 15.19%, 0.4487 16.46%, 0.4867 17.72%, 0.5231 18.99%, 0.5577 20.25%, 0.5904 21.52%, 0.6214 22.78%, 0.6504 24.05%, 0.6777 25.32%, 0.7032 26.58%, 0.727 27.85%, 0.7492 29.11%, 0.7698 30.38%, 0.7889 31.65%, 0.8066 32.91%, 0.8229 34.18%, 0.838 35.44%, 0.852 36.71%, 0.8648 37.97%, 0.8766 39.24%, 0.8874 40.51%, 0.8974 41.77%, 0.9065 43.04%, 0.9148 44.3%, 0.9225 45.57%, 0.9295 46.84%, 0.9359 48.1%, 0.9417 49.37%, 0.9471 50.63%, 0.952 51.9%, 0.9564 53.16%, 0.9604 54.43%, 0.9641 55.7%, 0.9675 56.96%, 0.9705 58.23%, 0.9733 59.49%, 0.9758 60.76%, 0.9781 62.03%, 0.9802 63.29%, 0.9821 64.56%, 0.9838 65.82%, 0.9853 67.09%, 0.9867 68.35%, 0.988 69.62%, 0.9892 70.89%, 0.9902 72.15%, 0.9912 73.42%, 0.992 74.68%, 0.9928 75.95%, 0.9935 77.22%, 0.9941 78.48%, 0.9947 79.75%, 0.9952 81.01%, 0.9957 82.28%, 0.9961 83.54%, 0.9965 84.81%, 0.9968 86.08%, 0.9971 87.34%, 0.9974 88.61%, 0.9977 89.87%, 0.9979 91.14%, 0.9981 92.41%, 0.9983 93.67%, 0.9985 94.94%, 0.9986 96.2%, 0.9988 97.47%, 0.9989 98.73%, 1 100%)";
+
+            // Split each cycling word into individual character spans
+            wordSlots.forEach((slot) => {
+                const h2 = slot.querySelector("h2");
+                const rawText = h2.textContent.trim();
+                h2.innerHTML = "";
+                for (const ch of rawText) {
+                    const span = document.createElement("span");
+                    span.className = "char-span";
+                    span.textContent = ch;
+                    h2.appendChild(span);
+                }
+            });
+
+            let currentWordIndex = 0;
+
+            function animateWordIn(slot) {
+                wordSlots.forEach((s) => s.classList.remove("active"));
+                slot.classList.add("active");
+                const chars = slot.querySelectorAll(".char-span");
+                chars.forEach((ch, idx) => {
+                    ch.animate(
+                        [
+                            { opacity: 0, filter: "blur(10px)", transform: "translateY(12px)" },
+                            { opacity: 1, filter: "blur(0px)", transform: "translateY(0px)" }
+                        ],
+                        {
+                            duration: 750,
+                            delay: idx * 50, // Exact 50ms character stagger from Section 5.4
+                            easing: framerSpringEasing,
+                            fill: "both"
+                        }
+                    );
+                });
+            }
+
+            function animateWordOut(slot) {
+                const chars = slot.querySelectorAll(".char-span");
+                chars.forEach((ch, idx) => {
+                    ch.animate(
+                        [
+                            { opacity: 1, filter: "blur(0px)", transform: "translateY(0px)" },
+                            { opacity: 0, filter: "blur(10px)", transform: "translateY(-10px)" }
+                        ],
+                        {
+                            duration: 450,
+                            delay: idx * 30,
+                            easing: "cubic-bezier(0.5, 0, 0.88, 0.77)",
+                            fill: "both"
+                        }
+                    );
+                });
+            }
+
+            if (wordSlots.length > 0) {
+                animateWordIn(wordSlots[0]);
+                setInterval(() => {
+                    const prevSlot = wordSlots[currentWordIndex];
+                    animateWordOut(prevSlot);
+                    currentWordIndex = (currentWordIndex + 1) % wordSlots.length;
+                    const nextSlot = wordSlots[currentWordIndex];
+                    setTimeout(() => {
+                        animateWordIn(nextSlot);
+                    }, 320);
+                }, 2800);
+            }
+
+            /* ----------------------------------------------------------------------
+               3. CONTINUOUS DIRECTION-REVERSING MARQUEES (Component y — Section 2.3)
+                  ("About — " and "Numbers — ")
+               ---------------------------------------------------------------------- */
+            const marqueeTracks = Array.from(document.querySelectorAll(".marquee-track")).map((track) => {
+                const text = track.getAttribute("data-marquee-text") || "About — ";
+                const speed = parseFloat(track.getAttribute("data-marquee-speed") || "100");
+                track.innerHTML = "";
+
+                // Populate 12 seamless repetitions
+                for (let i = 0; i < 12; i++) {
+                    const item = document.createElement("div");
+                    item.className = "marquee-item";
+                    item.innerHTML = `<span class="marquee-word">${text}</span><span class="marquee-gap"></span>`;
+                    track.appendChild(item);
+                }
+
+                const firstItem = track.querySelector(".marquee-item");
+                return {
+                    el: track,
+                    firstItem,
+                    speed,
+                    offset: 0
+                };
+            });
+
+            let lastFrameTime = performance.now();
+            function marqueeTicker(now) {
+                const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+                lastFrameTime = now;
+
+                for (const m of marqueeTracks) {
+                    const unitWidth = m.firstItem ? m.firstItem.offsetWidth : 800;
+                    if (unitWidth > 0) {
+                        m.offset -= scrollDirection * m.speed * dt;
+                        if (m.offset <= -unitWidth) m.offset += unitWidth;
+                        if (m.offset > 0) m.offset -= unitWidth;
+                        m.el.style.transform = `translateX(${m.offset}px)`;
+                    }
+                }
+                requestAnimationFrame(marqueeTicker);
+            }
+            requestAnimationFrame(marqueeTicker);
+
+            /* ----------------------------------------------------------------------
+               4. HORIZONTAL SCROLL PARALLAX, PROGRESS BAR & VIDEO SCRUB
+               ---------------------------------------------------------------------- */
+            const parallaxCards = Array.from(document.querySelectorAll("[data-parallax-card]"));
+            const projectsWord = document.getElementById("projectsParallaxWord");
+            const projectsCount = document.getElementById("projectsParallaxCount");
+            const hudProgressFill = document.getElementById("hudProgressFill");
+            const hudProgressText = document.getElementById("hudProgressText");
+            const navLinks = Array.from(document.querySelectorAll(".hud-nav-link"));
+            const sections = ["home", "work", "about", "numbers", "contact"].map((id) =>
+                document.getElementById(id)
+            );
+
+            function updateScrollEffects() {
+                const currentScrollX = window.scrollX || document.documentElement.scrollLeft || 0;
+                if (currentScrollX > lastScrollX + 0.5) {
+                    scrollDirection = 1;
+                } else if (currentScrollX < lastScrollX - 0.5) {
+                    scrollDirection = -1;
+                }
+                lastScrollX = currentScrollX;
+
+                const maxScroll = Math.max(1, document.documentElement.scrollWidth - window.innerWidth);
+                const progress = Math.max(0, Math.min(1, currentScrollX / maxScroll));
+
+                if (hudProgressFill) {
+                    hudProgressFill.style.width = `${(progress * 100).toFixed(2)}%`;
+                }
+                if (hudProgressText) {
+                    hudProgressText.textContent = `Scroll → ${Math.round(progress * 100)}%`;
+                }
+
+                // Exact Component p Horizontal Image Parallax Formula
+                const vw = window.innerWidth;
+                for (const card of parallaxCards) {
+                    const img = card.querySelector(".parallax-img-inner");
+                    if (!img) continue;
+                    const rect = card.getBoundingClientRect();
+                    const w = rect.width;
+                    const r = vw - rect.left;
+                    const i = -rect.right;
+                    const a = vw + w;
+                    let s = 0;
+                    if (r >= 0 && i <= 0) {
+                        s = r / a;
+                    } else if (r < 0) {
+                        s = 0;
+                    } else if (i > 0) {
+                        s = 1;
+                    }
+                    const u = s * 200;
+                    img.style.transform = `translateX(${-u}px)`;
+                }
+
+                // Headline Parallax Drift ("Projects" & "(8)")
+                const workSection = document.getElementById("work");
+                if (workSection && projectsWord && projectsCount) {
+                    const wRect = workSection.getBoundingClientRect();
+                    const entryProgress = Math.max(0, Math.min(1, (vw - wRect.left) / (vw * 0.9)));
+                    projectsWord.style.transform = `translateX(${(1 - entryProgress) * 140}px)`;
+                    projectsCount.style.transform = `translateX(${(1 - entryProgress) * 70}px)`;
+                }
+
+                // Active Nav Link Highlight
+                let activeId = "home";
+                for (const sec of sections) {
+                    if (!sec) continue;
+                    const sRect = sec.getBoundingClientRect();
+                    if (sRect.left <= vw * 0.45) {
+                        activeId = sec.id;
+                    }
+                }
+                navLinks.forEach((btn) => {
+                    btn.classList.toggle("active", btn.getAttribute("data-scroll-target") === activeId);
+                });
+            }
+
+            window.addEventListener("scroll", updateScrollEffects, { passive: true });
+            window.addEventListener("resize", updateScrollEffects, { passive: true });
+            updateScrollEffects();
+
+            /* ----------------------------------------------------------------------
+               5. WORD-BY-WORD QUOTE BLUR REVEAL (Section 4.5 — h3.framer-qgh9xe)
+               ---------------------------------------------------------------------- */
+            const quoteEl = document.getElementById("agencyQuote");
+            if (quoteEl) {
+                function wrapWordsInNode(node) {
+                    if (node.nodeType === Node.TEXT_NODE) {
+                        const parts = node.textContent.split(/(\s+)/);
+                        const frag = document.createDocumentFragment();
+                        for (const part of parts) {
+                            if (!part) continue;
+                            if (/^\s+$/.test(part)) {
+                                frag.appendChild(document.createTextNode(part));
+                            } else {
+                                const span = document.createElement("span");
+                                span.className = "quote-word";
+                                span.textContent = part;
+                                frag.appendChild(span);
+                            }
+                        }
+                        node.parentNode.replaceChild(frag, node);
+                    } else if (node.nodeType === Node.ELEMENT_NODE) {
+                        Array.from(node.childNodes).forEach(wrapWordsInNode);
+                    }
+                }
+
+                wrapWordsInNode(quoteEl);
+                const wordSpans = quoteEl.querySelectorAll(".quote-word");
+                wordSpans.forEach((w, idx) => {
+                    w.style.transitionDelay = `${idx * 35}ms`;
+                });
+
+                const quoteObserver = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                quoteEl.classList.add("quote-revealed");
+                                quoteObserver.unobserve(quoteEl);
+                            }
+                        });
+                    },
+                    { threshold: 0.25 }
+                );
+                quoteObserver.observe(quoteEl);
+            }
+
+            /* ----------------------------------------------------------------------
+               6. ANIMATED CAVEAT STAT COUNTERS (35+, 98%, 14 — Section 2.3)
+               ---------------------------------------------------------------------- */
+            const counterEls = Array.from(document.querySelectorAll("[data-counter-target]"));
+            const counterObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        const el = entry.target;
+                        if (el.dataset.animated === "true") return;
+                        el.dataset.animated = "true";
+
+                        const targetVal = parseInt(el.getAttribute("data-counter-target"), 10) || 0;
+                        const suffix = el.getAttribute("data-counter-suffix") || "";
+                        const duration = 1200; // Exact 1.2s tween from Section 2.3
+                        const startTime = performance.now();
+
+                        function tickCounter(now) {
+                            const elapsed = now - startTime;
+                            const t = Math.min(1, elapsed / duration);
+                            // Cubic ease-out
+                            const eased = 1 - Math.pow(1 - t, 3);
+                            const current = Math.round(eased * targetVal);
+                            el.textContent = `${current}${suffix}`;
+                            if (t < 1) {
+                                requestAnimationFrame(tickCounter);
+                            } else {
+                                el.textContent = `${targetVal}${suffix}`;
+                            }
+                        }
+                        requestAnimationFrame(tickCounter);
+                        counterObserver.unobserve(el);
+                    });
+                },
+                { threshold: 0.3 }
+            );
+            counterEls.forEach((el) => counterObserver.observe(el));
+
+            /* ----------------------------------------------------------------------
+               7. DRAWER, CASE STUDY MODAL, SHOWREEL MODAL & CLIPBOARD COPY
+               ---------------------------------------------------------------------- */
+            const navDrawer = document.getElementById("navDrawer");
+            const openDrawerBtn = document.getElementById("openDrawerBtn");
+            const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+
+            function openDrawer() {
+                navDrawer.classList.add("open");
+                navDrawer.setAttribute("aria-hidden", "false");
+            }
+
+            function closeDrawer() {
+                navDrawer.classList.remove("open");
+                navDrawer.setAttribute("aria-hidden", "true");
+            }
+
+            openDrawerBtn?.addEventListener("click", openDrawer);
+            closeDrawerBtn?.addEventListener("click", closeDrawer);
+
+            // Modal Controls
+            const detailModal = document.getElementById("detailModal");
+            const closeModalBtn = document.getElementById("closeModalBtn");
+            const modalMediaContainer = document.getElementById("modalMediaContainer");
+            const modalCategory = document.getElementById("modalCategory");
+            const modalTitle = document.getElementById("modalTitle");
+            const modalSummary = document.getElementById("modalSummary");
+
+            function openModal({ title, category, summary, imgSrc, videoSrc }) {
+                modalCategory.textContent = category;
+                modalTitle.textContent = title;
+                modalSummary.textContent = summary;
+
+                if (videoSrc) {
+                    modalMediaContainer.innerHTML = `<video class="modal-media" src="${videoSrc}" controls autoplay loop muted playsinline></video>`;
+                } else {
+                    modalMediaContainer.innerHTML = `<img class="modal-media" src="${imgSrc}" alt="${title}" />`;
+                }
+
+                detailModal.classList.add("open");
+                detailModal.setAttribute("aria-hidden", "false");
+            }
+
+            function closeModal() {
+                detailModal.classList.remove("open");
+                detailModal.setAttribute("aria-hidden", "true");
+                modalMediaContainer.innerHTML = "";
+            }
+
+            closeModalBtn?.addEventListener("click", closeModal);
+            detailModal?.addEventListener("click", (e) => {
+                if (e.target === detailModal) closeModal();
+            });
+
+            document.querySelectorAll("[data-case-title]").forEach((trigger) => {
+                trigger.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    openModal({
+                        title: trigger.getAttribute("data-case-title"),
+                        category: trigger.getAttribute("data-case-category"),
+                        summary: trigger.getAttribute("data-case-summary"),
+                        imgSrc: trigger.getAttribute("data-case-img")
+                    });
+                });
+            });
+
+            document.getElementById("openShowreelModal")?.addEventListener("click", () => {
+                openModal({
+                    title: "Firma Studio Showreel (2024–2026)",
+                    category: "Brand Identity / Digital Products / Motion",
+                    summary:
+                        "A curated reel of identity systems, interactive web platforms, and kinetic brand experiences crafted in London for ambitious founders worldwide.",
+                    videoSrc: "https://framerusercontent.com/assets/A8JoP81p2TLfJKOzWSMEl2oI7k.mp4"
+                });
+            });
+
+            // ESC key dismissal
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    closeDrawer();
+                    closeModal();
+                }
+            });
+
+            // Copy Email with document.execCommand('copy') + Toast Notification
+            const toastBanner = document.getElementById("toastBanner");
+            let toastTimer = null;
+
+            function copyStudioEmail() {
+                const email = "hello@firma.studio";
+                const tempInput = document.createElement("textarea");
+                tempInput.value = email;
+                tempInput.style.position = "fixed";
+                tempInput.style.opacity = "0";
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand("copy");
+                } catch (err) {
+                    console.warn("Copy fallback:", err);
+                }
+                document.body.removeChild(tempInput);
+
+                toastBanner.classList.add("show");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastBanner.classList.remove("show");
+                }, 2800);
+            }
+
+            document.getElementById("copyEmailAction")?.addEventListener("click", copyStudioEmail);
+            document.getElementById("copyEmailPill")?.addEventListener("click", copyStudioEmail);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ViV MGMT — Animated Gallery</title>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mux/mux-video@0"></script>
+
+    <style>
+        @font-face {
+            font-family: "Helvetica Now Display";
+            font-display: swap;
+            font-style: normal;
+            font-weight: 400;
+            src: url("https://vivmgmt.com/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2");
+        }
+
+        @font-face {
+            font-family: "Helvetica Now Display";
+            font-display: swap;
+            font-style: normal;
+            font-weight: 500;
+            src: url("https://vivmgmt.com/fonts/HelveticaNowDisplay-Medium.woff2") format("woff2");
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #ffffff;
+            color: #000000;
+            font-family: "Helvetica Now Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 24px;
+            font-weight: 400;
+            line-height: 24px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        main#main-content {
+            background-color: #ffffff;
+            width: 100%;
+            height: 100svh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        main#main-content::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        main#main-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        main#main-content::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.22);
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+
+        .scroll-track {
+            position: relative;
+            width: 100%;
+            min-height: 310vh;
+            padding-top: 8vh;
+            padding-bottom: 12vh;
+        }
+
+        /* Parallax 5-Column Gallery */
+        .c-home__parallax {
+            overflow: hidden;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 100svh;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        @media (max-width: 991.98px) {
+            .c-home__parallax {
+                position: relative;
+                height: auto;
+            }
+        }
+
+        .c-home__parallax-inner {
+            width: 130vw;
+            will-change: transform;
+            transform: translate3d(-15vw, 0px, 0px);
+        }
+
+        @media (max-width: 991.98px) {
+            .c-home__parallax-inner {
+                transform: none !important;
+                width: 100%;
+                will-change: auto;
+            }
+        }
+
+        .c-home__gallery {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            padding: 0 10px;
+        }
+
+        .c-home__gallery-col {
+            flex: 1 1 0%;
+            min-width: 0;
+        }
+
+        @media (max-width: 991.98px) {
+            .c-home__gallery-col:nth-child(n+3) {
+                display: none;
+            }
+        }
+
+        .c-home__gallery .c-home__gallery-item[data-col="2"],
+        .c-home__gallery .c-home__gallery-item[data-col="4"] {
+            margin-top: 35vw;
+        }
+
+        @media (min-width: 992px) {
+
+            .c-home__gallery .c-home__gallery-item[data-col="2"],
+            .c-home__gallery .c-home__gallery-item[data-col="4"] {
+                margin-top: 22.5vw;
+            }
+        }
+
+        .c-home__gallery .c-home__gallery-item[data-col="3"] {
+            margin-top: 15vw;
+        }
+
+        @media (min-width: 992px) {
+            .c-home__gallery .c-home__gallery-item[data-col="3"] {
+                margin-top: 9.5vw;
+            }
+        }
+
+        .c-home__gallery-item {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-bottom: 40px;
+            will-change: transform;
+            position: relative;
+        }
+
+        .c-home__gallery-media-wrap {
+            aspect-ratio: 3 / 4;
+            border-radius: 0;
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            will-change: transform;
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .c-home__gallery-media {
+            backface-visibility: hidden;
+            border-radius: 0;
+            display: block;
+            height: 100%;
+            left: 0;
+            object-fit: cover;
+            opacity: 1;
+            position: absolute;
+            top: 0;
+            transform: translateZ(0);
+            width: 100%;
+            will-change: opacity;
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        mux-video.c-home__gallery-media {
+            --media-object-fit: cover;
+            --media-object-position: center;
+        }
+
+        .c-home__gallery-item-name {
+            font-size: 14px;
+            letter-spacing: 0.01em;
+            line-height: 150%;
+            font-weight: 500;
+            display: block;
+        }
+
+        /* Recorded Hover Cascades */
+        [data-em-id="em-38"],
+        [data-em-id="em-41"] {
+            transform: translateY(12px);
+        }
+
+        [data-em-id="em-39"],
+        [data-em-id="em-42"] {
+            opacity: 0.88;
+        }
+
+        /* Beth Sternbaum */
+        [data-em-id="em-36"]:hover [data-em-id="em-38"],
+        [data-em-id="em-37"]:hover [data-em-id="em-38"],
+        [data-em-id="em-36"]:hover [data-em-id="em-41"],
+        [data-em-id="em-37"]:hover [data-em-id="em-41"] {
+            transform: translateY(0px);
+            transition-duration: 373ms;
+            transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        [data-em-id="em-36"]:hover [data-em-id="em-39"],
+        [data-em-id="em-37"]:hover [data-em-id="em-39"],
+        [data-em-id="em-36"]:hover [data-em-id="em-42"],
+        [data-em-id="em-37"]:hover [data-em-id="em-42"],
+        [data-em-id="em-39"]:hover,
+        [data-em-id="em-42"]:hover {
+            opacity: 1;
+            transition-duration: 222ms;
+            transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Danielle Moore */
+        [data-em-id="em-48"]:hover [data-em-id="em-50"],
+        [data-em-id="em-49"]:hover [data-em-id="em-50"] {
+            transform: translateY(-14px);
+            background-color: rgb(170, 201, 218) !important;
+            transition-duration: 650ms;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-em-id="em-48"]:hover [data-em-id="em-53"],
+        [data-em-id="em-49"]:hover [data-em-id="em-53"] {
+            transform: translateY(-14px);
+            transition-duration: 650ms;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-em-id="em-48"]:hover [data-em-id="em-51"],
+        [data-em-id="em-49"]:hover [data-em-id="em-51"],
+        [data-em-id="em-48"]:hover [data-em-id="em-54"],
+        [data-em-id="em-49"]:hover [data-em-id="em-54"],
+        [data-em-id="em-51"]:hover,
+        [data-em-id="em-54"]:hover {
+            opacity: 1;
+            transition-duration: 450ms;
+        }
+
+        /* Quinn Gravier */
+        [data-em-id="em-60"]:hover [data-em-id="em-62"],
+        [data-em-id="em-61"]:hover [data-em-id="em-62"] {
+            transform: translateY(16px);
+            background-color: rgb(205, 183, 171) !important;
+            transition-duration: 550ms;
+        }
+
+        [data-em-id="em-60"]:hover [data-em-id="em-65"],
+        [data-em-id="em-61"]:hover [data-em-id="em-65"] {
+            transform: translateY(16px);
+            transition-duration: 550ms;
+        }
+
+        [data-em-id="em-60"]:hover [data-em-id="em-63"],
+        [data-em-id="em-60"]:hover [data-em-id="em-66"] {
+            opacity: 0.86;
+        }
+
+        [data-em-id="em-63"]:hover,
+        [data-em-id="em-66"]:hover {
+            opacity: 1 !important;
+        }
+
+        /* Edward Tran */
+        [data-em-id="em-73"]:hover [data-em-id="em-74"] {
+            background-color: rgb(212, 182, 169) !important;
+            transition-duration: 600ms;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main id="main-content" class="lenis" data-em-id="em-0">
+        <div class="scroll-track" data-em-id="em-1">
+            <div class="c-home__parallax" data-em-id="em-20">
+                <div class="c-home__parallax-inner" data-em-id="em-21">
+                    <section class="c-home__gallery" data-em-id="em-23">
+
+                        <!-- Column 1: Jason Kent -->
+                        <div class="c-home__gallery-col" data-em-id="em-24">
+                            <div class="c-home__gallery-item" data-col="1"
+                                data-cycle='[{"t":"img","url":"https://www.datocms-assets.com/196616/1782286850-photo-jan-07-2026-3-32-47-pm.jpg?auto=format&q=90&w=750","color":"#D4ADB0"},{"t":"img","url":"https://www.datocms-assets.com/196616/1779918226-beauty-model-photography-beth-sternbaum-la-nyc-52.jpg?auto=format&q=90&w=750","color":"#D2B7A9"},{"t":"img","url":"https://www.datocms-assets.com/196616/1779144620-jonathan-mannion-hiphop-music-rap-photography-advertising-photographer-sports48.jpg?auto=format&q=90&w=750","color":"#C8B3B0"}]'
+                                data-em-id="em-25">
+                                <div class="c-home__gallery-media-wrap" style="background-color: rgb(210, 183, 169);"
+                                    data-em-id="em-26">
+                                    <img class="c-home__gallery-media"
+                                        src="https://www.datocms-assets.com/196616/1779918226-beauty-model-photography-beth-sternbaum-la-nyc-52.jpg?auto=format&q=90&w=750"
+                                        width="3870" height="4838" alt="" fetchpriority="high" data-em-id="em-27">
+                                </div>
+                                <div class="c-home__gallery-media-wrap" style="background-color: rgb(220, 159, 154);"
+                                    data-em-id="em-29">
+                                    <img class="c-home__gallery-media"
+                                        src="https://www.datocms-assets.com/196616/1794190086-jason-kent-beauty-cosmetics-advertising-photographer15.jpg?auto=format&q=90&w=750"
+                                        width="3157" height="3946" alt="" loading="lazy" data-em-id="em-30">
+                                </div>
+                                <div class="c-home__gallery-media-wrap" style="background-color: rgb(233, 173, 137);"
+                                    data-em-id="em-31">
+                                    <img class="c-home__gallery-media"
+                                        src="https://www.datocms-assets.com/196616/1794190087-jason-kent-beauty-cosmetics-advertising-photographer13.jpg?auto=format&q=90&w=750"
+                                        width="3444" height="4305" alt="" loading="lazy" data-em-id="em-32">
+                                </div>
+                                <div class="c-home__gallery-media-wrap" style="background-color: rgb(215, 199, 175);"
+                                    data-em-id="em-33">
+                                    <img class="c-home__gallery-media"
+                                        src="https://www.datocms-assets.com/196616/1779948864-jason-kent-beauty-photographer-la-nyc-still-life107.jpg?auto=format&q=90&w=750"
+                                        width="912" height="1140" alt="" loading="lazy" data-em-id="em-34">
+                                </div>
+                                <span class="c-home__gallery-item-name" data-em-id="em-35">Jason Kent</span>
+                            </div>
+                        </div>
+
+                        <!-- Column 2: Beth Sternbaum -->
+                        <div class="c-home__gallery-col" data-em-id="em-36">
+                            <div class="c-home__gallery-item" data-col="2"
+                                data-cycle='[{"t":"img","url":"https://www.datocms-assets.com/196616/1778184121-fashion-editorial-horse-barragan-stables-mexico.jpg?auto=format&q=90&w=750","color":"#C5BEC4"},{"t":"img","url":"https://www.datocms-assets.com/196616/1774484653-byrum-20200305-nike-basketball-studio-0416.jpg?auto=format&q=90&w=750","color":"#AFCDD0"},{"t":"img","url":"https://www.datocms-assets.com/196616/1778184120-gap-studio-zac-posen-denim-portrait.jpg?auto=format&q=90&w=750","color":"#D1B7A7"}]'
+                                data-em-id="em-37">
+                                <div class="c-home__gallery-media-wrap" style="background-color: rgb(175, 205, 208);"
+                                    data-em-id="em-38">
+                                    <img class="c-home__gallery-media"
+                                        src="https://www.datocms-assets.com/196616/1774484653-byrum-20200305-nike-basketball-studio-0416.jpg?auto=format&q=90&w=750"
+                                        width="760" height="1140" alt="" fetchpriority="high" data-em-id="em-39">
+                                </div>
+                                <div class="c-home__gallery-media-wrap" style="background-color: rgb(129, 157, 101);"
+                                    data-em-id="em-41">
+                                    <img class="c-home__gallery-media"
+                                        src="https://www.datocms-assets.com/196616/1779918224-beauty-model-photography-beth-sternbaum-la-nyc-63.jpg?auto=format&q=90&w=750"
+                                        width="760" height="1140" alt="" loading="lazy" data-em-id="em-42">
+                                </div>
+                                <div class="c-home__gallery-media-wrap" style="background-color: rgb(211, 183, 169);"
+                                    data-em-id="em-43">
+                                    <img class="c-home__gallery-media"
+                                        src="https://www.datocms-assets.com/196616/1779918229-beauty-model-photography-beth-sternbaum-la-nyc-10.jpg?auto=format&q=90&w=750"
+                                        width="1140" height="1140" alt="" loading="lazy" data-em-id="em-44">
+                                </div>
+                                <div class="c-home__gallery-media-wrap" style="background-color: rgb(213, 195, 184);"
+                                    data-em-id="em-45">
+                                    <img class="c-home__gallery-media"
+                                        src="https://www.datocms-assets.com/196616/1779918225-beauty-model-photography-beth-sternbaum-la-nyc-50.jpg?auto=format&q=90&w=750"
+                                        width="760" height="1140" alt="" loading="lazy" data-em-id="em-46">
+                                </div>
+                                <span class="c-home__gallery-item-name" data-em-id="em-47">Beth Sternbaum</span>
+                            </div>
+                        </div>
+
+                        <!-- Column 3: Danielle Moore -->
+                        <div class="c-home__gallery-col" data-em-id="em-48">
+                            <div class="c-home__gallery-item" data-col="3"
+                                data-cycle='[{"t":"img","url":"https://www.datocms-assets.com/196616/1794190086-jason-kent-beauty-cosmetics-advertising-photographer15.jpg?auto=format&q=90&w=750","color":"#DC9F9A"},{"t":"img","url":"https://www.datocms-assets.com/196616/1774484687-221112_nike-hydrostrong_5316.jpg?auto=format&q=90&w=750","color":"#AAC9DA"},{"t":"img","url":"https://www.datocms-assets.com/196616/1778795295-quinn-gravier-advertising-photographer-portraits-celebrity33.jpg?auto=format&q=90&w=750","color":"#D6D0AE"}]'
+                                data-em-id="em-49">
+                                <div class="c-home__gallery-media-wrap" style="background-color: rgb(220, 159, 154);"
+                                    data-em-id="em-50">
+                                    <img class="c-home__gallery-media"
+                                        src="https://www.datocms-assets.com/196616/1774484687-221112_nike-hydrostrong_5316.jpg?auto=format&q=90&w=750"
+                                        width="1536" height="2048" alt="" fetchpriority="high" style="opacity: 0.96;"
+                                        data-em-id="em-51">
+                                </div>
+                                <div class="c-home__gallery-media-wrap" style="background-color: rgb(68, 68, 68);"
+                                    data-em-id="em-53">
+                                    <img class="c-home__gallery-media"
+                                        src="https://www.datocms-assets.com/196616/1778184121-danielle-moore-tidal-magazine-black-and-white-fashion-portrait.jpg?auto=format&q=90&w=750"
+                                        width="1536" height="2048" alt="" loading="lazy" style="opacity: 0.96;"
+                                        data-em-id="em-54">
+                                </div>
+                                <div class="c-home__gallery-media-wrap" style="background-color: rgb(197, 190, 196);"
+                                    data-em-id="em-55">
+                                    <img class="c-home__gallery-media"
+                                        src="https://www.datocms-assets.com/196616/1778184121-fashion-editorial-horse-barragan-stables-mexico.jpg?auto=format&q=90&w=750"
+                                        width="1536" height="2048" alt="" loading="lazy" data-em-id="em-56">
+                                </div>
+                                <div class="c-home__gallery-media-wrap" style="background-color: rgb(204, 179, 168);"
+                                    data-em-id="em-57">
+                                    <img class="c-home__gallery-media"
+                                        src="https://www.datocms-assets.com/196616/1778772904-danielle-moore-phils-skincare-mens-beauty-portrait.jpg?auto=format&q=90&w=750"
+                                        width="1536" height="2048" alt="" loading="lazy" data-em-id="em-58">
+                                </div>
+                                <span class="c-home__gallery-item-name" data-em-id="em-59">Danielle Moore</span>
+                            </div>
+                        </div>
+
+                        <!-- Column 4: Quinn Gravier -->
+                        <div class="c-home__gallery-col" data-em-id="em-60">
+                            <div class="c-home__gallery-item" data-col="4"
+                                data-cycle='[{"t":"img","url":"https://www.datocms-assets.com/196616/1779142866-arturo-torres-advertising-photographer-lifestyle-fashion-sports30.jpg?auto=format&q=90&w=750","color":"#CEBCAE"},{"t":"img","url":"https://www.datocms-assets.com/196616/1778772904-danielle-moore-phils-skincare-mens-beauty-portrait.jpg?auto=format&q=90&w=750","color":"#CCB3A8"},{"t":"img","url":"https://www.datocms-assets.com/196616/1779144620-jonathan-mannion-hiphop-music-rap-photography-advertising-photographer-sports22.jpg?auto=format&q=90&w=750","color":"#B9C1C0"}]'
+                                data-em-id="em-61">
+                                <div class="c-home__gallery-media-wrap" style="background-color: rgb(204, 179, 168);"
+                                    data-em-id="em-62">
+                                    <img class="c-home__gallery-media"
+                                        src="https://www.datocms-assets.com/196616/1778772904-danielle-moore-phils-skincare-mens-beauty-portrait.jpg?auto=format&q=90&w=750"
+                                        width="1500" height="2165" alt="" fetchpriority="high" data-em-id="em-63">
+                                </div>
+                                <div class="c-home__gallery-media-wrap" style="background-color: rgb(214, 208, 174);"
+                                    data-em-id="em-65">
+                                    <img class="c-home__gallery-media"
+                                        src="https://www.datocms-assets.com/196616/1778795295-quinn-gravier-advertising-photographer-portraits-celebrity33.jpg?auto=format&q=90&w=750"
+                                        width="1500" height="2199" alt="" loading="lazy" data-em-id="em-66">
+                                </div>
+                                <div class="c-home__gallery-media-wrap" style="background-color: rgb(213, 202, 174);"
+                                    data-em-id="em-67">
+                                    <img class="c-home__gallery-media"
+                                        src="https://www.datocms-assets.com/196616/1778795295-quinn-gravier-advertising-photographer-portraits-celebrity45.jpg?auto=format&q=90&w=750"
+                                        width="5462" height="8189" alt="" loading="lazy" data-em-id="em-68">
+                                </div>
+                                <div class="c-home__gallery-media-wrap" style="background-color: rgb(67, 67, 67);"
+                                    data-em-id="em-69">
+                                    <img class="c-home__gallery-media"
+                                        src="https://www.datocms-assets.com/196616/1778795294-quinn-gravier-advertising-photographer-portraits-celebrity47.jpg?auto=format&q=90&w=750"
+                                        width="1024" height="1545" alt="" loading="lazy" data-em-id="em-70">
+                                </div>
+                                <span class="c-home__gallery-item-name" data-em-id="em-71">Quinn Gravier</span>
+                            </div>
+                        </div>
+
+                        <!-- Column 5: Edward Tran -->
+                        <div class="c-home__gallery-col" data-em-id="em-72">
+                            <div class="c-home__gallery-item" data-col="5"
+                                data-cycle='[{"t":"img","url":"https://www.datocms-assets.com/196616/1779918224-beauty-model-photography-beth-sternbaum-la-nyc-63.jpg?auto=format&q=90&w=750","color":"#819D65"},{"t":"img","url":"https://www.datocms-assets.com/196616/1779144620-jonathan-mannion-hiphop-music-rap-photography-advertising-photographer-sports32.jpg?auto=format&q=90&w=750","color":"#D4B6A9"},{"t":"img","url":"https://www.datocms-assets.com/196616/1778795295-quinn-gravier-advertising-photographer-portraits-celebrity45.jpg?auto=format&q=90&w=750","color":"#D5CAAE"}]'
+                                data-em-id="em-73">
+                                <div class="c-home__gallery-media-wrap" style="background-color: rgb(129, 157, 101);"
+                                    data-em-id="em-74">
+                                    <img class="c-home__gallery-media"
+                                        src="https://www.datocms-assets.com/196616/1779144620-jonathan-mannion-hiphop-music-rap-photography-advertising-photographer-sports32.jpg?auto=format&q=90&w=750"
+                                        alt="" data-em-id="em-76">
+                                </div>
+                                <div class="c-home__gallery-media-wrap" style="background-color: #201d1d;"
+                                    data-em-id="em-77">
+                                    <mux-video class="c-home__gallery-media"
+                                        playback-id="Q2PGRS54ZVUS418j1vLtqaaoa01lAh5KM"
+                                        src="https://stream.mux.com/Q2PGRS54ZVUS418j1vLtqaaoa01lAh5KM.m3u8"
+                                        poster="https://image.mux.com/Q2PGRS54ZVUS418j1vLtqaaoa01lAh5KM/thumbnail.jpg?width=1200"
+                                        autoplay muted loop playsinline cap-rendition-to-player-size preload="metadata"
+                                        data-em-id="em-78"></mux-video>
+                                </div>
+                                <div class="c-home__gallery-media-wrap" style="background-color: #201d1d;"
+                                    data-em-id="em-79">
+                                    <mux-video class="c-home__gallery-media"
+                                        playback-id="hXfMGSk00sYeao99EqE8eqg3lRjNXNrDE"
+                                        src="https://stream.mux.com/hXfMGSk00sYeao99EqE8eqg3lRjNXNrDE.m3u8"
+                                        poster="https://image.mux.com/hXfMGSk00sYeao99EqE8eqg3lRjNXNrDE/thumbnail.jpg?width=1200"
+                                        autoplay muted loop playsinline cap-rendition-to-player-size preload="metadata"
+                                        data-em-id="em-80"></mux-video>
+                                </div>
+                                <div class="c-home__gallery-media-wrap" style="background-color: #201d1d;"
+                                    data-em-id="em-81">
+                                    <mux-video class="c-home__gallery-media"
+                                        playback-id="moiR01sgh1u3bxRJ00nnzsQ202B7uZT7BX4"
+                                        src="https://stream.mux.com/moiR01sgh1u3bxRJ00nnzsQ202B7uZT7BX4.m3u8"
+                                        poster="https://image.mux.com/moiR01sgh1u3bxRJ00nnzsQ202B7uZT7BX4/thumbnail.jpg?width=1200"
+                                        autoplay muted loop playsinline cap-rendition-to-player-size preload="metadata"
+                                        data-em-id="em-82"></mux-video>
+                                </div>
+                                <span class="c-home__gallery-item-name" data-em-id="em-83">Edward Tran</span>
+                            </div>
+                        </div>
+
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            const mainEl = document.getElementById('main-content');
+            const contentEl = document.querySelector('[data-em-id="em-1"]');
+
+            // 1. Lenis Smooth Scroll
+            let scrollStopTimer = null;
+            function setScrollingState(isScrolling) {
+                if (isScrolling) {
+                    if (!mainEl.classList.contains('lenis-scrolling')) {
+                        mainEl.classList.add('lenis-scrolling', 'lenis-smooth');
+                    }
+                    clearTimeout(scrollStopTimer);
+                    scrollStopTimer = setTimeout(() => {
+                        mainEl.classList.remove('lenis-scrolling', 'lenis-smooth');
+                    }, 160);
+                }
+            }
+
+            if (typeof Lenis !== 'undefined') {
+                const lenis = new Lenis({
+                    wrapper: mainEl,
+                    content: contentEl,
+                    lerp: 0.1,
+                    smoothWheel: true,
+                    orientation: 'vertical'
+                });
+
+                lenis.on('scroll', () => setScrollingState(true));
+
+                function lenisRaf(time) {
+                    lenis.raf(time);
+                    requestAnimationFrame(lenisRaf);
+                }
+                requestAnimationFrame(lenisRaf);
+            } else {
+                mainEl.addEventListener('scroll', () => setScrollingState(true), { passive: true });
+            }
+
+            // 2. Scroll-Scrubbed Column Keyframe Curves
+            const columnKeyframes = {
+                'em-25': [
+                    { p: 0.00, ty: -0.42 },
+                    { p: 0.16, ty: -161.76 },
+                    { p: 0.34, ty: -325.29 },
+                    { p: 0.50, ty: -497.31 },
+                    { p: 0.66, ty: -650.41 },
+                    { p: 1.00, ty: 0 }
+                ],
+                'em-37': [
+                    { p: 0.00, ty: -0.40 },
+                    { p: 0.16, ty: -149.91 },
+                    { p: 0.34, ty: -317.79 },
+                    { p: 0.50, ty: -473.66 },
+                    { p: 0.66, ty: -647.01 },
+                    { p: 1.00, ty: 0 }
+                ],
+                'em-49': [
+                    { p: 0.00, ty: -0.86 },
+                    { p: 0.16, ty: -181.14 },
+                    { p: 0.34, ty: -338.77 },
+                    { p: 0.50, ty: -530.09 },
+                    { p: 0.66, ty: -651.19 },
+                    { p: 1.00, ty: 0 }
+                ],
+                'em-61': [
+                    { p: 0.00, ty: -0.77 },
+                    { p: 0.16, ty: -173.81 },
+                    { p: 0.34, ty: -332.43 },
+                    { p: 0.50, ty: -519.09 },
+                    { p: 0.66, ty: -651.37 },
+                    { p: 1.00, ty: 0 }
+                ],
+                'em-73': [
+                    { p: 0.00, ty: -0.36 },
+                    { p: 0.16, ty: -157.12 },
+                    { p: 0.34, ty: -322.72 },
+                    { p: 0.50, ty: -488.23 },
+                    { p: 0.66, ty: -649.41 },
+                    { p: 1.00, ty: 0 }
+                ]
+            };
+
+            const galleryItems = {};
+            const currentTy = {};
+            const hoverOffsetTy = {
+                'em-25': 0,
+                'em-37': 0,
+                'em-49': 0,
+                'em-61': 0,
+                'em-73': 0
+            };
+
+            Object.keys(columnKeyframes).forEach((id) => {
+                galleryItems[id] = document.querySelector(`[data-em-id="${id}"]`);
+                currentTy[id] = columnKeyframes[id][0].ty;
+            });
+
+            function sampleKeyframes(stops, progress) {
+                if (progress <= stops[0].p) return stops[0].ty;
+                if (progress >= stops[stops.length - 1].p) return stops[stops.length - 1].ty;
+                for (let i = 0; i < stops.length - 1; i++) {
+                    const a = stops[i];
+                    const b = stops[i + 1];
+                    if (progress >= a.p && progress <= b.p) {
+                        const span = b.p - a.p;
+                        const t = span === 0 ? 0 : (progress - a.p) / span;
+                        return a.ty + (b.ty - a.ty) * t;
+                    }
+                }
+                return 0;
+            }
+
+            // 3. Hover Vertical Offsets & Click Image Cycle
+            const gallerySection = document.querySelector('[data-em-id="em-23"]');
+            if (gallerySection) {
+                gallerySection.addEventListener('pointerenter', () => {
+                    hoverOffsetTy['em-25'] = -48;
+                    hoverOffsetTy['em-37'] = -48;
+                });
+                gallerySection.addEventListener('pointerleave', () => {
+                    hoverOffsetTy['em-25'] = 0;
+                    hoverOffsetTy['em-37'] = 0;
+                });
+            }
+
+            const col24 = document.querySelector('[data-em-id="em-24"]');
+            if (col24) {
+                col24.addEventListener('pointerenter', () => { hoverOffsetTy['em-25'] = -85; });
+                col24.addEventListener('pointerleave', () => { hoverOffsetTy['em-25'] = -48; });
+            }
+
+            const item37 = document.querySelector('[data-em-id="em-37"]');
+            if (item37) {
+                item37.addEventListener('pointerenter', () => { hoverOffsetTy['em-37'] = -72; });
+                item37.addEventListener('pointerleave', () => { hoverOffsetTy['em-37'] = -48; });
+            }
+
+            const item73 = document.querySelector('[data-em-id="em-73"]');
+            if (item73) {
+                item73.addEventListener('pointerenter', () => { hoverOffsetTy['em-73'] = -64; });
+                item73.addEventListener('pointerleave', () => { hoverOffsetTy['em-73'] = 0; });
+            }
+
+            document.querySelectorAll('.c-home__gallery-item').forEach((item) => {
+                let cycleData = [];
+                try {
+                    cycleData = JSON.parse(item.getAttribute('data-cycle') || '[]');
+                } catch (e) { }
+                if (!cycleData.length) return;
+
+                let idx = 0;
+                const firstWrap = item.querySelector('.c-home__gallery-media-wrap');
+                const firstImg = firstWrap ? firstWrap.querySelector('img.c-home__gallery-media') : null;
+
+                item.addEventListener('click', () => {
+                    idx = (idx + 1) % cycleData.length;
+                    const next = cycleData[idx];
+                    if (firstWrap && next.color) {
+                        firstWrap.style.backgroundColor = next.color;
+                    }
+                    if (firstImg && next.url) {
+                        firstImg.style.opacity = '0.35';
+                        const pre = new Image();
+                        pre.onload = () => {
+                            firstImg.src = next.url;
+                            firstImg.style.opacity = '1';
+                        };
+                        pre.src = next.url;
+                    }
+                });
+            });
+
+            // 4. Horizontal Spring Drift on Parallax Wrapper
+            const parallaxInner = document.querySelector('[data-em-id="em-21"]');
+            let currentParallaxX = -192;
+            let targetParallaxX = -192;
+            let velParallaxX = 0;
+
+            mainEl.addEventListener('pointermove', (e) => {
+                if (window.innerWidth < 992) return;
+                const normX = (e.clientX / window.innerWidth) - 0.5;
+                targetParallaxX = -192 - normX * 95;
+            });
+
+            // 5. 60fps Physics & Interpolation Loop
+            const stiffness = 0.045;
+            const damping = 0.84;
+
+            function tick() {
+                const scrollTop = mainEl.scrollTop;
+                const maxScroll = Math.max(1, mainEl.scrollHeight - mainEl.clientHeight);
+                const scrollProgress = Math.max(0, Math.min(1, scrollTop / maxScroll));
+
+                Object.keys(columnKeyframes).forEach((id) => {
+                    const el = galleryItems[id];
+                    if (!el) return;
+                    const target = sampleKeyframes(columnKeyframes[id], scrollProgress) + hoverOffsetTy[id];
+                    currentTy[id] += (target - currentTy[id]) * 0.12;
+                    el.style.transform = `translate3d(0px, ${currentTy[id].toFixed(2)}px, 0px)`;
+                });
+
+                if (parallaxInner && window.innerWidth >= 992) {
+                    const scrollDrift = -192 + scrollProgress * 66;
+                    const combinedTarget = targetParallaxX + (scrollDrift + 192);
+                    const force = (combinedTarget - currentParallaxX) * stiffness;
+                    velParallaxX = (velParallaxX + force) * damping;
+                    currentParallaxX += velParallaxX;
+                    parallaxInner.style.transform = `translate3d(${currentParallaxX.toFixed(3)}px, 0px, 0px)`;
+                }
+
+                requestAnimationFrame(tick);
+            }
+
+            requestAnimationFrame(tick);
+        })();
+    </script>
+</body>
+
+</html>

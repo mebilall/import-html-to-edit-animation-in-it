@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Extrafazant | Social Content, Video's &amp; Animatie — Services Section</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700" />
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <style>
+        @font-face {
+            font-family: "Helvetica Now Subset";
+            src: url("https://cdn.prod.website-files.com/6a7eba014f1644e9f15be52d/6ad081d68b831aa28310d243_HelveticaNow-subset-volledig.woff2") format("woff2");
+            font-weight: 50 1000;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Serrif Subset";
+            src: url("https://cdn.prod.website-files.com/6a7eba014f1644e9f15be52d/6ad084fc27167ac923d3cab0_Serrif-subset.woff2") format("woff2");
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --_theme---background: #f4f4f4;
+            --_theme---body-text: #101010;
+            --_colors---swatch--black: #101010;
+            --_colors---swatch--off-white: #f4f4f4;
+            --_colors---swatch--white: #ffffff;
+            --_colors---swatch--blue: #0038ff;
+            --_colors---swatch--pink: #ff77cd;
+            --_colors---swatch--orange: #ff5f04;
+
+            --_fonts---fonts--heading: "Helvetica Now Subset", Arial, sans-serif;
+            --_fonts---fonts--alt-heading: "Serrif Subset", Arial, sans-serif;
+            --_fonts---font-weight--normal: 400;
+
+            --_headings---heading-xxl--font-size: 12em;
+            --_headings---heading-xxl--line-height: .8em;
+            --_headings---heading-xxl--font-weight: 700;
+            --_headings---heading-xxl--letter-spacing: -.02em;
+
+            --_headings---heading-xl--font: "Helvetica Now Subset", Arial, sans-serif;
+            --_headings---heading-xl--font-size: 8em;
+            --_headings---heading-xl--line-height: .8em;
+            --_headings---heading-xl--font-weight: 700;
+            --_headings---heading-xl--letter-spacing: -.02em;
+
+            --_headings---heading-l--font: "Helvetica Now Subset", Arial, sans-serif;
+            --_headings---heading-l--font-size: 6em;
+            --_headings---heading-l--line-height: .8em;
+            --_headings---heading-l--font-weight: 500;
+            --_headings---heading-l--letter-spacing: -.02em;
+
+            --_headings---heading-m--font: "Helvetica Now Subset", Arial, sans-serif;
+            --_headings---heading-m--font-size: 5em;
+            --_headings---heading-m--line-height: .8em;
+            --_headings---heading-m--font-weight: 700;
+            --_headings---heading-m--letter-spacing: -.02em;
+
+            --_paragraphs---paragraph-regular--font: "Helvetica Now Subset", Arial, sans-serif;
+            --_paragraphs---paragraph-regular--font-size: 1em;
+            --_paragraphs---paragraph-regular--line-height: 1.4em;
+            --_paragraphs---paragraph-regular--font-weight: 500;
+            --_paragraphs---paragraph-regular--letter-spacing: -.04em;
+
+            --_layout---padding-global--page-padding: 2em;
+            --_sizes---size--128px: 8em;
+            --_sizes---size--32px: 2em;
+            --_sizes---size--24px: 1.5em;
+            --_sizes---size--16px: 1em;
+            --_sizes---size--8px: .5em;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: calc(100vw / 120);
+            background-color: var(--_theme---background);
+            color: var(--_theme---body-text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        @media screen and (max-width: 991px) {
+            html {
+                font-size: calc(100vw / 75);
+            }
+        }
+
+        @media screen and (max-width: 479px) {
+            html {
+                font-size: calc(100vw / 37.5);
+            }
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: var(--_theme---background);
+            color: var(--_theme---body-text);
+            font-family: var(--_paragraphs---paragraph-regular--font);
+            font-size: var(--_paragraphs---paragraph-regular--font-size);
+            font-weight: var(--_paragraphs---paragraph-regular--font-weight);
+            line-height: var(--_paragraphs---paragraph-regular--line-height);
+            letter-spacing: var(--_paragraphs---paragraph-regular--letter-spacing);
+            overflow-x: hidden;
+        }
+
+        /* Custom Extrafazant SVG Cursors */
+        body,
+        body :is([data-cursor="default"], [data-cursor="default"] *),
+        body * {
+            cursor: url("https://cdn.prod.website-files.com/6a7eba014f1644e9f15be52d/6a7efd2a38121cbf2072df25_6bd10a5e7dff3afb845ff5b8fd083d78_cursor-default.svg") 3 0, auto;
+        }
+
+        body :is([data-cursor="text"], [data-cursor="text"] *),
+        body :is(p, h1, h2, h3, h4, h5, h6, input[type="text"], textarea) {
+            cursor: url("https://cdn.prod.website-files.com/6a7eba014f1644e9f15be52d/6a7efdaa0b6336d15ded23e1_2666cf554f4582822b5b4a4ac14c675e_cursor-text.svg") 14 29, text;
+        }
+
+        body :is([data-cursor="pointer"], [data-cursor="pointer"] *),
+        body :is(a, a *, a p, button, button *, select, input[type="submit"], input[type="button"], input[type="radio"], input[type="checkbox"]) {
+            cursor: url("https://cdn.prod.website-files.com/6a7eba014f1644e9f15be52d/6a7efd2a1b7a0864f5feade5_f6011f382277fbdc8617d2ad8731c99b_cursor-pointer.svg") 18 0, pointer;
+        }
+
+        img,
+        video {
+            vertical-align: middle;
+            max-width: 100%;
+            display: inline-block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            background: transparent;
+            border: 0;
+            padding: 0;
+            color: inherit;
+            font: inherit;
+        }
+
+        /* Layout & Section Structure */
+        .section-padding-128px {
+            width: 100%;
+            padding-top: var(--_sizes---size--128px);
+            padding-bottom: var(--_sizes---size--128px);
+        }
+
+        .padding-global {
+            width: 100%;
+            padding-right: var(--_layout---padding-global--page-padding);
+            padding-left: var(--_layout---padding-global--page-padding);
+        }
+
+        .w-layout-blockcontainer {
+            max-width: 940px;
+            margin-left: auto;
+            margin-right: auto;
+            display: block;
+        }
+
+        .container-col-12 {
+            width: 100%;
+            max-width: 100%;
+            margin-right: auto !important;
+            margin-left: auto !important;
+        }
+
+        .css-embed {
+            display: none;
+        }
+
+        /* Services Section */
+        .services_wrapper {
+            gap: 1.5em;
+            flex-flow: column;
+            justify-content: flex-start;
+            align-items: center;
+            width: 100%;
+            display: flex;
+        }
+
+        .services_title {
+            gap: 1em;
+            text-align: center;
+            flex-flow: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 48em;
+            display: flex;
+        }
+
+        .eyebrow-m {
+            font-family: var(--_fonts---fonts--alt-heading);
+            font-variation-settings: "wght" 500;
+            font-size: 2.5em;
+            line-height: 1em;
+            letter-spacing: -0.04em;
+        }
+
+        h2,
+        .heading-xl {
+            margin: 0;
+            font-family: var(--_fonts---fonts--heading);
+            font-size: var(--_headings---heading-xl--font-size);
+            line-height: var(--_headings---heading-xl--line-height);
+            font-variation-settings: "wght" 700, "wdth" 75, "opsz" 30;
+            font-weight: var(--_headings---heading-l--font-weight);
+            letter-spacing: var(--_headings---heading-xl--letter-spacing);
+            text-transform: uppercase;
+        }
+
+        .heading-alt {
+            font-family: var(--_fonts---fonts--alt-heading);
+            font-variation-settings: "wght" 300, "wdth" 75, "opsz" 30;
+        }
+
+        h3,
+        .heading-m {
+            margin: 0;
+            font-family: var(--_headings---heading-m--font);
+            font-size: var(--_headings---heading-m--font-size);
+            line-height: var(--_headings---heading-l--line-height);
+            font-variation-settings: "wght" 700, "wdth" 75, "opsz" 30;
+            font-weight: var(--_headings---heading-m--font-weight);
+            letter-spacing: var(--_headings---heading-m--letter-spacing);
+            text-transform: uppercase;
+        }
+
+        .eyebrow-s {
+            font-family: var(--_fonts---fonts--alt-heading);
+            font-variation-settings: "wght" 500;
+            letter-spacing: -0.02em;
+            font-size: 2em;
+            line-height: 1em;
+        }
+
+        /* Interactive Collage Cards */
+        .services-cards_collection {
+            position: relative;
+            z-index: 2;
+        }
+
+        .services-cards_list {
+            gap: 0em;
+            display: flex;
+            transform: scale(0.9);
+            transform-origin: center center;
+        }
+
+        .services-cards_item {
+            transform: rotate(0deg);
+            position: relative;
+            will-change: transform;
+        }
+
+        .services-card {
+            z-index: 1;
+            width: 28em;
+            height: 100%;
+            position: relative;
+        }
+
+        .services-card_inner {
+            width: 100%;
+            height: 100%;
+            will-change: transform;
+            transform-origin: center center;
+        }
+
+        .services-card_wrap {
+            gap: 1em;
+            background-color: var(--_colors---swatch--white);
+            width: 100%;
+            height: 100%;
+            color: var(--_colors---swatch--white);
+            flex-flow: column;
+            padding: 1.5em;
+            display: flex;
+            position: relative;
+        }
+
+        .services-card_media {
+            aspect-ratio: 4 / 5;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background-color: rgba(16, 16, 16, 0.08);
+        }
+
+        .video-card-visual__img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .video-card-visual__video {
+            opacity: 0;
+            object-fit: cover;
+            object-position: center center;
+            width: 100%;
+            height: 100%;
+            padding: 0px;
+            transition-property: opacity;
+            transition-duration: 0.2s;
+            transition-timing-function: ease;
+            position: absolute;
+            inset: 0%;
+            pointer-events: none;
+        }
+
+        [data-video-on-hover="active"] .video-card-visual__video {
+            opacity: 1;
+        }
+
+        .services-card_content {
+            gap: 0.5em;
+            text-align: center;
+            flex-flow: column;
+            justify-content: flex-start;
+            align-items: center;
+            display: flex;
+        }
+
+        /* Card Fan Geometry across Breakpoints */
+        @media screen and (min-width: 480px) {
+            .services-cards_item:first-child {
+                transform: translateY(2em) rotate(-3deg);
+            }
+
+            .services-cards_item:last-child {
+                transform: translateY(1em) rotate(3deg);
+            }
+        }
+
+        @media screen and (min-width: 992px) {
+            .services-cards_item:first-child {
+                transform: translateY(4em) rotate(-4deg);
+            }
+
+            .services-cards_item:last-child {
+                transform: translateY(3em) rotate(5deg);
+            }
+        }
+
+        @media screen and (max-width: 991px) {
+            .padding-global {
+                padding-left: 1.5em;
+                padding-right: 1.5em;
+            }
+
+            .eyebrow-m {
+                font-size: 2em;
+            }
+
+            .eyebrow-s {
+                font-size: 1.5em;
+            }
+
+            .services_title {
+                max-width: 40em;
+            }
+
+            .services-card {
+                width: 18em;
+                right: 5em;
+            }
+
+            .services-card_wrap {
+                padding: 1em;
+            }
+
+            .services_btn {
+                margin-top: 2em;
+                transform: scale(1.125);
+            }
+        }
+
+        @media screen and (max-width: 767px) {
+            .eyebrow-m {
+                font-size: 1.75em;
+            }
+
+            .eyebrow-s {
+                font-size: 1.375em;
+            }
+
+            .services_title {
+                max-width: 32em;
+            }
+
+            .services-card {
+                width: 15em;
+            }
+
+            .services-card_wrap {
+                padding: 0.75em;
+            }
+
+            .services_btn {
+                margin-top: 1em;
+            }
+        }
+
+        @media screen and (max-width: 479px) {
+            .padding-global {
+                padding-left: 1.25em;
+                padding-right: 1.25em;
+            }
+
+            .services-cards_list {
+                gap: 1.5em;
+                flex-flow: column;
+                justify-content: flex-start;
+                align-items: center;
+                transform: none;
+            }
+
+            .services-card {
+                width: 18em;
+                right: 1em;
+            }
+
+            .services-card_wrap {
+                padding: 0.75em;
+            }
+
+            .services-cards_item:first-child {
+                transform: translateX(-4em) rotate(-2deg);
+            }
+
+            .services-cards_item:nth-child(2) {
+                transform: translateX(3em) rotate(2deg);
+            }
+
+            .services-cards_item:last-child {
+                transform: translateX(-2em) rotate(-1deg);
+            }
+        }
+
+        /* CTA Button & Hand-Drawn Underline */
+        .services_btn {
+            justify-content: center;
+            align-items: center;
+            margin-top: 2em;
+            display: flex;
+            transform: scale(1.5);
+            transform-origin: center center;
+        }
+
+        .w-inline-block {
+            max-width: 100%;
+            display: inline-block;
+        }
+
+        .btn-link {
+            z-index: 2;
+            gap: 0.375em;
+            font-family: var(--_fonts---fonts--alt-heading);
+            font-variation-settings: "wght" 500;
+            letter-spacing: -0.02em;
+            flex-flow: row;
+            justify-content: center;
+            align-items: flex-start;
+            font-size: 1.75em;
+            line-height: 0.8em;
+        }
+
+        .btn-link_inner {
+            gap: 0.375em;
+            justify-content: center;
+            align-items: flex-start;
+            display: flex;
+        }
+
+        .text-wrap {
+            position: relative;
+        }
+
+        .text-draw__span {
+            flex: 0 0 auto;
+            margin-bottom: 0px;
+            font-weight: 500;
+        }
+
+        .text-draw__box {
+            width: 100%;
+            height: 0.625em;
+            color: var(--_colors---swatch--blue);
+            position: relative;
+        }
+
+        .text-draw__box.is-btn-link {
+            pointer-events: none;
+            align-self: flex-start;
+            width: auto;
+            position: absolute;
+            top: 130%;
+            left: 0px;
+            right: 0px;
+        }
+
+        [data-draw-line-box] svg,
+        .btn-link .text-draw__box svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            inset: 0;
+            overflow: visible !important;
+        }
+
+        .btn-link_arrow {
+            background-color: var(--_colors---swatch--blue);
+            width: 1em;
+            height: 1em;
+            color: var(--_colors---swatch--white);
+            flex-flow: column;
+            flex: 0 0 auto;
+            justify-content: flex-end;
+            align-items: center;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rotation-270 {
+            transform: rotate(270deg);
+        }
+
+        .rotation-180 {
+            transform: rotate(180deg);
+        }
+
+        .btn-link_arrow-wrap {
+            flex: 0 0 auto;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.525s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+        }
+
+        .btn-link_arrow-svg {
+            z-index: 1;
+            width: 0.5em;
+            position: relative;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn-link:hover .btn-link_arrow-wrap {
+                transform: translateY(100%);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="section-padding-128px" data-em-id="em-0" data-em-root="true">
+        <div class="padding-global" data-em-id="em-1">
+            <div class="w-layout-blockcontainer container-col-12 w-container" data-em-id="em-2">
+                <div class="services_wrapper" data-em-id="em-3">
+                    <div class="css-embed w-embed" data-em-id="em-4"></div>
+
+                    <!-- Header -->
+                    <div data-scroll-reveal-group="" class="services_title" data-em-id="em-6">
+                        <div data-scroll-reveal="" class="eyebrow-m" style="visibility: visible; opacity: 1;"
+                            data-em-id="em-7">Onze diensten</div>
+                        <h2 data-scroll-reveal="" class="heading-xl" style="visibility: visible; opacity: 1;"
+                            data-em-id="em-8">
+                            Wat we <span class="heading-alt" data-em-id="em-9">Doen</span>
+                        </h2>
+                    </div>
+
+                    <!-- Interactive 3-Card Fan Collage -->
+                    <div data-interactive-collage-init="" class="services-cards_collection w-dyn-list"
+                        data-em-id="em-10">
+                        <div data-interactive-collage-list="" role="list" class="services-cards_list w-dyn-items"
+                            data-em-id="em-11">
+
+                            <!-- Card 1: Animatie -->
+                            <div data-interactive-collage-item="" role="listitem" class="services-cards_item w-dyn-item"
+                                data-em-id="em-12">
+                                <div data-video-src="https://vz-bc7c21fc-9f0.b-cdn.net/2228b3f5-e854-4b5a-829f-c76b4035e54c/playlist.m3u8"
+                                    data-video-on-hover="not-active" class="services-card" data-em-id="em-13">
+                                    <div data-interactive-collage-item-inner="" class="services-card_inner"
+                                        data-em-id="em-14">
+                                        <div style="background-color:#0038ff" class="services-card_wrap"
+                                            data-em-id="em-15">
+                                            <div class="services-card_media" data-em-id="em-16">
+                                                <img alt="Animatie" loading="lazy"
+                                                    src="https://cdn.prod.website-files.com/6a7eba014f1644e9f15be528/6aaaa469cca7062a708e06a4_Floryn-ondernemer-4x5-thumb.avif"
+                                                    sizes="100vw"
+                                                    srcset="https://cdn.prod.website-files.com/6a7eba014f1644e9f15be528/6aaaa469cca7062a708e06a4_Floryn-ondernemer-4x5-thumb-p-500.avif 500w, https://cdn.prod.website-files.com/6a7eba014f1644e9f15be528/6aaaa469cca7062a708e06a4_Floryn-ondernemer-4x5-thumb-p-800.avif 800w, https://cdn.prod.website-files.com/6a7eba014f1644e9f15be528/6aaaa469cca7062a708e06a4_Floryn-ondernemer-4x5-thumb.avif 1080w"
+                                                    class="video-card-visual__img" data-em-id="em-17" />
+                                                <video muted="" loop="" webkit-playsinline="" playsinline=""
+                                                    preload="metadata"
+                                                    data-hls-src="https://vz-bc7c21fc-9f0.b-cdn.net/2228b3f5-e854-4b5a-829f-c76b4035e54c/playlist.m3u8"
+                                                    class="video-card-visual__video" data-em-id="em-18"></video>
+                                            </div>
+                                            <div class="services-card_content" data-em-id="em-19">
+                                                <h3 class="heading-m" data-em-id="em-20">Animatie</h3>
+                                                <div class="eyebrow-s" data-em-id="em-21">2D, 3D en motion graphics die
+                                                    blijven hangen</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2: Video -->
+                            <div data-interactive-collage-item="" role="listitem" class="services-cards_item w-dyn-item"
+                                data-em-id="em-22">
+                                <div data-video-src="https://vz-bc7c21fc-9f0.b-cdn.net/6cb7ccfa-11a5-482e-a944-53661c57cec6/playlist.m3u8"
+                                    data-video-on-hover="not-active" class="services-card" data-em-id="em-23">
+                                    <div data-interactive-collage-item-inner="" class="services-card_inner"
+                                        data-em-id="em-24">
+                                        <div style="background-color:#ff77cd" class="services-card_wrap"
+                                            data-em-id="em-25">
+                                            <div class="services-card_media" data-em-id="em-26">
+                                                <img alt="Video" loading="lazy"
+                                                    src="https://cdn.prod.website-files.com/6a7eba014f1644e9f15be528/6aaaa1b33620fae37e51eb56_VvAA-hero-4x5-thumb.avif"
+                                                    sizes="100vw"
+                                                    srcset="https://cdn.prod.website-files.com/6a7eba014f1644e9f15be528/6aaaa1b33620fae37e51eb56_VvAA-hero-4x5-thumb-p-500.avif 500w, https://cdn.prod.website-files.com/6a7eba014f1644e9f15be528/6aaaa1b33620fae37e51eb56_VvAA-hero-4x5-thumb-p-800.avif 800w, https://cdn.prod.website-files.com/6a7eba014f1644e9f15be528/6aaaa1b33620fae37e51eb56_VvAA-hero-4x5-thumb.avif 1080w"
+                                                    class="video-card-visual__img" data-em-id="em-27" />
+                                                <video muted="" loop="" webkit-playsinline="" playsinline=""
+                                                    preload="metadata"
+                                                    data-hls-src="https://vz-bc7c21fc-9f0.b-cdn.net/6cb7ccfa-11a5-482e-a944-53661c57cec6/playlist.m3u8"
+                                                    class="video-card-visual__video" data-em-id="em-28"></video>
+                                            </div>
+                                            <div class="services-card_content" data-em-id="em-29">
+                                                <h3 class="heading-m" data-em-id="em-30">Video</h3>
+                                                <div class="eyebrow-s" data-em-id="em-31">Jouw verhaal, op beeld</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 3: Social -->
+                            <div data-interactive-collage-item="" role="listitem" class="services-cards_item w-dyn-item"
+                                data-em-id="em-32">
+                                <div data-video-src="https://vz-bc7c21fc-9f0.b-cdn.net/7f4fb7d7-94ea-494a-951a-d319bbecc745/playlist.m3u8"
+                                    data-video-on-hover="not-active" class="services-card" data-em-id="em-33">
+                                    <div data-interactive-collage-item-inner="" class="services-card_inner"
+                                        data-em-id="em-34">
+                                        <div style="background-color:#ff5f04" class="services-card_wrap"
+                                            data-em-id="em-35">
+                                            <div class="services-card_media" data-em-id="em-36">
+                                                <img alt="Social" loading="lazy"
+                                                    src="https://cdn.prod.website-files.com/6a7eba014f1644e9f15be528/6aa01aff9eccfc032cb369d9_Odido-5x5GNana-4x5-thumb.avif"
+                                                    sizes="100vw"
+                                                    srcset="https://cdn.prod.website-files.com/6a7eba014f1644e9f15be528/6aa01aff9eccfc032cb369d9_Odido-5x5GNana-4x5-thumb-p-500.avif 500w, https://cdn.prod.website-files.com/6a7eba014f1644e9f15be528/6aa01aff9eccfc032cb369d9_Odido-5x5GNana-4x5-thumb-p-800.avif 800w, https://cdn.prod.website-files.com/6a7eba014f1644e9f15be528/6aa01aff9eccfc032cb369d9_Odido-5x5GNana-4x5-thumb.avif 1080w"
+                                                    class="video-card-visual__img" data-em-id="em-37" />
+                                                <video muted="" loop="" webkit-playsinline="" playsinline=""
+                                                    preload="metadata"
+                                                    data-hls-src="https://vz-bc7c21fc-9f0.b-cdn.net/7f4fb7d7-94ea-494a-951a-d319bbecc745/playlist.m3u8"
+                                                    class="video-card-visual__video" data-em-id="em-38"></video>
+                                            </div>
+                                            <div class="services-card_content" data-em-id="em-39">
+                                                <h3 class="heading-m" data-em-id="em-40">Social</h3>
+                                                <div class="eyebrow-s" data-em-id="em-41">Social content die je laat
+                                                    stoppen met scrollen</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- CTA Link with Hand-Drawn Scribble Underline & Dual-Arrow Shutter -->
+                    <div class="services_btn" data-em-id="em-42">
+                        <a href="https://www.extrafazant.nl/wat-we-doen" data-draw-line-always="" data-draw-line=""
+                            class="btn-link w-inline-block" data-em-id="em-43">
+                            <div class="btn-link_inner" data-em-id="em-44">
+                                <div class="text-wrap" data-em-id="em-45">
+                                    <span class="text-draw__span" data-em-id="em-46">Ontdek meer</span>
+                                    <div data-draw-line-box="" class="text-draw__box is-btn-link" data-em-id="em-47">
+                                        <svg width="310" height="40" viewBox="0 0 310 40" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
+                                            data-em-id="em-48">
+                                            <path
+                                                d="M5 24.2592C26.233 20.2879 47.7083 16.9968 69.135 13.8421C98.0469 9.5853 128.407 4.02322 158.059 5.14674C172.583 5.69708 187.686 8.66104 201.598 11.9696C207.232 13.3093 215.437 14.9471 220.137 18.3619C224.401 21.4596 220.737 25.6575 217.184 27.6168C208.309 32.5097 197.199 34.281 186.698 34.8486C183.159 35.0399 147.197 36.2657 155.105 26.5837C158.11 22.9053 162.993 20.6229 167.764 18.7924C178.386 14.7164 190.115 12.1115 201.624 10.3984C218.367 7.90626 235.528 7.06127 252.521 7.49276C258.455 7.64343 264.389 7.92791 270.295 8.41825C280.321 9.25056 296 10.8932 305 13.0242"
+                                                stroke="currentColor" stroke-width="10" stroke-linecap="round"
+                                                style="stroke-dashoffset: 0; stroke-dasharray: 453.284px, 0.1px;"
+                                                data-em-id="em-49"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <button type="button" data-scroll-top="" class="btn-link_arrow rotation-270"
+                                    aria-label="Ontdek meer" data-em-id="em-50">
+                                    <div class="btn-link_arrow-wrap" data-em-id="em-51">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 15 16"
+                                            fill="none" class="btn-link_arrow-svg rotation-180" data-em-id="em-52">
+                                            <path
+                                                d="M14.7835 9.48099L11.3653 6.86942L7.88099 4.15207L8.84628 2.02314L8.84628 16L5.93719 16L5.93719 2.02314L6.90248 4.15207L3.41818 6.86942L-2.84955e-07 9.48099L-4.51997e-07 5.65951L7.39173 -3.23103e-07L14.7835 5.65951L14.7835 9.48099Z"
+                                                fill="currentColor" data-em-id="em-53"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="btn-link_arrow-wrap" data-em-id="em-54">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 15 16"
+                                            fill="none" class="btn-link_arrow-svg rotation-180" data-em-id="em-55">
+                                            <path
+                                                d="M14.7835 9.48099L11.3653 6.86942L7.88099 4.15207L8.84628 2.02314L8.84628 16L5.93719 16L5.93719 2.02314L6.90248 4.15207L3.41818 6.86942L-2.84955e-07 9.48099L-4.51997e-07 5.65951L7.39173 -3.23103e-07L14.7835 5.65951L14.7835 9.48099Z"
+                                                fill="currentColor" data-em-id="em-56"></path>
+                                        </svg>
+                                    </div>
+                                </button>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            // 1. Initialize HLS Video Streams for Hover Preview Cards
+            const cards = document.querySelectorAll('.services-card');
+            cards.forEach((card) => {
+                const video = card.querySelector('video.video-card-visual__video');
+                const hlsUrl = card.getAttribute('data-video-src') || video?.getAttribute('data-hls-src');
+                if (!video || !hlsUrl) return;
+
+                if (window.Hls && Hls.isSupported()) {
+                    const hls = new Hls({
+                        enableWorker: true,
+                        startLevel: -1,
+                        capLevelToPlayerSize: true
+                    });
+                    hls.loadSource(hlsUrl);
+                    hls.attachMedia(video);
+                } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                    video.src = hlsUrl;
+                }
+            });
+
+            // 2. Interactive Collage Spring Physics & Video-on-Hover Controller
+            // Matches captured spring curve (stiffness ~60, damping ~8, elastic overshoot) + cursor proximity repulsion/tilt
+            const collageItems = Array.from(document.querySelectorAll('[data-interactive-collage-item]'));
+            const section = document.querySelector('[data-em-root="true"]');
+
+            const itemStates = collageItems.map((item, idx) => {
+                const card = item.querySelector('.services-card');
+                const inner = item.querySelector('[data-interactive-collage-item-inner]');
+                const video = item.querySelector('video');
+                return {
+                    item,
+                    card,
+                    inner,
+                    video,
+                    index: idx,
+                    hovered: false,
+                    x: 0,
+                    y: 0,
+                    scale: 1,
+                    rotate: 0,
+                    vx: 0,
+                    vy: 0,
+                    vScale: 0,
+                    vRotate: 0,
+                    targetX: 0,
+                    targetY: 0,
+                    targetScale: 1,
+                    targetRotate: 0
+                };
+            });
+
+            let pointerX = -9999;
+            let pointerY = -9999;
+            let pointerInside = false;
+
+            // Update pointer tracking across the section for subtle ambient card parallax/reaction
+            section.addEventListener('pointermove', (e) => {
+                pointerX = e.clientX;
+                pointerY = e.clientY;
+                pointerInside = true;
+            });
+
+            section.addEventListener('pointerleave', () => {
+                pointerInside = false;
+                itemStates.forEach((s) => {
+                    s.hovered = false;
+                    s.targetX = 0;
+                    s.targetY = 0;
+                    s.targetScale = 1;
+                    s.targetRotate = 0;
+                    if (s.card) s.card.setAttribute('data-video-on-hover', 'not-active');
+                    if (s.video) {
+                        s.video.pause();
+                    }
+                });
+            });
+
+            // Individual card hover enter / leave cascades
+            itemStates.forEach((state) => {
+                state.item.addEventListener('pointerenter', () => {
+                    state.hovered = true;
+                    state.item.style.zIndex = '10';
+                    if (state.card) state.card.setAttribute('data-video-on-hover', 'active');
+                    if (state.video) {
+                        state.video.play().catch(() => { });
+                    }
+                });
+
+                state.item.addEventListener('pointermove', (e) => {
+                    if (!state.hovered) return;
+                    const rect = state.item.getBoundingClientRect();
+                    const normX = ((e.clientX - rect.left) / rect.width) * 2 - 1; // -1..1
+                    const normY = ((e.clientY - rect.top) / rect.height) * 2 - 1; // -1..1
+
+                    // Recorded hover deltas: translateX ~ ±7px, translateY ~ -3px, scale ~ 0.90–0.93 or 1.04, rotateZ ~ ±4.5deg
+                    state.targetX = normX * 8;
+                    state.targetY = normY * 5 - 2;
+                    state.targetScale = 0.92;
+                    state.targetRotate = normX * 4.5;
+                });
+
+                state.item.addEventListener('pointerleave', () => {
+                    state.hovered = false;
+                    state.item.style.zIndex = '';
+                    state.targetX = 0;
+                    state.targetY = 0;
+                    state.targetScale = 1;
+                    state.targetRotate = 0;
+                    if (state.card) state.card.setAttribute('data-video-on-hover', 'not-active');
+                    if (state.video) {
+                        state.video.pause();
+                    }
+                });
+            });
+
+            // Underdamped spring integrator (stiffness: 65, damping: 8.5, mass: 1) matching captured telemetry
+            const stiffness = 65;
+            const damping = 8.5;
+            let lastTime = performance.now();
+
+            function tick(now) {
+                const dt = Math.min((now - lastTime) / 1000, 0.033);
+                lastTime = now;
+
+                itemStates.forEach((s) => {
+                    // Subtle ambient magnetic response on non-hovered cards when pointer moves inside section
+                    if (!s.hovered) {
+                        if (pointerInside) {
+                            const rect = s.item.getBoundingClientRect();
+                            const cx = rect.left + rect.width * 0.5;
+                            const cy = rect.top + rect.height * 0.5;
+                            const dx = pointerX - cx;
+                            const dy = pointerY - cy;
+                            const dist = Math.hypot(dx, dy);
+                            const maxRange = 650;
+
+                            if (dist < maxRange) {
+                                const falloff = (1 - dist / maxRange);
+                                // Matches em-3 / em-0 childCascade micro-deltas on em-14
+                                s.targetX = -(dx / maxRange) * 4.5 * falloff;
+                                s.targetY = -(dy / maxRange) * 3.5 * falloff;
+                                s.targetScale = 1 + 0.045 * falloff;
+                                s.targetRotate = (dx / maxRange) * 1.4 * falloff;
+                            } else {
+                                s.targetX = 0;
+                                s.targetY = 0;
+                                s.targetScale = 1;
+                                s.targetRotate = 0;
+                            }
+                        } else {
+                            s.targetX = 0;
+                            s.targetY = 0;
+                            s.targetScale = 1;
+                            s.targetRotate = 0;
+                        }
+                    }
+
+                    // Integrate spring physics
+                    const ax = (s.targetX - s.x) * stiffness - s.vx * damping;
+                    const ay = (s.targetY - s.y) * stiffness - s.vy * damping;
+                    const aScale = (s.targetScale - s.scale) * stiffness - s.vScale * damping;
+                    const aRot = (s.targetRotate - s.rotate) * stiffness - s.vRotate * damping;
+
+                    s.vx += ax * dt;
+                    s.vy += ay * dt;
+                    s.vScale += aScale * dt;
+                    s.vRotate += aRot * dt;
+
+                    s.x += s.vx * dt;
+                    s.y += s.vy * dt;
+                    s.scale += s.vScale * dt;
+                    s.rotate += s.vRotate * dt;
+
+                    if (s.inner) {
+                        s.inner.style.transform = `translate3d(${s.x.toFixed(3)}px, ${s.y.toFixed(3)}px, 0) scale(${s.scale.toFixed(4)}) rotate(${s.rotate.toFixed(3)}deg)`;
+                    }
+                });
+
+                requestAnimationFrame(tick);
+            }
+
+            requestAnimationFrame(tick);
+
+            // 3. Hand-Drawn Scribble Path Re-Draw Interaction on Button Hover
+            const btnLink = document.querySelector('[data-draw-line]');
+            const drawPath = btnLink?.querySelector('svg path');
+            if (btnLink && drawPath && window.gsap) {
+                const totalLen = drawPath.getTotalLength();
+                drawPath.style.strokeDasharray = `${totalLen}px, ${totalLen}px`;
+                drawPath.style.strokeDashoffset = '0';
+
+                btnLink.addEventListener('pointerenter', () => {
+                    gsap.killTweensOf(drawPath);
+                    gsap.fromTo(
+                        drawPath,
+                        { strokeDashoffset: totalLen },
+                        { strokeDashoffset: 0, duration: 0.65, ease: 'power3.out' }
+                    );
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>

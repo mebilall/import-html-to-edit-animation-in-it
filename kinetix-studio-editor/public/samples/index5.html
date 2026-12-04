@@ -1,0 +1,2801 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Firma — Independent Creative Agency</title>
+
+    <!-- Google Fonts: Geist, Playfair, Playfair Display, Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Geist:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;1,400;1,700&family=Playfair:ital,opsz,wght@0,5..1200,300..500;1,5..1200,300..500&display=swap"
+        rel="stylesheet" />
+
+    <!-- GSAP 3 & Lenis Smooth Scroll via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+    <style>
+        /* ==========================================================================
+       1. DESIGN TOKENS & RESET (Matched to Firma Runtime)
+       ========================================================================== */
+        :root {
+            --token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a: #ffffff;
+            --token-a52a650f-fdc2-43f9-93f7-15f9ca573529: #000000;
+            --token-d44e6e98-b203-46a0-934d-afe776b534e5: #757575;
+            --token-f582a49f-cb2b-478a-a75f-585eada578a9: #eeeeee;
+            --token-22df6f32-9467-4c5d-bbd1-0f24347b43db: #cccccc;
+            --token-a525be18-f9c7-47af-a849-88cc020dd73e: #ff7a6e;
+
+            --accent-coral: #ff7a6e;
+            --accent-emerald: #20c983;
+            --accent-pink: #ff87ad;
+            --accent-violet: #6b53e0;
+
+            --font-sans: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-serif: "Playfair", "Playfair Display", Georgia, serif;
+            --font-script: "Caveat", cursive;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        ::selection {
+            background-color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            color: var(--token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a);
+        }
+
+        html,
+        body {
+            background-color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            font-family: var(--font-sans);
+            font-size: 12px;
+            line-height: normal;
+            overflow-x: auto;
+            overflow-y: hidden;
+            height: 100vh;
+            width: 100%;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Subtle minimal horizontal scrollbar */
+        html::-webkit-scrollbar {
+            height: 3px;
+        }
+
+        html::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        html::-webkit-scrollbar-thumb {
+            background: rgba(117, 117, 117, 0.45);
+            border-radius: 999px;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        p,
+        figure {
+            margin: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ==========================================================================
+       2. MASTER HORIZONTAL TRACK & STAGE
+       ========================================================================== */
+        #main {
+            position: relative;
+            height: 100vh;
+            width: max-content;
+            background-color: var(--token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a);
+        }
+
+        .main-horizontal-container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            height: 100vh;
+            width: max-content;
+            background-color: var(--token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ==========================================================================
+       3. FIXED HUD OVERLAY (mix-blend-mode: difference)
+       ========================================================================== */
+        .hud-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            mix-blend-mode: difference;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .hud-logo {
+            position: absolute;
+            top: 49px;
+            left: 64px;
+            pointer-events: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            font-family: var(--font-sans);
+            font-weight: 900;
+            font-size: 18px;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: opacity 0.25s ease;
+        }
+
+        .hud-logo:hover {
+            opacity: 0.75;
+        }
+
+        .hud-logo-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background-color: #ffffff;
+            display: inline-block;
+        }
+
+        .hud-nav-wrap {
+            position: absolute;
+            top: 38px;
+            right: 64px;
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            color: #ffffff;
+        }
+
+        .hud-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .hud-nav-link {
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            color: #ffffff;
+            position: relative;
+            padding: 6px 0;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .hud-nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 2px;
+            width: 100%;
+            height: 1.5px;
+            background-color: #ffffff;
+            transform: scaleX(0);
+            transform-origin: right center;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .hud-nav-link:hover::after,
+        .hud-nav-link.is-active::after {
+            transform: scaleX(1);
+            transform-origin: left center;
+        }
+
+        .hud-menu-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 999px;
+            padding: 8px 16px;
+            color: #ffffff;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+
+        .hud-menu-btn:hover {
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        .hud-bottom-left {
+            position: absolute;
+            bottom: 48px;
+            left: 64px;
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            color: #ffffff;
+        }
+
+        .hud-social-link {
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+        }
+
+        .hud-social-link:hover {
+            transform: translateY(-3px) scale(1.1);
+            opacity: 0.8;
+        }
+
+        .hud-bottom-right {
+            position: absolute;
+            bottom: 48px;
+            right: 64px;
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: #ffffff;
+        }
+
+        .hud-scroll-label {
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+
+        .hud-progress-track {
+            width: 120px;
+            height: 2px;
+            background-color: rgba(255, 255, 255, 0.28);
+            border-radius: 999px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hud-progress-fill {
+            position: absolute;
+            inset: 0;
+            background-color: #ffffff;
+            transform-origin: left center;
+            transform: scaleX(0);
+            will-change: transform;
+        }
+
+        /* ==========================================================================
+       4. SECTION 1: HOME / HERO (2200px × 100vh)
+       ========================================================================== */
+        .section-home {
+            position: relative;
+            width: 2200px;
+            height: 100vh;
+            background-color: var(--token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a);
+            flex: 0 0 auto;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* Exact bounding box from capture: top: calc(33.75% - 150px), left: 360px, w: 695px, h: 300px */
+        .hero-text-container {
+            position: absolute;
+            top: calc(33.75% - 150px);
+            left: 360px;
+            width: 695px;
+            height: 300px;
+            z-index: 2;
+        }
+
+        /* Top-left dynamic headline: "Let's create [ideas|brands|products|design|things]" */
+        .hero-headline-slot {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 560px;
+            height: 77px;
+            cursor: pointer;
+        }
+
+        .hero-static-phrase {
+            position: absolute;
+            top: 37.73px;
+            left: 0;
+            transform: translateY(-50%);
+            font-family: var(--font-serif);
+            font-size: 64px;
+            font-weight: 500;
+            line-height: 57.6px;
+            letter-spacing: -0.05em;
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            white-space: pre;
+            user-select: none;
+        }
+
+        .hero-word-stage {
+            position: absolute;
+            top: 37.73px;
+            left: 292px;
+            transform: translateY(-50%);
+            height: 68px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-rotating-word {
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-family: var(--font-serif);
+            font-size: 64px;
+            font-weight: 500;
+            line-height: 57.6px;
+            letter-spacing: -0.05em;
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .hero-rotating-word .char-span {
+            display: inline-block;
+            will-change: transform, filter, opacity;
+        }
+
+        /* Bottom-right script "together." + description */
+        .hero-together-block {
+            position: absolute;
+            top: 58px;
+            right: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 32px;
+        }
+
+        .hero-script-word {
+            font-family: var(--font-script);
+            font-size: 180px;
+            font-weight: 400;
+            line-height: 70%;
+            letter-spacing: -0.07em;
+            text-align: center;
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            user-select: none;
+            white-space: pre;
+        }
+
+        .hero-subcopy {
+            width: 412.46px;
+            font-family: var(--font-sans);
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 26.4px;
+            color: var(--token-d44e6e98-b203-46a0-934d-afe776b534e5);
+            text-align: left;
+        }
+
+        .hero-subcopy strong {
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            font-weight: 700;
+        }
+
+        /* Giant FIRMA Display Wordmark & Blended Video Stage */
+        .hero-firma-stage {
+            position: absolute;
+            top: 84%;
+            left: 343px;
+            transform: translateY(-50%);
+            z-index: 1;
+            isolation: isolate;
+            background-color: #ffffff;
+        }
+
+        .hero-firma-wordmark {
+            cursor: pointer;
+            transform: rotate(-4deg);
+            user-select: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-firma-text {
+            font-family: var(--font-sans);
+            font-size: clamp(270px, 58vh, 540px);
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            line-height: 0.9;
+            text-transform: uppercase;
+            color: #000000;
+            white-space: nowrap;
+            display: block;
+        }
+
+        .hero-firma-char {
+            display: inline-block;
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+            will-change: transform;
+        }
+
+        .hero-firma-wordmark:hover .hero-firma-char:nth-child(1) {
+            transform: translateY(-14px) rotate(-2deg);
+        }
+
+        .hero-firma-wordmark:hover .hero-firma-char:nth-child(2) {
+            transform: translateY(10px) rotate(1.5deg);
+        }
+
+        .hero-firma-wordmark:hover .hero-firma-char:nth-child(3) {
+            transform: translateY(-18px) rotate(-1deg);
+        }
+
+        .hero-firma-wordmark:hover .hero-firma-char:nth-child(4) {
+            transform: translateY(12px) rotate(2deg);
+        }
+
+        .hero-firma-wordmark:hover .hero-firma-char:nth-child(5) {
+            transform: translateY(-12px) rotate(-2deg);
+        }
+
+        /* Video overlay with mix-blend-mode: lighten (illuminates black FIRMA letterforms) */
+        .hero-video-overlay {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            width: 1700px;
+            aspect-ratio: 3.19549 / 1;
+            mix-blend-mode: lighten;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .hero-video-overlay video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: contrast(1.2) saturate(1.25);
+        }
+
+        /* Ambient fallback gradient inside video overlay in case video buffers */
+        .hero-video-fallback {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 25% 50%, #ff7a6e 0%, transparent 42%),
+                radial-gradient(circle at 55% 40%, #6b53e0 0%, transparent 45%),
+                radial-gradient(circle at 80% 60%, #20c983 0%, transparent 45%);
+            opacity: 0.65;
+            z-index: -1;
+        }
+
+        /* ==========================================================================
+       5. SECTION 2: WORK / SELECTED PROJECTS (bg: #fff)
+       ========================================================================== */
+        .section-work {
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            height: 100vh;
+            width: max-content;
+            padding: 0 240px 0 0;
+            background-color: var(--token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a);
+            flex: 0 0 auto;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .work-headline {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 36px;
+            margin-right: 160px;
+            flex: 0 0 auto;
+            z-index: 2;
+        }
+
+        .work-headline-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .display-serif-xl {
+            font-family: var(--font-serif);
+            font-size: clamp(92px, 16vh, 148px);
+            font-weight: 300;
+            line-height: 0.92;
+            letter-spacing: -0.05em;
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            white-space: nowrap;
+        }
+
+        .work-count-badge {
+            font-family: var(--font-serif);
+            font-size: clamp(44px, 7.5vh, 64px);
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: -0.04em;
+            color: var(--accent-coral);
+            will-change: transform;
+        }
+
+        .projects-row {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 240px;
+            height: 100%;
+            flex: 0 0 auto;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            height: 100%;
+            flex: 0 0 auto;
+            position: relative;
+        }
+
+        .project-image-link {
+            display: block;
+            height: 100vh;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            position: relative;
+            flex: 0 0 auto;
+            background-color: #f5f5f5;
+            cursor: pointer;
+        }
+
+        .project-parallax-frame {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-parallax-img {
+            width: calc(100% + 200px);
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            will-change: transform;
+            transition: filter 0.5s ease;
+        }
+
+        .project-image-link:hover .project-parallax-img {
+            filter: brightness(0.95);
+        }
+
+        .project-description-panel {
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            height: 52%;
+            min-height: 310px;
+            padding: 40px 48px;
+            margin-left: -64px;
+            z-index: 3;
+            position: relative;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.04);
+        }
+
+        .project-text-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 440px;
+        }
+
+        .project-category {
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            color: var(--token-d44e6e98-b203-46a0-934d-afe776b534e5);
+        }
+
+        .project-title-desc {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .project-title {
+            font-family: var(--font-serif);
+            font-size: clamp(36px, 6vh, 52px);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+        }
+
+        .project-excerpt {
+            font-family: var(--font-sans);
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--token-d44e6e98-b203-46a0-934d-afe776b534e5);
+        }
+
+        /* ==========================================================================
+       6. FIRMA SIGNATURE MAGNETIC CTA BUTTON (a.framer-8azpp)
+       ========================================================================== */
+        .firma-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            height: 40px;
+            cursor: pointer;
+            position: relative;
+            text-decoration: none;
+            background: transparent;
+            border: none;
+            padding: 0;
+            transition: transform 0.35s cubic-bezier(0.34, 1.65, 0.64, 1);
+        }
+
+        .firma-cta-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 999px;
+            background-color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            flex: 0 0 auto;
+            transition: transform 0.4s cubic-bezier(0.34, 1.65, 0.64, 1),
+                background-color 0.25s ease;
+        }
+
+        .firma-cta-circle svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+            transition: transform 0.35s cubic-bezier(0.34, 1.65, 0.64, 1);
+        }
+
+        .firma-cta-label-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            transition: transform 0.35s cubic-bezier(0.34, 1.65, 0.64, 1);
+        }
+
+        .firma-cta-text {
+            font-family: var(--font-sans);
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            white-space: nowrap;
+        }
+
+        .firma-cta-underline {
+            width: 100%;
+            height: 1.5px;
+            background-color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            transform-origin: left center;
+            transition: transform 0.4s cubic-bezier(0.34, 1.65, 0.64, 1),
+                background-color 0.25s ease;
+        }
+
+        .firma-cta-btn:hover .firma-cta-circle {
+            transform: scale(1.14) translateX(3px);
+            background-color: var(--accent-coral);
+        }
+
+        .firma-cta-btn:hover .firma-cta-circle svg {
+            transform: translateX(2px);
+        }
+
+        .firma-cta-btn:hover .firma-cta-label-wrap {
+            transform: translateX(5px);
+        }
+
+        .firma-cta-btn:hover .firma-cta-underline {
+            transform: scaleX(1.12);
+            background-color: var(--accent-coral);
+        }
+
+        /* ==========================================================================
+       7. ROTATED VERTICAL INFINITE MARQUEE TICKER (About — / Numbers —)
+       ========================================================================== */
+        .vertical-ticker-column {
+            position: absolute;
+            bottom: 0;
+            width: 340px;
+            height: 250vh;
+            pointer-events: none;
+            user-select: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .vertical-ticker-rotator {
+            position: absolute;
+            top: 41.525%;
+            left: -243.824%;
+            width: 588%;
+            height: 17%;
+            transform: rotate(-90deg);
+            transform-origin: center center;
+        }
+
+        .marquee-viewport {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .marquee-track {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            will-change: transform;
+        }
+
+        .marquee-item {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            flex: 0 0 auto;
+        }
+
+        .marquee-word {
+            color: var(--token-f582a49f-cb2b-478a-a75f-585eada578a9);
+            white-space: nowrap;
+            font-family: var(--font-serif);
+            font-size: 240px;
+            font-style: normal;
+            font-weight: 300;
+            letter-spacing: -0.05em;
+            line-height: 1.3em;
+            text-align: left;
+        }
+
+        .marquee-spacer {
+            width: 30px;
+            flex: 0 0 auto;
+        }
+
+        /* ==========================================================================
+       8. SECTION 3: ABOUT & TEAM (width: 3820px × 100vh, bg: #fff)
+       ========================================================================== */
+        .section-about {
+            position: relative;
+            width: 3820px;
+            height: 100vh;
+            background-color: var(--token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a);
+            flex: 0 0 auto;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .about-ticker-pos {
+            left: 0px;
+        }
+
+        /* Person 1 — Leo Marten */
+        .about-person-1 {
+            position: absolute;
+            bottom: 0;
+            left: 170px;
+            height: 90%;
+            max-height: 820px;
+            aspect-ratio: 0.659486 / 1;
+            display: block;
+            overflow: hidden;
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        .about-person-1 img,
+        .team-portrait-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .about-person-1:hover img,
+        .team-card-slot:hover .team-portrait-img {
+            transform: scale(1.035);
+        }
+
+        /* Editorial Quote & Bio Column */
+        .about-editorial-block {
+            position: absolute;
+            top: 50%;
+            left: 780px;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            height: 68%;
+            min-height: 400px;
+            z-index: 2;
+        }
+
+        .about-quote-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
+        }
+
+        .about-quote-heading {
+            width: 880px;
+            font-family: var(--font-serif);
+            font-size: clamp(32px, 5.4vh, 46px);
+            font-weight: 400;
+            line-height: 1.22;
+            letter-spacing: -0.03em;
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+        }
+
+        .about-quote-heading .quote-highlight {
+            color: var(--accent-coral);
+        }
+
+        .quote-word {
+            display: inline-block;
+            transition: opacity 0.55s ease, filter 0.55s ease, transform 0.55s ease;
+        }
+
+        .about-quote-author {
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--token-d44e6e98-b203-46a0-934d-afe776b534e5);
+        }
+
+        .about-bio-columns {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 140px;
+            width: 880px;
+        }
+
+        .about-bio-col {
+            flex: 1 1 0;
+            font-family: var(--font-sans);
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 26.4px;
+            color: var(--token-d44e6e98-b203-46a0-934d-afe776b534e5);
+        }
+
+        .about-bio-col strong {
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            font-weight: 700;
+        }
+
+        .about-bio-right {
+            flex: 1 1 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+        }
+
+        /* Team Member Slots 2, 3, 4 */
+        .team-card-slot {
+            position: absolute;
+            bottom: 0;
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        /* Person 2 — Tomas Reed */
+        .team-slot-2 {
+            left: 1920px;
+            height: 82%;
+            max-height: 700px;
+            aspect-ratio: 0.827744 / 1;
+        }
+
+        .team-slot-2 .team-portrait-link {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            aspect-ratio: 0.475 / 1;
+            overflow: hidden;
+        }
+
+        .team-slot-2 .team-label-box {
+            position: absolute;
+            top: 66%;
+            left: 0;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .team-slot-2:hover .team-label-box {
+            transform: translateY(calc(-50% - 8px));
+        }
+
+        /* Person 3 — Clara Vance */
+        .team-slot-3 {
+            left: 2420px;
+            height: 88%;
+            max-height: 800px;
+            aspect-ratio: 0.777778 / 1;
+        }
+
+        .team-slot-3 .team-portrait-link {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            aspect-ratio: 0.633907 / 1;
+            overflow: hidden;
+        }
+
+        .team-slot-3 .team-label-box {
+            position: absolute;
+            top: 18%;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .team-slot-3:hover .team-label-box {
+            transform: translateY(calc(-50% - 8px));
+        }
+
+        /* Person 4 — Julian Moss */
+        .team-slot-4 {
+            left: 2990px;
+            height: 78%;
+            max-height: 700px;
+            aspect-ratio: 1.00965 / 1;
+        }
+
+        .team-slot-4 .team-portrait-link {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            aspect-ratio: 0.662968 / 1;
+            overflow: hidden;
+        }
+
+        .team-slot-4 .team-label-box {
+            position: absolute;
+            top: 23%;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .team-slot-4:hover .team-label-box {
+            transform: translateY(calc(-50% - 8px));
+        }
+
+        .team-member-name {
+            font-family: var(--font-sans);
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            line-height: 1.3;
+        }
+
+        .team-member-role {
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--token-d44e6e98-b203-46a0-934d-afe776b534e5);
+            line-height: 1.4;
+        }
+
+        /* ==========================================================================
+       9. SECTION 4: DARK SHOWREEL / CINEMA INTERSTITIAL (bg: #000)
+       ========================================================================== */
+        .section-showreel {
+            position: relative;
+            height: 100vh;
+            aspect-ratio: 2.25 / 1;
+            background-color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            flex: 0 0 auto;
+            overflow: hidden;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .showreel-bg-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.34;
+            pointer-events: none;
+        }
+
+        .showreel-center-stage {
+            position: relative;
+            z-index: 2;
+            width: 84%;
+            max-width: 960px;
+            height: 68%;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: radial-gradient(circle at 50% 40%, rgba(255, 122, 110, 0.16), rgba(0, 0, 0, 0.85));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .showreel-center-stage:hover {
+            border-color: rgba(255, 255, 255, 0.45);
+            transform: scale(1.01);
+        }
+
+        .showreel-eyebrow {
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent-coral);
+            margin-bottom: 18px;
+        }
+
+        .showreel-title {
+            font-family: var(--font-serif);
+            font-size: clamp(38px, 6.8vh, 68px);
+            font-weight: 300;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            color: #ffffff;
+            max-width: 680px;
+            margin-bottom: 32px;
+        }
+
+        .showreel-title span {
+            font-family: var(--font-script);
+            font-size: 1.25em;
+            color: var(--accent-coral);
+        }
+
+        .showreel-play-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            background-color: #ffffff;
+            color: #000000;
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 700;
+            transition: transform 0.35s cubic-bezier(0.34, 1.65, 0.64, 1), background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .showreel-center-stage:hover .showreel-play-pill {
+            transform: scale(1.06);
+            background-color: var(--accent-coral);
+            color: #ffffff;
+        }
+
+        /* ==========================================================================
+       10. SECTION 5: NUMBERS & IMPACT (width: 2300px × 100vh, bg: #fff)
+       ========================================================================== */
+        .section-numbers {
+            position: relative;
+            width: 2300px;
+            height: 100vh;
+            background-color: var(--token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a);
+            flex: 0 0 auto;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .numbers-ticker-pos {
+            left: 100px;
+        }
+
+        .numbers-intro-block {
+            position: absolute;
+            top: 27%;
+            left: 730px;
+            width: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 32px;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+
+        .numbers-intro-copy {
+            font-family: var(--font-sans);
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 26.4px;
+            color: var(--token-d44e6e98-b203-46a0-934d-afe776b534e5);
+        }
+
+        .numbers-intro-copy strong {
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            font-weight: 700;
+        }
+
+        .numbers-counters-row {
+            position: absolute;
+            top: 66%;
+            left: 730px;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 140px;
+            z-index: 2;
+        }
+
+        .counter-card {
+            width: 270px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .counter-number {
+            font-family: var(--font-script);
+            font-size: clamp(140px, 28vh, 240px);
+            font-weight: 400;
+            line-height: 90%;
+            letter-spacing: -0.07em;
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .counter-caption {
+            font-family: var(--font-sans);
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--token-d44e6e98-b203-46a0-934d-afe776b534e5);
+            border-top: 1px solid #e5e5e5;
+            padding-top: 12px;
+            width: 100%;
+        }
+
+        /* ==========================================================================
+       11. SECTION 6: CLOSING / CONTACT FOOTER STAGE (width: 1380px × 100vh)
+       ========================================================================== */
+        .section-contact {
+            position: relative;
+            width: 1380px;
+            height: 100vh;
+            background-color: var(--token-c4d2a39c-ba1b-4ddf-bd4f-3123809edf2a);
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 140px;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .contact-eyebrow {
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--token-d44e6e98-b203-46a0-934d-afe776b534e5);
+            margin-bottom: 16px;
+        }
+
+        .contact-headline {
+            font-family: var(--font-serif);
+            font-size: clamp(72px, 14vh, 132px);
+            font-weight: 300;
+            line-height: 0.94;
+            letter-spacing: -0.05em;
+            color: var(--token-a52a650f-fdc2-43f9-93f7-15f9ca573529);
+        }
+
+        .contact-script-accent {
+            font-family: var(--font-script);
+            font-size: clamp(96px, 18vh, 168px);
+            font-weight: 400;
+            line-height: 0.85;
+            letter-spacing: -0.06em;
+            color: var(--accent-coral);
+            display: inline-block;
+            margin-left: 16px;
+        }
+
+        .contact-actions-row {
+            margin-top: 44px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .contact-email-btn {
+            font-family: var(--font-sans);
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--token-d44e6e98-b203-46a0-934d-afe776b534e5);
+            background: #f6f6f6;
+            border: 1px solid #e8e8e8;
+            border-radius: 999px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .contact-email-btn:hover {
+            background: #000000;
+            color: #ffffff;
+            border-color: #000000;
+        }
+
+        .back-to-start-btn {
+            margin-top: 48px;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--token-d44e6e98-b203-46a0-934d-afe776b534e5);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s ease, transform 0.25s ease;
+        }
+
+        .back-to-start-btn:hover {
+            color: #000000;
+            transform: translateX(-4px);
+        }
+
+        /* ==========================================================================
+       12. CUSTOM MAGNETIC CURSOR FOLLOWER
+       ========================================================================== */
+        .custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 120;
+            pointer-events: none;
+            transform: translate3d(-100px, -100px, 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s ease;
+        }
+
+        .custom-cursor-pill {
+            width: 12px;
+            height: 12px;
+            border-radius: 999px;
+            background-color: var(--accent-coral);
+            color: #ffffff;
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            overflow: hidden;
+            transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                height 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color 0.25s ease,
+                padding 0.3s ease;
+        }
+
+        .custom-cursor.is-expanded .custom-cursor-pill {
+            width: auto;
+            min-width: 78px;
+            height: 32px;
+            padding: 0 14px;
+            background-color: #000000;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+        }
+
+        /* ==========================================================================
+       13. INTERACTIVE DRAWER / MODAL & TOAST
+       ========================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background-color: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .modal-backdrop.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background-color: #ffffff;
+            color: #000000;
+            width: 100%;
+            max-width: 680px;
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            transform: translateY(24px) scale(0.97);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.32);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-backdrop.is-open .modal-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 36px;
+            height: 36px;
+            border-radius: 999px;
+            border: 1px solid #e5e5e5;
+            background: #ffffff;
+            color: #000000;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .modal-close-btn:hover {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .toast-banner {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background-color: #000000;
+            color: #ffffff;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 12px 22px;
+            border-radius: 999px;
+            z-index: 300;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .toast-banner.is-visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ==========================================================================
+       14. RESPONSIVE MOBILE / TABLET ADAPTATION
+       ========================================================================== */
+        @media (max-width: 809.98px) {
+
+            html,
+            body {
+                overflow-x: hidden;
+                overflow-y: auto;
+                height: auto;
+            }
+
+            #main,
+            .main-horizontal-container {
+                flex-direction: column;
+                width: 100%;
+                height: auto;
+            }
+
+            .hud-logo {
+                top: 24px;
+                left: 20px;
+            }
+
+            .hud-nav-wrap {
+                top: 18px;
+                right: 20px;
+            }
+
+            .hud-nav-links {
+                display: none;
+            }
+
+            .hud-bottom-left {
+                bottom: 20px;
+                left: 20px;
+                gap: 24px;
+            }
+
+            .hud-bottom-right {
+                display: none;
+            }
+
+            .section-home {
+                width: 100%;
+                min-height: 100vh;
+                height: auto;
+                padding: 110px 20px 60px;
+            }
+
+            .hero-text-container {
+                position: relative;
+                top: auto;
+                left: auto;
+                width: 100%;
+                height: auto;
+            }
+
+            .hero-headline-slot {
+                position: relative;
+                width: 100%;
+                height: auto;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .hero-static-phrase,
+            .hero-word-stage {
+                position: relative;
+                top: auto;
+                left: auto;
+                transform: none;
+                font-size: 42px;
+                line-height: 1.05;
+            }
+
+            .hero-rotating-word {
+                position: relative;
+                font-size: 42px;
+                line-height: 1.05;
+            }
+
+            .hero-together-block {
+                position: relative;
+                top: auto;
+                right: auto;
+                align-items: flex-start;
+                margin-top: 24px;
+            }
+
+            .hero-script-word {
+                font-size: 104px;
+            }
+
+            .hero-subcopy {
+                width: 100%;
+            }
+
+            .hero-firma-stage {
+                position: relative;
+                top: auto;
+                left: auto;
+                transform: none;
+                margin-top: 48px;
+            }
+
+            .hero-firma-text {
+                font-size: 24vw;
+            }
+
+            .hero-video-overlay {
+                width: 100%;
+                left: 0;
+            }
+
+            .section-work,
+            .projects-row,
+            .project-card {
+                flex-direction: column;
+                width: 100%;
+                height: auto;
+                padding: 0;
+                gap: 48px;
+            }
+
+            .section-work {
+                padding: 80px 20px;
+            }
+
+            .work-headline {
+                margin-right: 0;
+            }
+
+            .project-image-link {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 1 / 1;
+            }
+
+            .project-description-panel {
+                margin-left: 0;
+                width: 100%;
+                height: auto;
+                padding: 28px 20px;
+            }
+
+            .project-text-group {
+                width: 100%;
+            }
+
+            .section-about,
+            .section-numbers,
+            .section-contact {
+                width: 100%;
+                height: auto;
+                padding: 80px 20px;
+            }
+
+            .vertical-ticker-column {
+                display: none;
+            }
+
+            .about-person-1,
+            .about-editorial-block,
+            .team-card-slot,
+            .numbers-intro-block,
+            .numbers-counters-row {
+                position: relative;
+                top: auto;
+                left: auto;
+                right: auto;
+                bottom: auto;
+                transform: none;
+                width: 100%;
+                height: auto;
+            }
+
+            .about-person-1 {
+                max-height: 460px;
+                margin-bottom: 36px;
+            }
+
+            .about-quote-heading,
+            .about-bio-columns {
+                width: 100%;
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .team-card-slot {
+                margin-top: 40px;
+                aspect-ratio: auto;
+            }
+
+            .team-slot-2 .team-portrait-link,
+            .team-slot-3 .team-portrait-link,
+            .team-slot-4 .team-portrait-link {
+                position: relative;
+                width: 100%;
+                height: 400px;
+            }
+
+            .team-slot-2 .team-label-box,
+            .team-slot-3 .team-label-box,
+            .team-slot-4 .team-label-box {
+                position: relative;
+                top: auto;
+                left: auto;
+                right: auto;
+                transform: none;
+                margin-top: 12px;
+            }
+
+            .section-showreel {
+                width: 100%;
+                height: 75vh;
+                aspect-ratio: auto;
+            }
+
+            .numbers-counters-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 40px;
+                margin-top: 40px;
+            }
+
+            .custom-cursor {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========================================================================
+       FIXED HUD OVERLAY (mix-blend-mode: difference — inverts automatically on #000)
+       ======================================================================== -->
+    <header class="hud-overlay" aria-label="Primary Navigation">
+        <a href="#home" class="hud-logo" data-scroll-target="0" data-cursor="Home">
+            <span class="hud-logo-dot"></span>
+            <span>Firma</span>
+        </a>
+
+        <div class="hud-nav-wrap">
+            <nav class="hud-nav-links" aria-label="Section Jump Links">
+                <button type="button" class="hud-nav-link" data-section-jump="work">Work</button>
+                <button type="button" class="hud-nav-link" data-section-jump="about">About</button>
+                <button type="button" class="hud-nav-link" data-section-jump="showreel">Showreel</button>
+                <button type="button" class="hud-nav-link" data-section-jump="numbers">Numbers</button>
+                <button type="button" class="hud-nav-link" data-section-jump="contact">Contact</button>
+            </nav>
+            <button type="button" class="hud-menu-btn" id="openInquiryBtn" data-cursor="Say Hi">
+                <span>Start a Project</span>
+            </button>
+        </div>
+
+        <!-- Bottom-Left Social Icons (Instagram / Dribbble / LinkedIn) -->
+        <div class="hud-bottom-left">
+            <a href="#contact" class="hud-social-link" data-section-jump="contact" aria-label="Instagram"
+                data-cursor="Social">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+            </a>
+            <a href="#contact" class="hud-social-link" data-section-jump="contact" aria-label="Dribbble"
+                data-cursor="Portfolio">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path
+                        d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32">
+                    </path>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Bottom-Right Horizontal Scroll Progress -->
+        <div class="hud-bottom-right">
+            <span class="hud-scroll-label" id="scrollHintText">Scroll →</span>
+            <div class="hud-progress-track">
+                <div class="hud-progress-fill" id="hudProgressFill"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================================
+       MASTER HORIZONTAL SCROLL STAGE
+       ======================================================================== -->
+    <main id="main">
+        <div class="main-horizontal-container" id="horizontalTrack">
+
+            <!-- ====================================================================
+           SECTION 1: HOME / HERO (2200px × 100vh)
+           ==================================================================== -->
+            <section class="section-home" id="home" aria-label="Hero">
+                <div class="hero-text-container">
+                    <!-- Interactive Rotating Headline ("Let's create [ideas|brands|products|design|things]") -->
+                    <div class="hero-headline-slot" id="heroWordCycler" title="Click to cycle keyword"
+                        data-cursor="Cycle">
+                        <h2 class="hero-static-phrase">Let’s create</h2>
+                        <div class="hero-word-stage" id="heroWordStage" aria-live="polite"></div>
+                    </div>
+
+                    <!-- Script "together." + Subcopy -->
+                    <div class="hero-together-block">
+                        <p class="hero-script-word">together.</p>
+                        <p class="hero-subcopy">
+                            We help businesses find their voice, shape their identity, and&nbsp;connect with their
+                            audience. <strong>Less talk. More craft.</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Giant Tilted FIRMA Wordmark + Video Lighten Blend -->
+                <div class="hero-firma-stage">
+                    <div class="hero-firma-wordmark" id="firmaWordmark" tabindex="0" role="button"
+                        aria-label="Firma Agency" data-cursor="Explore">
+                        <span class="hero-firma-text" aria-hidden="true">
+                            <span class="hero-firma-char">F</span><span class="hero-firma-char">I</span><span
+                                class="hero-firma-char">R</span><span class="hero-firma-char">M</span><span
+                                class="hero-firma-char">A</span>
+                        </span>
+                    </div>
+                    <div class="hero-video-overlay" aria-hidden="true">
+                        <div class="hero-video-fallback"></div>
+                        <video src="https://framerusercontent.com/assets/f2KpBvL8NEdg3mMuHN7FP9fRv4.mp4" loop muted
+                            playsinline autoplay preload="auto"></video>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====================================================================
+           SECTION 2: WORK / SELECTED PROJECTS
+           ==================================================================== -->
+            <section class="section-work" id="work" aria-label="Selected Projects">
+                <!-- Section Headline ("Our Projects (8)") -->
+                <div class="work-headline">
+                    <div class="work-headline-stack">
+                        <h2 class="display-serif-xl">Our</h2>
+                        <h1 class="display-serif-xl" data-parallax-x="140">Projects</h1>
+                    </div>
+                    <div class="work-count-badge" data-parallax-x="80">(8)</div>
+                </div>
+
+                <!-- Horizontal Case Study Cards -->
+                <div class="projects-row">
+                    <!-- Project 1: Common Future Co. -->
+                    <article class="project-card">
+                        <div class="project-image-link" data-case-study="0" data-cursor="Case Study">
+                            <div class="project-parallax-frame">
+                                <img class="project-parallax-img" data-parallax-img
+                                    src="https://framerusercontent.com/images/B4jxrHJqCYeKMdfyNVrqx2Gp4.jpg"
+                                    alt="Common Future Co. Brand Identity and Digital Platform"
+                                    onerror="this.src='https://placehold.co/900x900/18181b/ffffff?text=Common+Future+Co.'" />
+                            </div>
+                        </div>
+                        <div class="project-description-panel">
+                            <div class="project-text-group">
+                                <p class="project-category">Strategy / Digital</p>
+                                <div class="project-title-desc">
+                                    <h2 class="project-title">Common Future&nbsp;Co.</h2>
+                                    <p class="project-excerpt">
+                                        Common Future Co. came to us with a big mission but little clarity on how to
+                                        communicate it. We began by rethinking their messaging, positioning them as
+                                        forward-thinking yet accessible.
+                                    </p>
+                                </div>
+                            </div>
+                            <button type="button" class="firma-cta-btn" data-case-study="0" data-cursor="Open">
+                                <span class="firma-cta-circle">
+                                    <svg viewBox="0 0 256 256" aria-hidden="true">
+                                        <path
+                                            d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z">
+                                        </path>
+                                    </svg>
+                                </span>
+                                <span class="firma-cta-label-wrap">
+                                    <span class="firma-cta-text">Case Study</span>
+                                    <span class="firma-cta-underline"></span>
+                                </span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Lumen Path Studio -->
+                    <article class="project-card">
+                        <div class="project-image-link" data-case-study="1" data-cursor="Case Study">
+                            <div class="project-parallax-frame">
+                                <img class="project-parallax-img" data-parallax-img
+                                    src="https://framerusercontent.com/images/PfiGU0hjTzAbR0PsKPK9FkdXHzc.jpg"
+                                    alt="Lumen Path Studio Cinematic Web Direction"
+                                    onerror="this.src='https://placehold.co/900x900/27272a/ffffff?text=Lumen+Path+Studio'" />
+                            </div>
+                        </div>
+                        <div class="project-description-panel">
+                            <div class="project-text-group">
+                                <p class="project-category">Web / Creative Direction</p>
+                                <div class="project-title-desc">
+                                    <h2 class="project-title">Lumen Path Studio</h2>
+                                    <p class="project-excerpt">
+                                        Lumen Path Studio, a team of visual storytellers, needed a website to showcase
+                                        their cinematic work. We designed a portfolio site that feels alive and
+                                        engaging.
+                                    </p>
+                                </div>
+                            </div>
+                            <button type="button" class="firma-cta-btn" data-case-study="1" data-cursor="Open">
+                                <span class="firma-cta-circle">
+                                    <svg viewBox="0 0 256 256" aria-hidden="true">
+                                        <path
+                                            d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z">
+                                        </path>
+                                    </svg>
+                                </span>
+                                <span class="firma-cta-label-wrap">
+                                    <span class="firma-cta-text">Case Study</span>
+                                    <span class="firma-cta-underline"></span>
+                                </span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Paper Bloom Collective -->
+                    <article class="project-card">
+                        <div class="project-image-link" data-case-study="2" data-cursor="Case Study">
+                            <div class="project-parallax-frame">
+                                <img class="project-parallax-img" data-parallax-img
+                                    src="https://framerusercontent.com/images/n4sFqqtcyXavdexSkTFwp9738RY.jpg"
+                                    alt="Paper Bloom Collective Visual Identity and E-Commerce"
+                                    onerror="this.src='https://placehold.co/900x900/3f3f46/ffffff?text=Paper+Bloom+Collective'" />
+                            </div>
+                        </div>
+                        <div class="project-description-panel">
+                            <div class="project-text-group">
+                                <p class="project-category">Visual Identity / Web</p>
+                                <div class="project-title-desc">
+                                    <h2 class="project-title">Paper Bloom Collective</h2>
+                                    <p class="project-excerpt">
+                                        Paper Bloom Collective wanted to create more than a shop — they wanted an
+                                        experience. Our goal was to translate their offline charm into a modern digital
+                                        space.
+                                    </p>
+                                </div>
+                            </div>
+                            <button type="button" class="firma-cta-btn" data-case-study="2" data-cursor="Open">
+                                <span class="firma-cta-circle">
+                                    <svg viewBox="0 0 256 256" aria-hidden="true">
+                                        <path
+                                            d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z">
+                                        </path>
+                                    </svg>
+                                </span>
+                                <span class="firma-cta-label-wrap">
+                                    <span class="firma-cta-text">Case Study</span>
+                                    <span class="firma-cta-underline"></span>
+                                </span>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ====================================================================
+           SECTION 3: ABOUT & LEADERSHIP TEAM (width: 3820px × 100vh)
+           ==================================================================== -->
+            <section class="section-about" id="about" aria-label="About Firma">
+                <!-- Vertical Rotated Marquee ("About — ") -->
+                <div class="vertical-ticker-column about-ticker-pos" aria-hidden="true">
+                    <div class="vertical-ticker-rotator">
+                        <div class="marquee-viewport">
+                            <div class="marquee-track" data-marquee-text="About — " data-marquee-speed="95"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portrait 1: Leo Marten (CEO & Partner) -->
+                <div class="about-person-1" data-member="0" data-cursor="Bio">
+                    <img src="https://framerusercontent.com/images/KYTWJ5ZHXacYzsc7ACsbCjrflA4.png?width=1100&height=1668"
+                        alt="Leo Marten — CEO & Partner at Firma"
+                        onerror="this.src='https://placehold.co/550x834/e5e5e5/111111?text=Leo+Marten'" />
+                </div>
+
+                <!-- Editorial Quote & Agency Philosophy -->
+                <div class="about-editorial-block">
+                    <div class="about-quote-group">
+                        <h3 class="about-quote-heading" id="aboutQuoteHeading">
+                            “Good design is never just decoration — it’s how people understand, remember, and trust your
+                            brand. At Firma, <span class="quote-highlight">we make sure every detail tells the right
+                                story.”</span>
+                        </h3>
+                        <p class="about-quote-author">— Leo Marten, CEO &amp; Partner</p>
+                    </div>
+
+                    <div class="about-bio-columns">
+                        <p class="about-bio-col">
+                            We’re Firma — an independent creative agency based in London. <strong>We help brands shape
+                                their identity,</strong> tell their story, and create work that connects across every
+                            touchpoint.
+                        </p>
+                        <div class="about-bio-right">
+                            <p class="about-bio-col">
+                                We work closely with our clients to build brands that last and&nbsp;experiences that
+                                matter.
+                            </p>
+                            <button type="button" class="firma-cta-btn" data-member="0" data-cursor="Studio">
+                                <span class="firma-cta-circle">
+                                    <svg viewBox="0 0 256 256" aria-hidden="true">
+                                        <path
+                                            d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z">
+                                        </path>
+                                    </svg>
+                                </span>
+                                <span class="firma-cta-label-wrap">
+                                    <span class="firma-cta-text">About Us</span>
+                                    <span class="firma-cta-underline"></span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portrait 2: Tomas Reed (Lead Developer) -->
+                <div class="team-card-slot team-slot-2" data-member="1" data-cursor="Bio">
+                    <div class="team-portrait-link">
+                        <img class="team-portrait-img"
+                            src="https://framerusercontent.com/images/8TDGmZV5xVOTzasaqVoUTWs9oI.png?width=722&height=1520"
+                            alt="Tomas Reed — Lead Developer"
+                            onerror="this.src='https://placehold.co/480x1010/e5e5e5/111111?text=Tomas+Reed'" />
+                    </div>
+                    <div class="team-label-box">
+                        <p class="team-member-name">Tomas Reed</p>
+                        <p class="team-member-role">Lead Developer</p>
+                    </div>
+                </div>
+
+                <!-- Portrait 3: Clara Vance (Creative Director) -->
+                <div class="team-card-slot team-slot-3" data-member="2" data-cursor="Bio">
+                    <div class="team-portrait-link">
+                        <img class="team-portrait-img"
+                            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85"
+                            alt="Clara Vance — Creative Director"
+                            onerror="this.src='https://placehold.co/540x860/e5e5e5/111111?text=Clara+Vance'" />
+                    </div>
+                    <div class="team-label-box">
+                        <p class="team-member-name">Clara Vance</p>
+                        <p class="team-member-role">Creative Director</p>
+                    </div>
+                </div>
+
+                <!-- Portrait 4: Julian Moss (Head of Strategy) -->
+                <div class="team-card-slot team-slot-4" data-member="3" data-cursor="Bio">
+                    <div class="team-portrait-link">
+                        <img class="team-portrait-img"
+                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85"
+                            alt="Julian Moss — Head of Strategy"
+                            onerror="this.src='https://placehold.co/540x820/e5e5e5/111111?text=Julian+Moss'" />
+                    </div>
+                    <div class="team-label-box">
+                        <p class="team-member-name">Julian Moss</p>
+                        <p class="team-member-role">Head of Strategy</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====================================================================
+           SECTION 4: DARK SHOWREEL / CINEMA STAGE (bg: #000 — triggers HUD inversion)
+           ==================================================================== -->
+            <section class="section-showreel" id="showreel" aria-label="Agency Showreel">
+                <video class="showreel-bg-video" id="showreelScrubVideo"
+                    src="https://framerusercontent.com/assets/A8JoP81p2TLfJKOzWSMEl2oI7k.mp4" loop muted playsinline
+                    autoplay preload="auto"></video>
+
+                <div class="showreel-center-stage" id="openShowreelModal" data-cursor="Play Reel">
+                    <p class="showreel-eyebrow">Firma Studio Reel — 2026</p>
+                    <h2 class="showreel-title">
+                        Crafting iconic brands &amp; <span>living</span> digital experiences.
+                    </h2>
+                    <div class="showreel-play-pill">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        <span>Watch Showreel (01:24)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====================================================================
+           SECTION 5: NUMBERS & IMPACT (width: 2300px × 100vh, bg: #fff)
+           ==================================================================== -->
+            <section class="section-numbers" id="numbers" aria-label="Studio Numbers">
+                <!-- Vertical Rotated Marquee ("Numbers — ") -->
+                <div class="vertical-ticker-column numbers-ticker-pos" aria-hidden="true">
+                    <div class="vertical-ticker-rotator">
+                        <div class="marquee-viewport">
+                            <div class="marquee-track" data-marquee-text="Numbers — " data-marquee-speed="95"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Numbers Editorial Intro -->
+                <div class="numbers-intro-block">
+                    <p class="numbers-intro-copy">
+                        Some numbers we’re proud of — not for bragging, <strong>but because behind every figure is a
+                            story of collaboration, trust, and craft.</strong>
+                    </p>
+                    <button type="button" class="firma-cta-btn" id="numbersStartBtn" data-cursor="Inquire">
+                        <span class="firma-cta-circle">
+                            <svg viewBox="0 0 256 256" aria-hidden="true">
+                                <path
+                                    d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z">
+                                </path>
+                            </svg>
+                        </span>
+                        <span class="firma-cta-label-wrap">
+                            <span class="firma-cta-text">Work With Us</span>
+                            <span class="firma-cta-underline"></span>
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Animated Caveat Number Counters -->
+                <div class="numbers-counters-row">
+                    <div class="counter-card">
+                        <p class="counter-number" data-count-target="35" data-count-suffix="+">0+</p>
+                        <p class="counter-caption">Global brands shaped &amp; launched</p>
+                    </div>
+                    <div class="counter-card">
+                        <p class="counter-number" data-count-target="98" data-count-suffix="%">0%</p>
+                        <p class="counter-caption">Long-term client partner retention</p>
+                    </div>
+                    <div class="counter-card">
+                        <p class="counter-number" data-count-target="14" data-count-suffix="">0</p>
+                        <p class="counter-caption">International design &amp; web awards</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====================================================================
+           SECTION 6: CLOSING / CONTACT FOOTER STAGE
+           ==================================================================== -->
+            <section class="section-contact" id="contact" aria-label="Contact Firma">
+                <p class="contact-eyebrow">London — Shoreditch High Street, E1 6JJ</p>
+                <h2 class="contact-headline">
+                    Let’s build something<br />
+                    remarkable<span class="contact-script-accent">together.</span>
+                </h2>
+
+                <div class="contact-actions-row">
+                    <button type="button" class="firma-cta-btn" id="contactStartBtn" data-cursor="Brief">
+                        <span class="firma-cta-circle">
+                            <svg viewBox="0 0 256 256" aria-hidden="true">
+                                <path
+                                    d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z">
+                                </path>
+                            </svg>
+                        </span>
+                        <span class="firma-cta-label-wrap">
+                            <span class="firma-cta-text">Start a Conversation</span>
+                            <span class="firma-cta-underline"></span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="contact-email-btn" id="copyEmailBtn" data-cursor="Copy">
+                        hello@firma.studio
+                    </button>
+                </div>
+
+                <button type="button" class="back-to-start-btn" data-section-jump="home" data-cursor="Start">
+                    <span>← Back to Beginning</span>
+                </button>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Custom Magnetic Cursor Badge -->
+    <div class="custom-cursor" id="customCursor" aria-hidden="true">
+        <div class="custom-cursor-pill" id="customCursorPill"></div>
+    </div>
+
+    <!-- Interactive Case Study / Team / Showreel / Inquiry Modal -->
+    <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Close modal">✕</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Non-intrusive Toast Notification -->
+    <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+    <script>
+        /**
+         * Firma — Core Runtime & Motion Choreography
+         * Reconstructs:
+         * 1. Horizontal Lenis Smooth Scroll + Vertical Wheel-to-Horizontal Mapping
+         * 2. Hero Character-Staggered Blur Cycler ("ideas", "brands", "products", "design", "things")
+         * 3. Image Horizontal Parallax Formula: s = clamp((innerWidth - rect.left) / (innerWidth + rect.width), 0, 1); translateX(-s * 200px)
+         * 4. Scroll-Reversing Infinite Rotated Marquee Tickers ("About — ", "Numbers — ")
+         * 5. Word-by-word Scroll Blur Reveal on Editorial Quote
+         * 6. Animated Caveat Counters (35+, 98%, 14) on Viewport Entry
+         * 7. Custom Magnetic Cursor Follower & Interactive Modals
+         */
+        (function () {
+            "use strict";
+
+            /* ----------------------------------------------------------------------
+               A. HERO ROTATING KEYWORD CYCLER (Exact Web Animations API Stagger)
+               ---------------------------------------------------------------------- */
+            const HERO_WORDS = [
+                { text: "ideas", color: "rgb(255, 122, 110)" }, // #ff7a6e
+                { text: "brands", color: "rgb(32, 201, 131)" }, // #20c983
+                { text: "products", color: "rgb(255, 135, 173)" }, // #ff87ad
+                { text: "design", color: "rgb(107, 83, 224)" }, // #6b53e0
+                { text: "things", color: "rgb(0, 0, 0)" }  // #000000
+            ];
+
+            const heroWordStage = document.getElementById("heroWordStage");
+            const heroWordCycler = document.getElementById("heroWordCycler");
+            let currentWordIndex = 0;
+            let wordCycleTimer = null;
+
+            function renderHeroWord(index, animateIn = true) {
+                if (!heroWordStage) return;
+                const item = HERO_WORDS[index];
+
+                // Animate out existing word if present
+                const existing = heroWordStage.querySelector(".hero-rotating-word");
+                if (existing) {
+                    const oldChars = existing.querySelectorAll(".char-span");
+                    oldChars.forEach((ch, idx) => {
+                        ch.animate(
+                            [
+                                { opacity: 1, filter: "blur(0px)", transform: "translateY(0px)" },
+                                { opacity: 0, filter: "blur(10px)", transform: "translateY(-10px)" }
+                            ],
+                            {
+                                duration: 380,
+                                delay: idx * 25,
+                                easing: "cubic-bezier(0.5, 0, 0.88, 0.77)",
+                                fill: "both"
+                            }
+                        );
+                    });
+                    setTimeout(() => {
+                        if (existing.parentNode) existing.parentNode.removeChild(existing);
+                    }, 520);
+                }
+
+                // Create new word container with per-character spans
+                const wordEl = document.createElement("span");
+                wordEl.className = "hero-rotating-word";
+                wordEl.style.color = item.color;
+
+                const chars = Array.from(item.text);
+                chars.forEach((char, idx) => {
+                    const span = document.createElement("span");
+                    span.className = "char-span";
+                    span.textContent = char;
+                    wordEl.appendChild(span);
+
+                    if (animateIn) {
+                        span.animate(
+                            [
+                                { opacity: 0, filter: "blur(10px)", transform: "translateY(10px)" },
+                                { opacity: 1, filter: "blur(0px)", transform: "translateY(0px)" }
+                            ],
+                            {
+                                duration: 750,
+                                delay: 120 + idx * 50,
+                                easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                                fill: "both"
+                            }
+                        );
+                    }
+                });
+
+                heroWordStage.appendChild(wordEl);
+            }
+
+            function advanceHeroWord() {
+                currentWordIndex = (currentWordIndex + 1) % HERO_WORDS.length;
+                renderHeroWord(currentWordIndex, true);
+            }
+
+            function startHeroWordLoop() {
+                renderHeroWord(0, false);
+                wordCycleTimer = setInterval(advanceHeroWord, 2800);
+            }
+
+            if (heroWordCycler) {
+                heroWordCycler.addEventListener("click", () => {
+                    clearInterval(wordCycleTimer);
+                    advanceHeroWord();
+                    wordCycleTimer = setInterval(advanceHeroWord, 2800);
+                });
+            }
+
+            startHeroWordLoop();
+
+            /* ----------------------------------------------------------------------
+               B. INFINITE SCROLL-REVERSING VERTICAL MARQUEES (Decompiled Ticker Math)
+               ---------------------------------------------------------------------- */
+            const marqueeInstances = [];
+            let scrollDirection = 1; // 1 = scrolling right, -1 = scrolling left
+
+            document.querySelectorAll(".marquee-track").forEach((track) => {
+                const text = track.getAttribute("data-marquee-text") || "About — ";
+                const speed = parseFloat(track.getAttribute("data-marquee-speed") || "95");
+
+                // Populate 10 repeated blocks for seamless wrap
+                for (let i = 0; i < 10; i++) {
+                    const item = document.createElement("div");
+                    item.className = "marquee-item";
+                    item.innerHTML = `<div class="marquee-word">${text}</div><div class="marquee-spacer"></div>`;
+                    track.appendChild(item);
+                }
+
+                marqueeInstances.push({
+                    track,
+                    speed,
+                    offset: 0,
+                    period: 0
+                });
+            });
+
+            function measureMarquees() {
+                marqueeInstances.forEach((inst) => {
+                    const firstItem = inst.track.querySelector(".marquee-item");
+                    if (firstItem) {
+                        inst.period = firstItem.offsetWidth || 820;
+                    }
+                });
+            }
+
+            window.addEventListener("resize", measureMarquees);
+            setTimeout(measureMarquees, 150);
+
+            let lastTickTime = performance.now();
+            function tickMarquees(now) {
+                const dt = Math.min((now - lastTickTime) / 1000, 0.05);
+                lastTickTime = now;
+
+                for (let i = 0; i < marqueeInstances.length; i++) {
+                    const inst = marqueeInstances[i];
+                    if (inst.period <= 0) continue;
+                    inst.offset -= scrollDirection * inst.speed * dt;
+                    if (inst.offset <= -inst.period) {
+                        inst.offset += inst.period;
+                    } else if (inst.offset > 0) {
+                        inst.offset -= inst.period;
+                    }
+                    inst.track.style.transform = `translate3d(${inst.offset.toFixed(2)}px, 0, 0)`;
+                }
+
+                requestAnimationFrame(tickMarquees);
+            }
+            requestAnimationFrame(tickMarquees);
+
+            /* ----------------------------------------------------------------------
+               C. QUOTE WORD SPLIT FOR SCROLL REVEAL
+               ---------------------------------------------------------------------- */
+            const quoteHeading = document.getElementById("aboutQuoteHeading");
+            let quoteWordSpans = [];
+
+            if (quoteHeading) {
+                // Wrap words in spans while preserving the coral highlight span
+                const wrapTextNodes = (node) => {
+                    const children = Array.from(node.childNodes);
+                    children.forEach((child) => {
+                        if (child.nodeType === Node.TEXT_NODE) {
+                            const parts = child.textContent.split(/(\s+)/);
+                            const frag = document.createDocumentFragment();
+                            parts.forEach((part) => {
+                                if (!part) return;
+                                if (/^\s+$/.test(part)) {
+                                    frag.appendChild(document.createTextNode(part));
+                                } else {
+                                    const span = document.createElement("span");
+                                    span.className = "quote-word";
+                                    span.textContent = part;
+                                    frag.appendChild(span);
+                                    quoteWordSpans.push(span);
+                                }
+                            });
+                            node.replaceChild(frag, child);
+                        } else if (child.nodeType === Node.ELEMENT_NODE) {
+                            wrapTextNodes(child);
+                        }
+                    });
+                };
+                wrapTextNodes(quoteHeading);
+            }
+
+            /* ----------------------------------------------------------------------
+               D. HORIZONTAL LENIS SMOOTH SCROLL + WHEEL-TO-HORIZONTAL MAPPING
+               ---------------------------------------------------------------------- */
+            const hudProgressFill = document.getElementById("hudProgressFill");
+            const scrollHintText = document.getElementById("scrollHintText");
+            const parallaxImages = Array.from(document.querySelectorAll("[data-parallax-img]"));
+            const parallaxXElements = Array.from(document.querySelectorAll("[data-parallax-x]"));
+            const navLinks = Array.from(document.querySelectorAll(".hud-nav-link[data-section-jump]"));
+
+            let prevScrollX = window.scrollX || 0;
+            let lenisInstance = null;
+
+            function isDesktopHorizontal() {
+                return window.innerWidth >= 810;
+            }
+
+            // Update all scroll-driven visual channels on every horizontal scroll frame
+            function updateHorizontalChoreography() {
+                const scrollX = window.scrollX || document.documentElement.scrollLeft || 0;
+                const maxScrollX = Math.max(document.documentElement.scrollWidth - window.innerWidth, 1);
+                const progress = Math.min(Math.max(scrollX / maxScrollX, 0), 1);
+
+                // 1. Update scroll direction for reverseOnScroll marquees
+                if (scrollX > prevScrollX + 0.5) {
+                    scrollDirection = 1;
+                } else if (scrollX < prevScrollX - 0.5) {
+                    scrollDirection = -1;
+                }
+                prevScrollX = scrollX;
+
+                // 2. Update HUD progress bar & hint
+                if (hudProgressFill) {
+                    hudProgressFill.style.transform = `scaleX(${progress})`;
+                }
+                if (scrollHintText) {
+                    scrollHintText.textContent = `${Math.round(progress * 100)}%`;
+                }
+
+                // 3. Exact decompiled Parallax Image transfer function:
+                // r = innerWidth - rect.left; i = -rect.right; a = innerWidth + rect.width; s = r / a; translateX(-s * 200px)
+                const vw = window.innerWidth;
+                for (let i = 0; i < parallaxImages.length; i++) {
+                    const img = parallaxImages[i];
+                    const frame = img.parentElement;
+                    if (!frame) continue;
+                    const rect = frame.getBoundingClientRect();
+                    const r = vw - rect.left;
+                    const negRight = -rect.right;
+                    const span = vw + rect.width;
+                    let s = 0;
+                    if (r >= 0 && negRight <= 0) {
+                        s = r / span;
+                    } else if (r < 0) {
+                        s = 0;
+                    } else if (negRight > 0) {
+                        s = 1;
+                    }
+                    const shift = -s * 200;
+                    img.style.transform = `translate3d(${shift.toFixed(2)}px, 0, 0)`;
+                }
+
+                // 4. Horizontal heading parallax offsets ("Projects", "(8)")
+                for (let i = 0; i < parallaxXElements.length; i++) {
+                    const el = parallaxXElements[i];
+                    const maxOffset = parseFloat(el.getAttribute("data-parallax-x") || "120");
+                    const rect = el.getBoundingClientRect();
+                    const enterProgress = Math.min(Math.max((vw - rect.left) / (vw * 0.85), 0), 1);
+                    const tx = maxOffset * (1 - enterProgress);
+                    el.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0)`;
+                }
+
+                // 5. Quote word-by-word scroll clarity reveal
+                if (quoteHeading && quoteWordSpans.length > 0 && isDesktopHorizontal()) {
+                    const qRect = quoteHeading.getBoundingClientRect();
+                    const revealP = Math.min(Math.max((vw * 0.92 - qRect.left) / (vw * 0.65), 0), 1);
+                    const totalWords = quoteWordSpans.length;
+                    for (let w = 0; w < totalWords; w++) {
+                        const wordThreshold = (w / totalWords) * 0.85;
+                        const localP = Math.min(Math.max((revealP - wordThreshold) / 0.15, 0), 1);
+                        const opacity = 0.18 + localP * 0.82;
+                        const blur = (1 - localP) * 4;
+                        quoteWordSpans[w].style.opacity = opacity.toFixed(2);
+                        quoteWordSpans[w].style.filter = blur > 0.1 ? `blur(${blur.toFixed(1)}px)` : "none";
+                    }
+                }
+
+                // 6. Highlight active section in HUD nav
+                const sections = ["work", "about", "showreel", "numbers", "contact"];
+                let activeId = "";
+                for (const id of sections) {
+                    const sec = document.getElementById(id);
+                    if (!sec) continue;
+                    const rect = sec.getBoundingClientRect();
+                    if (rect.left <= vw * 0.45 && rect.right >= vw * 0.25) {
+                        activeId = id;
+                    }
+                }
+                navLinks.forEach((btn) => {
+                    btn.classList.toggle("is-active", btn.getAttribute("data-section-jump") === activeId);
+                });
+            }
+
+            window.addEventListener("scroll", updateHorizontalChoreography, { passive: true });
+            window.addEventListener("resize", updateHorizontalChoreography);
+
+            // Initialize Lenis horizontal smooth scroll once scripts load
+            window.addEventListener("load", () => {
+                measureMarquees();
+                updateHorizontalChoreography();
+
+                if (typeof Lenis !== "undefined" && isDesktopHorizontal()) {
+                    lenisInstance = new Lenis({
+                        orientation: "horizontal",
+                        gestureOrientation: "both", // Allows vertical mouse wheel to smoothly scroll horizontally!
+                        lerp: 0.1,
+                        duration: 1.2,
+                        smoothWheel: true,
+                        wheelMultiplier: 1.1
+                    });
+
+                    function lenisRaf(time) {
+                        lenisInstance.raf(time);
+                        updateHorizontalChoreography();
+                        requestAnimationFrame(lenisRaf);
+                    }
+                    requestAnimationFrame(lenisRaf);
+                } else {
+                    // Fallback wheel-to-horizontal bridge if Lenis CDN is unavailable
+                    window.addEventListener(
+                        "wheel",
+                        (e) => {
+                            if (!isDesktopHorizontal()) return;
+                            if (document.getElementById("detailModal").classList.contains("is-open")) return;
+                            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                                e.preventDefault();
+                                window.scrollBy({ left: e.deltaY, behavior: "auto" });
+                            }
+                        },
+                        { passive: false }
+                    );
+                }
+            });
+
+            // Smooth section jump helper
+            function scrollToSection(sectionId) {
+                const target = document.getElementById(sectionId);
+                if (!target) return;
+
+                if (isDesktopHorizontal()) {
+                    const targetX = target.offsetLeft;
+                    if (lenisInstance) {
+                        lenisInstance.scrollTo(targetX, { duration: 1.35 });
+                    } else {
+                        window.scrollTo({ left: targetX, behavior: "smooth" });
+                    }
+                } else {
+                    target.scrollIntoView({ behavior: "smooth" });
+                }
+            }
+
+            document.querySelectorAll("[data-section-jump]").forEach((trigger) => {
+                trigger.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    const id = trigger.getAttribute("data-section-jump");
+                    scrollToSection(id);
+                });
+            });
+
+            /* ----------------------------------------------------------------------
+               E. ANIMATED NUMBER COUNTERS (IntersectionObserver + Smooth Tween)
+               ---------------------------------------------------------------------- */
+            const counterEls = document.querySelectorAll("[data-count-target]");
+            const counterObserver = new IntersectionObserver(
+                (entries, obs) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        const el = entry.target;
+                        obs.unobserve(el);
+
+                        const endVal = parseInt(el.getAttribute("data-count-target") || "35", 10);
+                        const suffix = el.getAttribute("data-count-suffix") || "";
+                        const duration = 1200;
+                        const startTime = performance.now();
+
+                        function step(now) {
+                            const t = Math.min((now - startTime) / duration, 1);
+                            // Smooth cubic-out curve
+                            const eased = 1 - Math.pow(1 - t, 3);
+                            const current = Math.round(eased * endVal);
+                            el.textContent = `${current}${suffix}`;
+                            if (t < 1) {
+                                requestAnimationFrame(step);
+                            } else {
+                                el.textContent = `${endVal}${suffix}`;
+                            }
+                        }
+                        requestAnimationFrame(step);
+                    });
+                },
+                { threshold: 0.25 }
+            );
+
+            counterEls.forEach((el) => counterObserver.observe(el));
+
+            /* ----------------------------------------------------------------------
+               F. CUSTOM MAGNETIC CURSOR FOLLOWER
+               ---------------------------------------------------------------------- */
+            const customCursor = document.getElementById("customCursor");
+            const customCursorPill = document.getElementById("customCursorPill");
+            let cursorX = -100, cursorY = -100;
+            let targetCursorX = -100, targetCursorY = -100;
+
+            window.addEventListener("pointermove", (e) => {
+                if (e.pointerType === "touch") return;
+                targetCursorX = e.clientX;
+                targetCursorY = e.clientY;
+
+                const cursorTarget = e.target.closest("[data-cursor]");
+                if (cursorTarget && customCursor && customCursorPill) {
+                    const label = cursorTarget.getAttribute("data-cursor");
+                    customCursor.classList.add("is-expanded");
+                    customCursorPill.textContent = label;
+                } else if (customCursor && customCursorPill) {
+                    customCursor.classList.remove("is-expanded");
+                    customCursorPill.textContent = "";
+                }
+            });
+
+            function animateCursor() {
+                cursorX += (targetCursorX - cursorX) * 0.22;
+                cursorY += (targetCursorY - cursorY) * 0.22;
+                if (customCursor) {
+                    customCursor.style.transform = `translate3d(${cursorX.toFixed(1)}px, ${cursorY.toFixed(1)}px, 0) translate(-50%, -50%)`;
+                }
+                requestAnimationFrame(animateCursor);
+            }
+            requestAnimationFrame(animateCursor);
+
+            /* ----------------------------------------------------------------------
+               G. INTERACTIVE CASE STUDIES, TEAM BIOS, SHOWREEL & PROJECT INQUIRY MODAL
+               ---------------------------------------------------------------------- */
+            const CASE_STUDIES = [
+                {
+                    category: "Strategy / Digital",
+                    title: "Common Future Co.",
+                    year: "2026",
+                    client: "Common Future Co. London",
+                    image: "https://framerusercontent.com/images/B4jxrHJqCYeKMdfyNVrqx2Gp4.jpg",
+                    summary: "Common Future Co. came to us with a big mission but little clarity on how to communicate it. We began by rethinking their messaging, positioning them as forward-thinking yet accessible.",
+                    deliverables: ["Brand Strategy & Verbal Identity", "Design System & Editorial Typography", "Interactive Web Platform"],
+                    impact: "+164% qualified enterprise inquiries within 90 days of launch."
+                },
+                {
+                    category: "Web / Creative Direction",
+                    title: "Lumen Path Studio",
+                    year: "2026",
+                    client: "Lumen Path Films",
+                    image: "https://framerusercontent.com/images/PfiGU0hjTzAbR0PsKPK9FkdXHzc.jpg",
+                    summary: "Lumen Path Studio, a team of visual storytellers, needed a website to showcase their cinematic work. We designed a portfolio site that feels alive, tactile, and deeply engaging.",
+                    deliverables: ["Creative & Art Direction", "Custom WebGL Video Reel Player", "Bespoke Portfolio Architecture"],
+                    impact: "Featured on Awwwards & FWA Site of the Day."
+                },
+                {
+                    category: "Visual Identity / Web",
+                    title: "Paper Bloom Collective",
+                    year: "2025",
+                    client: "Paper Bloom London",
+                    image: "https://framerusercontent.com/images/n4sFqqtcyXavdexSkTFwp9738RY.jpg",
+                    summary: "Paper Bloom Collective wanted to create more than a shop — they wanted an experience. Our goal was to translate their tactile offline charm into a refined modern digital space.",
+                    deliverables: ["Packaging & Tactile Print System", "Custom E-Commerce Flagship", "Editorial Lookbook Photography"],
+                    impact: "2.4× online conversion uplift and sold-out seasonal capsule."
+                }
+            ];
+
+            const TEAM_BIOS = [
+                {
+                    name: "Leo Marten",
+                    role: "CEO & Partner",
+                    location: "London, UK",
+                    bio: "Leo founded Firma with a single conviction: great brands are built through clarity, restraint, and obsessive craft. Over the past 14 years, he has led brand transformations across culture, architecture, and technology.",
+                    quote: "“Good design is never just decoration — it’s how people understand, remember, and trust your brand.”"
+                },
+                {
+                    name: "Tomas Reed",
+                    role: "Lead Developer",
+                    location: "London, UK",
+                    bio: "Tomas bridges expressive editorial typography with 60fps interactive engineering. He leads creative technology, motion choreography, and bespoke web systems at Firma.",
+                    quote: "“Motion should feel physical and inevitable, never ornamental.”"
+                },
+                {
+                    name: "Clara Vance",
+                    role: "Creative Director",
+                    location: "London, UK",
+                    bio: "Clara oversees visual identity, art direction, and tactile brand worlds. Her background in Swiss editorial publishing informs every layout and grid system at Firma.",
+                    quote: "“Every detail is a quiet signal of how much you care.”"
+                },
+                {
+                    name: "Julian Moss",
+                    role: "Head of Strategy",
+                    location: "London, UK",
+                    bio: "Julian translates complex business ambitions into sharp verbal narratives and enduring brand positioning.",
+                    quote: "“Clarity is the sharpest competitive advantage a modern brand can own.”"
+                }
+            ];
+
+            const detailModal = document.getElementById("detailModal");
+            const modalBody = document.getElementById("modalBody");
+            const closeModalBtn = document.getElementById("closeModalBtn");
+            const toastBanner = document.getElementById("toastBanner");
+
+            function showToast(message) {
+                if (!toastBanner) return;
+                toastBanner.textContent = message;
+                toastBanner.classList.add("is-visible");
+                clearTimeout(toastBanner._timer);
+                toastBanner._timer = setTimeout(() => {
+                    toastBanner.classList.remove("is-visible");
+                }, 2800);
+            }
+
+            function openModal(htmlContent) {
+                if (!detailModal || !modalBody) return;
+                modalBody.innerHTML = htmlContent;
+                detailModal.classList.add("is-open");
+            }
+
+            function closeModal() {
+                if (!detailModal) return;
+                detailModal.classList.remove("is-open");
+            }
+
+            if (closeModalBtn) closeModalBtn.addEventListener("click", closeModal);
+            if (detailModal) {
+                detailModal.addEventListener("click", (e) => {
+                    if (e.target === detailModal) closeModal();
+                });
+            }
+            window.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") closeModal();
+            });
+
+            // Open Case Study Modal
+            document.querySelectorAll("[data-case-study]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const idx = parseInt(btn.getAttribute("data-case-study") || "0", 10);
+                    const cs = CASE_STUDIES[idx] || CASE_STUDIES[0];
+                    openModal(`
+            <p style="font-size:13px;color:#757575;margin-bottom:8px;">${cs.category} · ${cs.year}</p>
+            <h2 id="modalTitle" style="font-family:var(--font-serif);font-size:40px;font-weight:400;letter-spacing:-0.04em;line-height:1.05;margin-bottom:20px;">${cs.title}</h2>
+            <img src="${cs.image}" alt="${cs.title}" style="width:100%;height:260px;object-fit:cover;border-radius:12px;margin-bottom:24px;" />
+            <p style="font-size:15px;line-height:1.65;color:#333333;margin-bottom:20px;">${cs.summary}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
+              ${cs.deliverables.map((d) => `<span style="font-size:12px;background:#f4f4f5;padding:6px 12px;border-radius:999px;font-weight:500;">${d}</span>`).join("")}
+            </div>
+            <div style="padding:16px 20px;background:#fafafa;border-left:3px solid #ff7a6e;border-radius:8px;font-size:14px;">
+              <strong>Outcome:</strong> ${cs.impact}
+            </div>
+          `);
+                });
+            });
+
+            // Open Team Bio Modal
+            document.querySelectorAll("[data-member]").forEach((el) => {
+                el.addEventListener("click", () => {
+                    const idx = parseInt(el.getAttribute("data-member") || "0", 10);
+                    const m = TEAM_BIOS[idx] || TEAM_BIOS[0];
+                    openModal(`
+            <p style="font-size:13px;color:#ff7a6e;font-weight:600;margin-bottom:6px;">${m.role} · ${m.location}</p>
+            <h2 id="modalTitle" style="font-family:var(--font-serif);font-size:42px;font-weight:400;letter-spacing:-0.04em;line-height:1.05;margin-bottom:20px;">${m.name}</h2>
+            <p style="font-family:var(--font-serif);font-size:22px;line-height:1.35;color:#111111;margin-bottom:20px;">${m.quote}</p>
+            <p style="font-size:15px;line-height:1.65;color:#555555;">${m.bio}</p>
+          `);
+                });
+            });
+
+            // Open Showreel Modal
+            const openShowreelModal = document.getElementById("openShowreelModal");
+            if (openShowreelModal) {
+                openShowreelModal.addEventListener("click", () => {
+                    openModal(`
+            <p style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#ff7a6e;font-weight:600;margin-bottom:8px;">Firma Studio Showreel</p>
+            <h2 id="modalTitle" style="font-family:var(--font-serif);font-size:34px;font-weight:400;letter-spacing:-0.03em;margin-bottom:20px;">Selected Motion &amp; Brand Films</h2>
+            <div style="border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9;">
+              <video src="https://framerusercontent.com/assets/A8JoP81p2TLfJKOzWSMEl2oI7k.mp4" controls autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+            </div>
+          `);
+                });
+            }
+
+            // Open Project Inquiry Modal
+            function openInquiryForm() {
+                openModal(`
+          <p style="font-size:13px;color:#757575;margin-bottom:6px;">New Project Inquiry</p>
+          <h2 id="modalTitle" style="font-family:var(--font-serif);font-size:38px;font-weight:400;letter-spacing:-0.04em;line-height:1.08;margin-bottom:12px;">Let’s create <span style="font-family:var(--font-script);font-size:1.35em;color:#ff7a6e;">together.</span></h2>
+          <p style="font-size:14px;color:#757575;margin-bottom:24px;">Tell us a little about your brand, timeline, and goals. Our London partners respond within 24 hours.</p>
+          <form id="inquiryForm" style="display:flex;flex-direction:column;gap:14px;">
+            <input type="text" required placeholder="Your Name" style="width:100%;padding:12px 16px;border:1px solid #e2e2e2;border-radius:10px;font-size:14px;" />
+            <input type="email" required placeholder="Work Email" style="width:100%;padding:12px 16px;border:1px solid #e2e2e2;border-radius:10px;font-size:14px;" />
+            <textarea rows="3" required placeholder="Tell us about your project..." style="width:100%;padding:12px 16px;border:1px solid #e2e2e2;border-radius:10px;font-size:14px;resize:vertical;"></textarea>
+            <button type="submit" style="margin-top:6px;background:#000000;color:#ffffff;border:none;border-radius:999px;padding:14px 24px;font-size:14px;font-weight:700;cursor:pointer;">Send Project Brief →</button>
+          </form>
+        `);
+
+                const form = document.getElementById("inquiryForm");
+                if (form) {
+                    form.addEventListener("submit", (e) => {
+                        e.preventDefault();
+                        closeModal();
+                        showToast("Thank you — our London partners have received your brief.");
+                    });
+                }
+            }
+
+            ["openInquiryBtn", "numbersStartBtn", "contactStartBtn"].forEach((id) => {
+                const btn = document.getElementById(id);
+                if (btn) btn.addEventListener("click", openInquiryForm);
+            });
+
+            // Copy Email to Clipboard using document.execCommand('copy')
+            const copyEmailBtn = document.getElementById("copyEmailBtn");
+            if (copyEmailBtn) {
+                copyEmailBtn.addEventListener("click", () => {
+                    const tempInput = document.createElement("input");
+                    tempInput.value = "hello@firma.studio";
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    try {
+                        document.execCommand("copy");
+                        showToast("Copied hello@firma.studio to clipboard");
+                    } catch (err) {
+                        showToast("Email: hello@firma.studio");
+                    }
+                    document.body.removeChild(tempInput);
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>

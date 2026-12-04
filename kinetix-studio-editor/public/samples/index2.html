@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grail: Real-world quests, every day — About Totems (Chapter 05)</title>
+    <style>
+        @font-face {
+            font-family: "Switzer";
+            src: url("https://grail-app.com/fonts/Switzer-Variable.woff2") format("woff2-variations");
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "PP Pangaia";
+            src: url("https://grail-app.com/fonts/PPPangaia-Light.woff2") format("woff2");
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --bg-primary: #fff;
+            --bg-secondary: #f2f2f7;
+            --bg-grouped: #f2f2f7;
+            --bg-card: #00000008;
+            --text-primary: #000;
+            --text-secondary: #8e8e93;
+            --text-tertiary: #c7c7cc;
+            --text-quaternary: #d1d1d6;
+            --tint: #007aff;
+            --tint-light: #007aff1a;
+            --destructive: #ff3b30;
+            --destructive-light: #ff3b301a;
+            --warning: #ff9500;
+            --success: #34c759;
+            --glass-bg: #fffc;
+            --glass-border: #0000000f;
+            --glass-blur: 20px;
+            --separator: #3c3c431f;
+            --radius-card: 20px;
+            --radius-button: 12px;
+            --radius-input: 10px;
+            --radius-progress: 4px;
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 12px;
+            --spacing-lg: 16px;
+            --spacing-xl: 24px;
+            --spacing-2xl: 32px;
+            --spacing-3xl: 40px;
+            --font-sans: "Switzer", -apple-system, "SF Pro Display", system-ui, sans-serif;
+            --font-serif: "PP Pangaia", Georgia, "Times New Roman", serif;
+            --font-mono: "SF Mono", ui-monospace, "Menlo", monospace;
+            --shell-bg: #eeeae3;
+            --shell-text: #1c1c1e;
+            --shell-text-secondary: #1c1c1e80;
+            --landing-bg: #fafaf8;
+            --landing-bg-warm: #f0ede6;
+            --landing-text: #18181b;
+            --landing-text-secondary: #71717a;
+            --landing-text-tertiary: #a1a1aa;
+            --landing-border: #18181b0f;
+            --landing-card: #fff;
+            --landing-shadow: 0 20px 40px -15px #18181b0f;
+            --landing-shadow-hover: 0 24px 48px -12px #18181b1a;
+            --landing-radius: 2rem;
+            --landing-radius-inner: calc(2rem - 6px);
+            --landing-max-width: 1200px;
+            --landing-transition: cubic-bezier(.32, .72, 0, 1);
+            --pillx: 0.863303862055607;
+            --vsheet: 1;
+            --forge: 1;
+            --vcard: 1;
+            --treveal: 1;
+            --dreveal: 1;
+            --ink: 1;
+            --dgrow: 1;
+            --hl: 1;
+            --phone: 0;
+            --vreveal: 1;
+            --afade: 0;
+            --s5off: 1;
+            --s5rot: -1;
+            --totemscale: 0.5;
+            --totemlag: 1;
+            --g8off: 1;
+            --g8rot: 1;
+            --g8hl: 0;
+            --g8morph: 0;
+            --g8par: 0;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background: rgb(1, 1, 1);
+            color: rgb(255, 255, 255);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* Scroll track enabling full 0% -> 100% Lenis + ScrollTrigger scrub simulation */
+        .scroll-track {
+            position: relative;
+            width: 100%;
+            height: 260vh;
+            background: rgb(1, 1, 1);
+        }
+
+        .sticky-viewport {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 100vh;
+            min-height: 640px;
+            overflow: hidden;
+            background: rgb(1, 1, 1);
+        }
+
+        @keyframes _wordRise_1pamk_1 {
+            0% {
+                transform: translateY(118%);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes _digitIn_1pamk_1 {
+            0% {
+                opacity: 0;
+                transform: translateY(0.5em);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes _swapIn_1pamk_1 {
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes _stageInMobile_1pamk_1 {
+            0% {
+                opacity: 0;
+                transform: translate(-50%) translateY(8px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translate(-50%);
+            }
+        }
+
+        @keyframes _stageIn_1pamk_1 {
+            0% {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* Author CSS Rules */
+        ._colontitle_1ghgf_1 {
+            z-index: 6;
+            white-space: nowrap;
+            pointer-events: none;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.31;
+            display: flex;
+            position: absolute;
+            top: 25px;
+            left: 32px;
+            right: 32px;
+            will-change: opacity;
+        }
+
+        ._right_1ghgf_18 {
+            text-align: right;
+        }
+
+        ._dark_1ghgf_21 {
+            color: rgb(255, 255, 255);
+        }
+
+        @media (max-width: 768px) {
+            ._colontitle_1ghgf_1 {
+                top: max(25px, env(safe-area-inset-top));
+                left: 16px;
+                right: 16px;
+            }
+        }
+
+        ._totem_1pamk_1 {
+            z-index: 5;
+            color: rgb(255, 255, 255);
+            background: rgb(1, 1, 1);
+            width: 100%;
+            height: 100vh;
+            min-height: 640px;
+            font-family: var(--font-sans);
+            position: relative;
+            overflow: hidden;
+        }
+
+        ._hideCursor_1pamk_20 {
+            cursor: none;
+        }
+
+        ._nameFront_1pamk_13,
+        ._nameBack_1pamk_14 {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        ._embedded_1pamk_30 {
+            background: 0px 0px;
+        }
+
+        ._stage_1pamk_69 {
+            z-index: 2;
+            pointer-events: none;
+            width: 100%;
+            height: 100%;
+            opacity: var(--dreveal, 1);
+            display: block;
+            position: absolute;
+            inset: 0px;
+            will-change: opacity, transform;
+        }
+
+        ._nameBack_1pamk_14,
+        ._nameFront_1pamk_13 {
+            pointer-events: none;
+            opacity: var(--treveal, 1);
+            text-transform: uppercase;
+            letter-spacing: -0.005em;
+            white-space: nowrap;
+            margin: 0px;
+            font-family: "PP Pangaia", Georgia, serif;
+            font-size: clamp(64px, 14.6vw, 208px);
+            font-weight: 300;
+            line-height: 0.88;
+            position: absolute;
+            will-change: opacity, transform;
+        }
+
+        ._nameBack_1pamk_14 {
+            z-index: 1;
+            top: 39%;
+            left: 35.5%;
+            transform: translate(-50%, -50%);
+        }
+
+        ._nameFront_1pamk_13 {
+            z-index: 4;
+            top: 56%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        @media (min-width: 769px) and (max-height: 760px) {
+            ._nameBack_1pamk_14 {
+                top: 33%;
+            }
+
+            ._nameFront_1pamk_13 {
+                top: 49%;
+            }
+
+            ._nameBack_1pamk_14,
+            ._nameFront_1pamk_13 {
+                font-size: clamp(52px, 11vw, 140px);
+            }
+        }
+
+        ._nameInner_1pamk_116 {
+            display: inline;
+        }
+
+        ._wordMask_1pamk_120 {
+            vertical-align: top;
+            margin: -0.08em -0.02em 0px;
+            padding: 0.08em 0.02em 0px;
+            display: inline-block;
+            overflow: hidden;
+        }
+
+        ._wordMask_1pamk_120+._wordMask_1pamk_120 {
+            margin-left: 0.24em;
+        }
+
+        ._word_1pamk_120 {
+            animation: 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal both running _wordRise_1pamk_1;
+            display: inline-block;
+            will-change: transform;
+        }
+
+        ._scrim_1pamk_138 {
+            z-index: 3;
+            filter: blur(26px);
+            -webkit-filter: blur(26px);
+            pointer-events: none;
+            width: 74vw;
+            height: 30vh;
+            opacity: var(--dreveal, 1);
+            background: radial-gradient(rgba(0, 0, 0, 0.74) 0%, rgba(0, 0, 0, 0.46) 42%, rgba(0, 0, 0, 0) 72%);
+            position: absolute;
+            top: 56%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            will-change: opacity, transform;
+        }
+
+        ._colontitle_1pamk_160 {
+            opacity: var(--treveal, 1);
+        }
+
+        ._topbar_1pamk_164 {
+            z-index: 5;
+            pointer-events: none;
+            opacity: var(--treveal, 1);
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+            display: flex;
+            position: absolute;
+            top: 52px;
+            left: 32px;
+            right: 32px;
+            will-change: opacity;
+        }
+
+        ._oneLiner_1pamk_177 {
+            max-width: 230px;
+            margin: 0px;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.12;
+            animation: 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal both running _swapIn_1pamk_1;
+        }
+
+        ._number_1pamk_185 {
+            align-items: baseline;
+            font-family: "PP Pangaia", Georgia, serif;
+            font-size: clamp(44px, 9vw, 104px);
+            font-weight: 300;
+            line-height: 0.88;
+            display: inline-flex;
+            overflow: hidden;
+        }
+
+        ._paren_1pamk_194 {
+            display: inline-block;
+        }
+
+        ._digit_1pamk_195 {
+            animation: 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal both running _digitIn_1pamk_1;
+            display: inline-block;
+        }
+
+        ._divider_1pamk_203 {
+            z-index: 1;
+            height: 1px;
+            opacity: var(--treveal, 1);
+            background: rgba(255, 255, 255, 0.16);
+            position: absolute;
+            bottom: 232px;
+            left: 32px;
+            right: 32px;
+            will-change: opacity;
+        }
+
+        ._bottom_1pamk_215 {
+            z-index: 5;
+            opacity: var(--treveal, 1);
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 32px;
+            display: flex;
+            position: absolute;
+            bottom: 40px;
+            left: 32px;
+            right: 32px;
+            will-change: opacity;
+        }
+
+        ._title_1pamk_227 {
+            text-transform: uppercase;
+            letter-spacing: -0.005em;
+            margin: 0px;
+            font-family: "PP Pangaia", Georgia, serif;
+            font-size: clamp(32px, 5.86vw, 72px);
+            font-weight: 300;
+            line-height: 0.88;
+        }
+
+        ._titleLine_1pamk_236 {
+            display: block;
+        }
+
+        ._selector_1pamk_237 {
+            flex-direction: column;
+            gap: 22px;
+            width: 333px;
+            max-width: 42vw;
+            display: flex;
+        }
+
+        ._pitch_1pamk_244 {
+            color: rgba(255, 255, 255, 0.5);
+            margin: 0px;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.31;
+        }
+
+        ._pills_1pamk_251 {
+            flex-wrap: wrap;
+            gap: 4px;
+            max-width: 240px;
+            display: flex;
+        }
+
+        button {
+            font-family: var(--font-sans);
+            cursor: pointer;
+            font-size: inherit;
+            background: 0px 0px;
+            border: none;
+        }
+
+        ._pill_1pamk_251 {
+            color: rgb(255, 255, 255);
+            cursor: pointer;
+            pointer-events: auto;
+            z-index: 6;
+            background: rgba(255, 255, 255, 0.13);
+            border: none;
+            border-radius: 99px;
+            height: 37px;
+            padding: 0px 15px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
+
+        ._pill_1pamk_251:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        ._pillOn_1pamk_274,
+        ._pillOn_1pamk_274:hover {
+            color: rgb(0, 0, 0);
+            background: rgb(255, 205, 255);
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        select:focus-visible,
+        [role="tab"]:focus-visible,
+        [tabindex]:focus-visible {
+            outline-offset: 2px;
+            border-radius: 3px;
+            outline: rgba(255, 255, 255, 0.95) solid 2px;
+            box-shadow: rgba(0, 0, 0, 0.65) 0px 0px 0px 2px;
+        }
+
+        ._pill_1pamk_251:focus-visible {
+            border-radius: 99px;
+        }
+
+        @media (max-width: 768px) {
+            .sticky-viewport {
+                height: 100svh;
+                min-height: 0px;
+            }
+
+            ._totem_1pamk_1 {
+                height: 100svh;
+                min-height: 0px;
+                padding: 58px 16px calc(84px + env(safe-area-inset-bottom, 0px));
+                background: 0px 0px;
+                grid-template-rows: auto minmax(90px, 1fr) auto auto 18px auto;
+                grid-template-columns: 1fr;
+                display: grid;
+                overflow: hidden;
+            }
+
+            ._colontitle_1pamk_160,
+            ._topbar_1pamk_164,
+            ._bottom_1pamk_215,
+            ._nameBack_1pamk_14,
+            ._nameFront_1pamk_13,
+            ._stage_1pamk_69 {
+                opacity: var(--treveal, 1);
+                transition: opacity 0.5s;
+            }
+
+            ._colontitle_1pamk_160 {
+                transition-delay: 0s;
+            }
+
+            ._bottom_1pamk_215 {
+                transition-delay: 80ms;
+            }
+
+            ._topbar_1pamk_164 {
+                transition-delay: 0.22s;
+            }
+
+            ._nameBack_1pamk_14,
+            ._nameFront_1pamk_13 {
+                transition-delay: 0.36s;
+            }
+
+            ._stage_1pamk_69 {
+                transition-delay: 0.5s;
+            }
+
+            ._bottom_1pamk_215 {
+                z-index: 3;
+                flex-direction: column;
+                grid-area: 1 / 1;
+                align-items: stretch;
+                gap: 16px;
+                display: flex;
+                position: static;
+                bottom: auto;
+                left: auto;
+                right: auto;
+            }
+
+            ._title_1pamk_227 {
+                max-width: 260px;
+                font-size: clamp(33px, 10.2vw, 40px);
+            }
+
+            ._selector_1pamk_237 {
+                gap: 16px;
+                width: 100%;
+                max-width: none;
+            }
+
+            ._pitch_1pamk_244 {
+                opacity: 0.5;
+                color: rgb(255, 255, 255);
+                max-width: none;
+                font-size: 14px;
+            }
+
+            ._pills_1pamk_251 {
+                gap: 4px;
+                max-width: none;
+            }
+
+            ._pills_1pamk_251::before {
+                content: "";
+                background: rgba(255, 255, 255, 0.2);
+                flex: 0 0 100%;
+                height: 1px;
+                margin-bottom: 8px;
+            }
+
+            ._pill_1pamk_251 {
+                height: 37px;
+                font-size: 16px;
+            }
+
+            ._stage_1pamk_69 {
+                z-index: 1;
+                pointer-events: none;
+                grid-area: 2 / 1 / 6;
+                min-height: 0px;
+                margin-top: 6px;
+                position: relative;
+                inset: auto;
+            }
+
+            ._scrim_1pamk_138 {
+                z-index: 2;
+                filter: none;
+                pointer-events: none;
+                background: radial-gradient(rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.32) 45%, rgba(0, 0, 0, 0) 74%);
+                grid-area: 3 / 1 / 5;
+                width: auto;
+                height: auto;
+                margin: -34px -16px;
+                display: block;
+                position: static;
+                transform: none;
+            }
+
+            ._nameBack_1pamk_14,
+            ._nameFront_1pamk_13 {
+                white-space: normal;
+                text-align: center;
+                z-index: 4;
+                grid-column: 1;
+                width: auto;
+                max-width: none;
+                margin: 0px;
+                font-size: clamp(40px, 12.5vw, 50px);
+                line-height: 0.9;
+                position: static;
+                inset: auto;
+                transform: none;
+            }
+
+            ._nameBack_1pamk_14 {
+                grid-row: 3;
+            }
+
+            ._nameFront_1pamk_13 {
+                grid-row: 4;
+            }
+
+            ._totem_1pamk_1::after {
+                content: "";
+                z-index: 2;
+                pointer-events: none;
+                background: linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.7) 100%);
+                height: 34svh;
+                position: absolute;
+                bottom: 0px;
+                left: 0px;
+                right: 0px;
+            }
+
+            ._topbar_1pamk_164 {
+                z-index: 5;
+                grid-area: 6 / 1;
+                align-items: flex-end;
+                margin: 0px;
+                position: static;
+                top: auto;
+                left: auto;
+                right: auto;
+            }
+
+            ._oneLiner_1pamk_177 {
+                max-width: 220px;
+                font-size: 16px;
+            }
+
+            ._number_1pamk_185 {
+                font-size: clamp(44px, 15vw, 60px);
+            }
+
+            ._divider_1pamk_203 {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="scroll-track" id="scroll-track">
+        <div class="sticky-viewport">
+            <section class="_totem_1pamk_1 _embedded_1pamk_30 " data-em-id="em-0" data-em-root="true">
+                <div class="_colontitle_1ghgf_1 _dark_1ghgf_21 _colontitle_1pamk_160" aria-hidden="true"
+                    data-em-id="em-1">
+                    <span data-em-id="em-2">About Totems</span>
+                    <span class="_right_1ghgf_18" data-em-id="em-3">Chapter 05</span>
+                </div>
+
+                <div class="_nameBack_1pamk_14" aria-hidden="true" data-em-id="em-4">
+                    <span class="_nameInner_1pamk_116" data-em-id="em-5" id="totem-name-back">
+                        <span class="_wordMask_1pamk_120" data-em-id="em-6">
+                            <span class="_word_1pamk_120" data-em-id="em-7" style="animation-delay: 0s;">Duck</span>
+                        </span>
+                    </span>
+                </div>
+
+                <canvas class="_stage_1pamk_69" aria-hidden="true" data-engine="three.js r185" width="1897" height="960"
+                    data-em-id="em-8" data-canvas-poster="captured"></canvas>
+
+                <div class="_scrim_1pamk_138" aria-hidden="true" data-em-id="em-9"></div>
+
+                <h2 class="_nameFront_1pamk_13" data-em-id="em-10">
+                    <span class="_nameInner_1pamk_116" data-em-id="em-11" id="totem-name-front">
+                        <span class="_wordMask_1pamk_120" data-em-id="em-12">
+                            <span class="_word_1pamk_120" data-em-id="em-13" style="animation-delay: 0.14s;">The</span>
+                        </span>
+                        <span class="_wordMask_1pamk_120" data-em-id="em-14">
+                            <span class="_word_1pamk_120" data-em-id="em-15"
+                                style="animation-delay: 0.23s;">Knight</span>
+                        </span>
+                    </span>
+                </h2>
+
+                <div class="_topbar_1pamk_164" data-em-id="em-16">
+                    <p id="totem-panel" role="tabpanel" aria-live="polite" aria-labelledby="totem-tab-0"
+                        class="_oneLiner_1pamk_177" data-em-id="em-17">Took an oath nobody asked for. Honor in full
+                        armor, waddling in anyway.</p>
+                    <span class="_number_1pamk_185" data-em-id="em-18">
+                        <span class="_paren_1pamk_194" data-em-id="em-19">(</span>
+                        <span class="_digit_1pamk_195" data-em-id="em-20" id="totem-digit">1</span>
+                        <span class="_paren_1pamk_194" data-em-id="em-21">)</span>
+                    </span>
+                </div>
+
+                <div class="_divider_1pamk_203" aria-hidden="true" data-em-id="em-22"></div>
+
+                <div class="_bottom_1pamk_215" data-controls="true" data-em-id="em-23">
+                    <h3 class="_title_1pamk_227" data-em-id="em-24">
+                        <span class="_titleLine_1pamk_236" data-em-id="em-25">
+                            <span class="_wordMask_1pamk_120" data-em-id="em-26">
+                                <span class="_word_1pamk_120" data-em-id="em-27" style="animation-delay: 0s;">Six</span>
+                            </span>
+                            <span class="_wordMask_1pamk_120" data-em-id="em-28">
+                                <span class="_word_1pamk_120" data-em-id="em-29"
+                                    style="animation-delay: 0.09s;">totems.</span>
+                            </span>
+                        </span>
+                        <span class="_titleLine_1pamk_236" data-em-id="em-30">
+                            <span class="_wordMask_1pamk_120" data-em-id="em-31">
+                                <span class="_word_1pamk_120" data-em-id="em-32"
+                                    style="animation-delay: 0.18s;">One's</span>
+                            </span>
+                            <span class="_wordMask_1pamk_120" data-em-id="em-33">
+                                <span class="_word_1pamk_120" data-em-id="em-34"
+                                    style="animation-delay: 0.27s;">yours.</span>
+                            </span>
+                        </span>
+                    </h3>
+
+                    <div class="_selector_1pamk_237" data-em-id="em-35">
+                        <p class="_pitch_1pamk_244" data-em-id="em-36">
+                            You pick one when you start. It levels up as you do, and it's the face you wear the whole
+                            way. Pick the one you're trying to become.
+                        </p>
+                        <div class="_pills_1pamk_251" role="tablist" aria-label="Totems" data-em-id="em-37">
+                            <button id="totem-tab-0" role="tab" aria-selected="true" aria-controls="totem-panel"
+                                tabindex="0" class="_pill_1pamk_251 _pillOn_1pamk_274" data-em-id="em-38"
+                                data-totem-idx="0">Duck</button>
+                            <button id="totem-tab-1" role="tab" aria-selected="false" aria-controls="totem-panel"
+                                tabindex="-1" class="_pill_1pamk_251 " data-em-id="em-39"
+                                data-totem-idx="1">Cat</button>
+                            <button id="totem-tab-2" role="tab" aria-selected="false" aria-controls="totem-panel"
+                                tabindex="-1" class="_pill_1pamk_251 " data-em-id="em-40"
+                                data-totem-idx="2">Bear</button>
+                            <button id="totem-tab-3" role="tab" aria-selected="false" aria-controls="totem-panel"
+                                tabindex="-1" class="_pill_1pamk_251 " data-em-id="em-41"
+                                data-totem-idx="3">Rat</button>
+                            <button id="totem-tab-4" role="tab" aria-selected="false" aria-controls="totem-panel"
+                                tabindex="-1" class="_pill_1pamk_251 " data-em-id="em-42"
+                                data-totem-idx="4">Frog</button>
+                            <button id="totem-tab-5" role="tab" aria-selected="false" aria-controls="totem-panel"
+                                tabindex="-1" class="_pill_1pamk_251 " data-em-id="em-43"
+                                data-totem-idx="5">Penguin</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Three.js for procedural 3D sculptural totem rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js"></script>
+    <script>
+        (() => {
+            const TOTEMS = [
+                {
+                    id: "duck",
+                    name: "Duck",
+                    archetype: ["The", "Knight"],
+                    number: "1",
+                    oneLiner: "Took an oath nobody asked for. Honor in full armor, waddling in anyway.",
+                    accent: 0xffcdff,
+                    rim: 0xa78bfa,
+                    hueShift: 0.0
+                },
+                {
+                    id: "cat",
+                    name: "Cat",
+                    archetype: ["The", "Shadow"],
+                    number: "2",
+                    oneLiner: "Moves on its own schedule. Nine lives spent ignoring every rule you set.",
+                    accent: 0xffd6f6,
+                    rim: 0x38bdf8,
+                    hueShift: 0.16
+                },
+                {
+                    id: "bear",
+                    name: "Bear",
+                    archetype: ["The", "Warden"],
+                    number: "3",
+                    oneLiner: "Heavy steps, steady pulse. Built to outlast winter and guard what matters.",
+                    accent: 0xfde68a,
+                    rim: 0xf97316,
+                    hueShift: 0.33
+                },
+                {
+                    id: "rat",
+                    name: "Rat",
+                    archetype: ["The", "Scavenger"],
+                    number: "4",
+                    oneLiner: "Finds a passage through every wall. Sharp-eyed, relentless, never out of tricks.",
+                    accent: 0xe9d5ff,
+                    rim: 0xc084fc,
+                    hueShift: 0.5
+                },
+                {
+                    id: "frog",
+                    name: "Frog",
+                    archetype: ["The", "Seer"],
+                    number: "5",
+                    oneLiner: "Waits in stillness until the exact beat to leap. Calm water, sudden strike.",
+                    accent: 0xbbf7d0,
+                    rim: 0x34d399,
+                    hueShift: 0.66
+                },
+                {
+                    id: "penguin",
+                    name: "Penguin",
+                    archetype: ["The", "Voyager"],
+                    number: "6",
+                    oneLiner: "Dressed for a banquet in the middle of a blizzard. Keeps marching south.",
+                    accent: 0xbae6fd,
+                    rim: 0x60a5fa,
+                    hueShift: 0.83
+                }
+            ];
+
+            const sectionEl = document.querySelector('[data-em-id="em-0"]');
+            const em1 = document.querySelector('[data-em-id="em-1"]');
+            const em4 = document.querySelector('[data-em-id="em-4"]');
+            const em8 = document.querySelector('[data-em-id="em-8"]');
+            const em9 = document.querySelector('[data-em-id="em-9"]');
+            const em10 = document.querySelector('[data-em-id="em-10"]');
+            const em16 = document.querySelector('[data-em-id="em-16"]');
+            const em22 = document.querySelector('[data-em-id="em-22"]');
+            const em23 = document.querySelector('[data-em-id="em-23"]');
+
+            const nameBackContainer = document.getElementById("totem-name-back");
+            const nameFrontContainer = document.getElementById("totem-name-front");
+            const oneLinerEl = document.getElementById("totem-panel");
+            const digitEl = document.getElementById("totem-digit");
+            const pills = Array.from(document.querySelectorAll('._pill_1pamk_251'));
+
+            let activeIndex = 0;
+            let targetScrollProgress = 0.45;
+            let currentScrollProgress = 0.28;
+            let hasUserScrolled = false;
+
+            // Pointer & Cursor Idle State (mirrors Section 5 mutations: _hideCursor_1pamk_20)
+            const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+            let cursorTimer = null;
+
+            function resetCursorIdle() {
+                if (sectionEl.classList.contains("_hideCursor_1pamk_20")) {
+                    sectionEl.classList.remove("_hideCursor_1pamk_20");
+                }
+                clearTimeout(cursorTimer);
+                cursorTimer = setTimeout(() => {
+                    sectionEl.classList.add("_hideCursor_1pamk_20");
+                }, 3200);
+            }
+
+            window.addEventListener("pointermove", (e) => {
+                const nx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
+                const ny = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
+                pointer.targetX = nx;
+                pointer.targetY = ny;
+                resetCursorIdle();
+            }, { passive: true });
+
+            sectionEl.addEventListener("pointerenter", resetCursorIdle, { passive: true });
+            resetCursorIdle();
+
+            // Exact Section 2 Keyframe Interpolation Curves
+            function smoothstep(edge0, edge1, x) {
+                const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+                return t * t * (3 - 2 * t);
+            }
+
+            function computeRevealFromScroll(p) {
+                // p in [0, 1]
+                // 0% -> 28%: initial full stage (or gentle pre-reveal settle when scrolled)
+                // 29% -> 33% -> 42%/43%: exact keyframe table from Section 2
+                // 43% -> 100%: held at 1.0 with subtle depth parallax
+                let treveal = 1;
+                let dreveal = 1;
+
+                if (!hasUserScrolled) {
+                    // On initial mount, smoothly interpolate from 29% -> 45%
+                    const mountP = Math.max(0.29, Math.min(0.45, p));
+                    if (mountP <= 0.33) {
+                        treveal = 0.003 + ((mountP - 0.29) / 0.04) * (0.352 - 0.003);
+                    } else {
+                        treveal = 0.352 + ((Math.min(mountP, 0.43) - 0.33) / 0.10) * (1 - 0.352);
+                    }
+                    dreveal = mountP <= 0.34
+                        ? 0.001
+                        : 0.001 + ((Math.min(mountP, 0.42) - 0.34) / 0.08) * (0.991 - 0.001);
+                } else {
+                    // Active scroll mapping across full 0% -> 100% track
+                    // 0%..24%: visible hero (1.0), 24%..29%: dips to 0.003, 29%..43%: exact recorded scrub curve, 43%..100%: 1.0
+                    if (p < 0.24) {
+                        treveal = 1;
+                        dreveal = 0.991;
+                    } else if (p < 0.29) {
+                        const k = smoothstep(0.24, 0.29, p);
+                        treveal = 1 - k * (1 - 0.003);
+                        dreveal = 0.991 - k * (0.991 - 0.001);
+                    } else if (p <= 0.33) {
+                        treveal = 0.003 + ((p - 0.29) / 0.04) * (0.352 - 0.003);
+                        dreveal = 0.001;
+                    } else if (p <= 0.43) {
+                        treveal = 0.352 + ((p - 0.33) / 0.10) * (1 - 0.352);
+                        dreveal = p <= 0.42
+                            ? 0.001 + ((p - 0.34) / 0.08) * (0.991 - 0.001)
+                            : 0.991;
+                    } else {
+                        treveal = 1;
+                        dreveal = 0.991;
+                    }
+                }
+
+                return { treveal, dreveal };
+            }
+
+            window.addEventListener("scroll", () => {
+                hasUserScrolled = true;
+                const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                targetScrollProgress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+            }, { passive: true });
+
+            // Totem Tab Switching with WAAPI / CSS @keyframes replay
+            function renderMaskedWords(container, words, delays) {
+                container.innerHTML = "";
+                words.forEach((word, idx) => {
+                    const mask = document.createElement("span");
+                    mask.className = "_wordMask_1pamk_120";
+                    const span = document.createElement("span");
+                    span.className = "_word_1pamk_120";
+                    span.style.animationDelay = `${delays[idx] ?? idx * 0.09}s`;
+                    span.textContent = word;
+                    mask.appendChild(span);
+                    container.appendChild(mask);
+                });
+            }
+
+            function selectTotem(index, focusTab = false) {
+                if (index < 0 || index >= TOTEMS.length) return;
+                activeIndex = index;
+                const totem = TOTEMS[index];
+
+                pills.forEach((btn, i) => {
+                    const isSelected = i === index;
+                    btn.setAttribute("aria-selected", String(isSelected));
+                    btn.setAttribute("tabindex", isSelected ? "0" : "-1");
+                    btn.classList.toggle("_pillOn_1pamk_274", isSelected);
+                    if (isSelected && focusTab) {
+                        btn.focus();
+                    }
+                });
+
+                oneLinerEl.setAttribute("aria-labelledby", `totem-tab-${index}`);
+
+                // Re-trigger _wordRise_1pamk_1 on Back Name and Front Archetype
+                renderMaskedWords(nameBackContainer, [totem.name], [0]);
+                renderMaskedWords(nameFrontContainer, totem.archetype, [0.14, 0.23]);
+
+                // Re-trigger _swapIn_1pamk_1 on one-liner
+                oneLinerEl.style.animation = "none";
+                void oneLinerEl.offsetWidth;
+                oneLinerEl.textContent = totem.oneLiner;
+                oneLinerEl.style.animation = "0.5s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal both running _swapIn_1pamk_1";
+
+                // Re-trigger _digitIn_1pamk_1 on number digit
+                digitEl.style.animation = "none";
+                void digitEl.offsetWidth;
+                digitEl.textContent = totem.number;
+                digitEl.style.animation = "0.5s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal both running _digitIn_1pamk_1";
+
+                // Notify 3D stage to morph/spin to selected totem
+                if (window.__setActiveTotem3D) {
+                    window.__setActiveTotem3D(index);
+                }
+            }
+
+            pills.forEach((btn, idx) => {
+                btn.addEventListener("click", () => selectTotem(idx, false));
+                btn.addEventListener("keydown", (e) => {
+                    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                        e.preventDefault();
+                        selectTotem((idx + 1) % TOTEMS.length, true);
+                    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                        e.preventDefault();
+                        selectTotem((idx - 1 + TOTEMS.length) % TOTEMS.length, true);
+                    } else if (e.key === "Home") {
+                        e.preventDefault();
+                        selectTotem(0, true);
+                    } else if (e.key === "End") {
+                        e.preventDefault();
+                        selectTotem(TOTEMS.length - 1, true);
+                    }
+                });
+            });
+
+            // Procedural Three.js Sculptural Totem Stage (em-8)
+            function initTotemStage() {
+                const canvas = em8;
+                if (!window.THREE) {
+                    // Graceful 2D procedural aura fallback if CDN is blocked
+                    const ctx = canvas.getContext("2d");
+                    function drawFallback(t) {
+                        const w = canvas.width = canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 2);
+                        const h = canvas.height = canvas.clientHeight * Math.min(window.devicePixelRatio || 1, 2);
+                        ctx.clearRect(0, 0, w, h);
+                        const grad = ctx.createRadialGradient(w * 0.5, h * 0.45, w * 0.02, w * 0.5, h * 0.45, w * 0.28);
+                        grad.addColorStop(0, "rgba(255, 205, 255, 0.55)");
+                        grad.addColorStop(0.5, "rgba(140, 110, 210, 0.22)");
+                        grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+                        ctx.fillStyle = grad;
+                        ctx.fillRect(0, 0, w, h);
+                        requestAnimationFrame(drawFallback);
+                    }
+                    requestAnimationFrame(drawFallback);
+                    return null;
+                }
+
+                const renderer = new THREE.WebGLRenderer({
+                    canvas,
+                    alpha: true,
+                    antialias: true,
+                    powerPreference: "high-performance"
+                });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+                renderer.toneMapping = THREE.ACESFilmicToneMapping;
+                renderer.toneMappingExposure = 1.25;
+
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(34, canvas.clientWidth / Math.max(canvas.clientHeight, 1), 0.1, 100);
+                camera.position.set(0, 0.25, 6.2);
+
+                // Studio three-point + rim lighting matching Grail's dark obsidian & lavender-chrome look
+                const ambientLight = new THREE.AmbientLight(0xffffff, 0.45);
+                scene.add(ambientLight);
+
+                const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+                keyLight.position.set(3.2, 4.8, 4.5);
+                scene.add(keyLight);
+
+                const rimLight = new THREE.PointLight(0xffcdff, 14, 18);
+                rimLight.position.set(-3.0, 2.2, -2.5);
+                scene.add(rimLight);
+
+                const fillLight = new THREE.PointLight(0x8b5cf6, 9, 16);
+                fillLight.position.set(2.8, -1.6, 2.2);
+                scene.add(fillLight);
+
+                // Shared sculptural materials
+                const obsidianArmorMat = new THREE.MeshPhysicalMaterial({
+                    color: 0x18181f,
+                    metalness: 0.86,
+                    roughness: 0.22,
+                    clearcoat: 1.0,
+                    clearcoatRoughness: 0.12
+                });
+
+                const chromeTrimMat = new THREE.MeshPhysicalMaterial({
+                    color: 0xf4effa,
+                    metalness: 0.94,
+                    roughness: 0.14,
+                    clearcoat: 1.0
+                });
+
+                const accentMat = new THREE.MeshPhysicalMaterial({
+                    color: 0xffcdff,
+                    emissive: 0x3b1845,
+                    emissiveIntensity: 0.55,
+                    metalness: 0.35,
+                    roughness: 0.2,
+                    clearcoat: 0.9
+                });
+
+                const eyeMat = new THREE.MeshStandardMaterial({
+                    color: 0xffffff,
+                    emissive: 0xffcdff,
+                    emissiveIntensity: 1.35,
+                    roughness: 0.1
+                });
+
+                // Build distinct geometric totem sculptures for all 6 archetypes
+                const totemMeshes = [];
+
+                function buildDuckKnight() {
+                    const g = new THREE.Group();
+                    // Armored torso
+                    const body = new THREE.Mesh(new THREE.SphereGeometry(0.92, 48, 48), obsidianArmorMat);
+                    body.scale.set(0.95, 1.15, 0.88);
+                    body.position.y = -0.35;
+                    g.add(body);
+
+                    // Chest plate collar
+                    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.085, 24, 64), chromeTrimMat);
+                    collar.rotation.x = Math.PI * 0.44;
+                    collar.position.y = 0.35;
+                    g.add(collar);
+
+                    // Knight helm head
+                    const head = new THREE.Mesh(new THREE.SphereGeometry(0.64, 48, 48), obsidianArmorMat);
+                    head.position.y = 0.85;
+                    g.add(head);
+
+                    // Visor slit
+                    const visor = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.055, 16, 48, Math.PI * 0.85), chromeTrimMat);
+                    visor.rotation.y = Math.PI * 0.08;
+                    visor.position.set(0, 0.9, 0.12);
+                    g.add(visor);
+
+                    // Duck bill
+                    const bill = new THREE.Mesh(new THREE.CapsuleGeometry(0.18, 0.34, 16, 24), accentMat);
+                    bill.rotation.z = Math.PI * 0.5;
+                    bill.rotation.y = Math.PI * 0.5;
+                    bill.scale.set(1.1, 0.55, 1.35);
+                    bill.position.set(0, 0.72, 0.62);
+                    g.add(bill);
+
+                    // Plume crest
+                    const crest = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.07, 16, 48, Math.PI * 0.9), accentMat);
+                    crest.rotation.y = Math.PI * 0.5;
+                    crest.position.set(0, 1.25, -0.05);
+                    g.add(crest);
+
+                    // Wings
+                    [-1, 1].forEach((side) => {
+                        const wing = new THREE.Mesh(new THREE.SphereGeometry(0.55, 32, 32), obsidianArmorMat);
+                        wing.scale.set(0.32, 0.95, 0.65);
+                        wing.position.set(side * 0.88, -0.25, -0.05);
+                        wing.rotation.z = side * -0.22;
+                        g.add(wing);
+                    });
+
+                    return g;
+                }
+
+                function buildCatShadow() {
+                    const g = new THREE.Group();
+                    const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.58, 0.85, 24, 48), obsidianArmorMat);
+                    body.position.y = -0.35;
+                    g.add(body);
+
+                    const head = new THREE.Mesh(new THREE.SphereGeometry(0.62, 48, 48), obsidianArmorMat);
+                    head.scale.set(1.08, 0.92, 0.96);
+                    head.position.y = 0.75;
+                    g.add(head);
+
+                    // Sharp ears
+                    [-1, 1].forEach((side) => {
+                        const ear = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.56, 32), chromeTrimMat);
+                        ear.position.set(side * 0.38, 1.34, 0.02);
+                        ear.rotation.z = side * -0.22;
+                        g.add(ear);
+
+                        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 16), eyeMat);
+                        eye.scale.set(1.4, 0.75, 0.6);
+                        eye.position.set(side * 0.24, 0.78, 0.56);
+                        g.add(eye);
+                    });
+
+                    // Crescent halo
+                    const halo = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.035, 16, 64), accentMat);
+                    halo.rotation.x = Math.PI * 0.38;
+                    halo.position.y = 0.2;
+                    g.add(halo);
+
+                    return g;
+                }
+
+                function buildBearWarden() {
+                    const g = new THREE.Group();
+                    const torso = new THREE.Mesh(new THREE.SphereGeometry(1.05, 48, 48), obsidianArmorMat);
+                    torso.scale.set(1.05, 1.08, 0.92);
+                    torso.position.y = -0.32;
+                    g.add(torso);
+
+                    const head = new THREE.Mesh(new THREE.SphereGeometry(0.68, 48, 48), obsidianArmorMat);
+                    head.position.y = 0.82;
+                    g.add(head);
+
+                    const snout = new THREE.Mesh(new THREE.SphereGeometry(0.28, 32, 32), chromeTrimMat);
+                    snout.scale.set(1.1, 0.85, 1.15);
+                    snout.position.set(0, 0.74, 0.58);
+                    g.add(snout);
+
+                    [-1, 1].forEach((side) => {
+                        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.21, 24, 24), accentMat);
+                        ear.position.set(side * 0.48, 1.32, 0);
+                        g.add(ear);
+                    });
+
+                    return g;
+                }
+
+                function buildRatScavenger() {
+                    const g = new THREE.Group();
+                    const body = new THREE.Mesh(new THREE.ConeGeometry(0.75, 1.65, 48), obsidianArmorMat);
+                    body.position.y = -0.25;
+                    g.add(body);
+
+                    const head = new THREE.Mesh(new THREE.ConeGeometry(0.52, 1.05, 48), chromeTrimMat);
+                    head.rotation.x = Math.PI * 0.48;
+                    head.position.set(0, 0.72, 0.22);
+                    g.add(head);
+
+                    [-1, 1].forEach((side) => {
+                        const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.06, 32), accentMat);
+                        ear.rotation.x = Math.PI * 0.5;
+                        ear.rotation.y = side * 0.25;
+                        ear.position.set(side * 0.46, 1.12, -0.1);
+                        g.add(ear);
+                    });
+
+                    return g;
+                }
+
+                function buildFrogSeer() {
+                    const g = new THREE.Group();
+                    const body = new THREE.Mesh(new THREE.SphereGeometry(0.88, 48, 48), obsidianArmorMat);
+                    body.scale.set(1.12, 0.92, 0.95);
+                    body.position.y = -0.35;
+                    g.add(body);
+
+                    const head = new THREE.Mesh(new THREE.SphereGeometry(0.74, 48, 48), obsidianArmorMat);
+                    head.scale.set(1.22, 0.76, 0.98);
+                    head.position.y = 0.62;
+                    g.add(head);
+
+                    [-1, 1].forEach((side) => {
+                        const eyeOrb = new THREE.Mesh(new THREE.SphereGeometry(0.24, 32, 32), chromeTrimMat);
+                        eyeOrb.position.set(side * 0.44, 1.06, 0.22);
+                        g.add(eyeOrb);
+
+                        const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 20), eyeMat);
+                        pupil.position.set(side * 0.46, 1.08, 0.42);
+                        g.add(pupil);
+                    });
+
+                    const crown = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.045, 16, 48), accentMat);
+                    crown.rotation.x = Math.PI * 0.5;
+                    crown.position.y = 1.18;
+                    g.add(crown);
+
+                    return g;
+                }
+
+                function buildPenguinVoyager() {
+                    const g = new THREE.Group();
+                    const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.68, 1.15, 32, 48), obsidianArmorMat);
+                    body.position.y = -0.1;
+                    g.add(body);
+
+                    const belly = new THREE.Mesh(new THREE.CapsuleGeometry(0.52, 0.92, 24, 32), chromeTrimMat);
+                    belly.position.set(0, -0.16, 0.24);
+                    g.add(belly);
+
+                    const beak = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.48, 24), accentMat);
+                    beak.rotation.x = Math.PI * 0.52;
+                    beak.position.set(0, 0.72, 0.72);
+                    g.add(beak);
+
+                    [-1, 1].forEach((side) => {
+                        const flipper = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.92, 0.34), obsidianArmorMat);
+                        flipper.position.set(side * 0.76, -0.08, 0);
+                        flipper.rotation.z = side * -0.18;
+                        g.add(flipper);
+                    });
+
+                    return g;
+                }
+
+                totemMeshes.push(
+                    buildDuckKnight(),
+                    buildCatShadow(),
+                    buildBearWarden(),
+                    buildRatScavenger(),
+                    buildFrogSeer(),
+                    buildPenguinVoyager()
+                );
+
+                const stagePivot = new THREE.Group();
+                scene.add(stagePivot);
+
+                totemMeshes.forEach((mesh, idx) => {
+                    mesh.visible = idx === 0;
+                    mesh.scale.setScalar(idx === 0 ? 1 : 0.001);
+                    stagePivot.add(mesh);
+                });
+
+                let spinImpulse = 0;
+
+                window.__setActiveTotem3D = (idx) => {
+                    const t = TOTEMS[idx];
+                    rimLight.color.setHex(t.rim);
+                    accentMat.color.setHex(t.accent);
+                    spinImpulse = Math.PI * 2;
+                };
+
+                window.addEventListener("resize", () => {
+                    const w = canvas.clientWidth;
+                    const h = Math.max(canvas.clientHeight, 1);
+                    camera.aspect = w / h;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(w, h, false);
+                });
+
+                return { renderer, scene, camera, stagePivot, totemMeshes, getSpin: () => spinImpulse, decaySpin: (dt) => { spinImpulse *= Math.pow(0.04, dt); } };
+            }
+
+            const stage3D = initTotemStage();
+            let lastTime = performance.now();
+
+            function tick(now) {
+                const dt = Math.min(0.05, (now - lastTime) / 1000);
+                lastTime = now;
+
+                // Smooth damping (~0.12) matching Section 2 physics specification
+                currentScrollProgress += (targetScrollProgress - currentScrollProgress) * 0.12;
+                pointer.x += (pointer.targetX - pointer.x) * 0.1;
+                pointer.y += (pointer.targetY - pointer.y) * 0.1;
+
+                const { treveal, dreveal } = computeRevealFromScroll(currentScrollProgress);
+
+                // Apply scroll-scrubbed opacities & exact centering transforms to Section 2 elements
+                em1.style.opacity = treveal.toFixed(4);
+                em4.style.opacity = treveal.toFixed(4);
+                em10.style.opacity = treveal.toFixed(4);
+                em16.style.opacity = treveal.toFixed(4);
+                em22.style.opacity = treveal.toFixed(4);
+                em23.style.opacity = treveal.toFixed(4);
+
+                em8.style.opacity = dreveal.toFixed(4);
+                em9.style.opacity = dreveal.toFixed(4);
+
+                // Subtle pointer parallax on back/front typography & stage on desktop
+                if (window.innerWidth > 768) {
+                    const pxBack = pointer.x * -14;
+                    const pyBack = pointer.y * -8;
+                    const pxFront = pointer.x * 18;
+                    const pyFront = pointer.y * 10;
+                    em4.style.transform = `translate3d(calc(-50% + ${pxBack.toFixed(2)}px), calc(-50% + ${pyBack.toFixed(2)}px), 0)`;
+                    em10.style.transform = `translate3d(calc(-50% + ${pxFront.toFixed(2)}px), calc(-50% + ${pyFront.toFixed(2)}px), 0)`;
+                } else {
+                    em4.style.transform = "";
+                    em10.style.transform = "";
+                }
+
+                // Render Three.js 3D Totem Stage
+                if (stage3D) {
+                    const tSec = now * 0.001;
+                    stage3D.decaySpin(dt);
+                    stage3D.stagePivot.position.y = Math.sin(tSec * 1.6) * 0.08;
+                    stage3D.stagePivot.rotation.y = Math.sin(tSec * 0.65) * 0.28 + pointer.x * 0.45 + stage3D.getSpin();
+                    stage3D.stagePivot.rotation.x = Math.cos(tSec * 0.55) * 0.06 + pointer.y * 0.22;
+
+                    stage3D.totemMeshes.forEach((mesh, idx) => {
+                        const targetScale = idx === activeIndex ? 1 : 0.001;
+                        const currentScale = mesh.scale.x;
+                        const nextScale = currentScale + (targetScale - currentScale) * 0.16;
+                        mesh.scale.setScalar(nextScale);
+                        mesh.visible = nextScale > 0.02;
+                    });
+
+                    stage3D.renderer.render(stage3D.scene, stage3D.camera);
+                }
+
+                requestAnimationFrame(tick);
+            }
+
+            requestAnimationFrame(tick);
+        })();
+    </script>
+</body>
+
+</html>
